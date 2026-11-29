@@ -763,6 +763,9 @@
     user-select:none;-webkit-user-select:none;transition:background var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
   .tt-box:hover,.tt-box:focus-visible{background:#EDEDED;outline:none}
   .tt-box.lab{border-style:dashed;border-color:#9E9E9E}
+  .tt-box.tt-exam{cursor:default;touch-action:auto;background:var(--warn-soft);border:1.5px solid var(--warn);z-index:2}
+  .tt-box.tt-exam:hover{background:var(--warn-soft)}
+  .tt-box.tt-exam .tt-code{color:var(--warn)}
   .tt-box.excl{opacity:.45}
   .tt-box.excl .tt-title{text-decoration:line-through}
   .tt-code{font-size:10.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:4px}
@@ -1490,6 +1493,13 @@
   <div class="form-row"><label>과목명</label><input type="text" id="ebSubject"></div>
   <div class="form-row"><label>블록 시작일</label><input type="date" id="ebStart"></div>
   <div class="form-row"><label>시험일</label><input type="date" id="ebExam"></div>
+  <div class="form-row"><label>시험 시간 (시간표에 '시험'으로 표시 · 비우면 표시 안 함)</label>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <select id="ebExamPeriod" style="flex:1;min-width:110px"><option value="">교시 미정</option><option value="1">1교시</option><option value="2">2교시</option><option value="3">3교시</option><option value="5">5교시</option><option value="6">6교시</option><option value="7">7교시</option><option value="8">8교시</option></select>
+      <select id="ebExamSpan" style="width:92px"><option value="1">1교시 길이</option><option value="2">2교시 길이</option><option value="3">3교시 길이</option><option value="4">4교시 길이</option></select>
+      <input type="text" id="ebExamNote" placeholder="예: 09:00~10:30" style="flex:1;min-width:120px">
+    </div>
+  </div>
   <div class="nbstatus" id="ebStatus"></div>
   <div class="acts">
     <button class="no" id="ebCancel">취소</button>
@@ -6417,6 +6427,14 @@ function renderTTGrid(host, opts){
     const r0=rowOf(cov[0]), r1=rowOf(cov[cov.length-1]);
     cells+=ttBoxHtml(l).replace('<div class="tt-box', `<div style="grid-column:${ci+2};grid-row:${r0+2} / ${r1+3}" class="tt-box`);
   });
+  /* 시험 시간 — 시험일 열에 '시험' 칸으로 표시 (옮길 수 없음) */
+  const eb=App.blocks.find(b=>b.id===App.active);
+  const ecov = eb && eb.examPeriod ? ttCover(eb.examPeriod, Math.max(1,Math.min(4,eb.examSpan||1))) : null;
+  const eci = ecov ? colOf(S.examDay) : -1;
+  if(ecov && eci>=0){
+    const r0=rowOf(ecov[0]), r1=rowOf(ecov[ecov.length-1]);
+    cells+=`<div class="tt-box tt-exam" style="grid-column:${eci+2};grid-row:${r0+2} / ${r1+3}"><div class="tt-code">시험</div><div class="tt-title">${esc(eb.name||'')}</div>${eb.examNote?`<div class="tt-prof">${esc(eb.examNote)}</div>`:''}</div>`;
+  }
   const range = wk.from && wk.to ? `${wk.from.label}(${wk.from.dow}) ~ ${wk.to.label}(${wk.to.dow})` : '';
   const curWeek=ttWeekOfDay(weeks, S.cur);
   host.innerHTML=`
@@ -7026,6 +7044,9 @@ function openEditBlockModal(block){
   document.getElementById('ebSubject').value=block.name;
   document.getElementById('ebStart').value=dateInputValue(block.startDate || block.schoolDays[0]?.date);
   document.getElementById('ebExam').value=dateInputValue(block.examDate || block.schoolDays[block.schoolDays.length-1]?.date);
+  document.getElementById('ebExamPeriod').value=block.examPeriod?String(block.examPeriod):'';
+  document.getElementById('ebExamSpan').value=String(block.examSpan||1);
+  document.getElementById('ebExamNote').value=block.examNote||'';
   document.getElementById('ebStatus').textContent='';
   ebMask.classList.add('on');
 }
@@ -7042,6 +7063,9 @@ document.getElementById('ebSave').onclick=()=>{
   _editingBlock.name=subject;
   _editingBlock.startDate=startStr;
   _editingBlock.examDate=examStr;
+  _editingBlock.examPeriod=Number(document.getElementById('ebExamPeriod').value)||0;
+  _editingBlock.examSpan=Number(document.getElementById('ebExamSpan').value)||1;
+  _editingBlock.examNote=document.getElementById('ebExamNote').value.trim();
   _editingBlock.schoolDays=buildSchoolDays(startStr,examStr,subject);
   _editingBlock.lec.forEach(l=>{ l.day=Math.min(l.day,_editingBlock.schoolDays.length); });
   ttAutoPlace(_editingBlock.lec);
