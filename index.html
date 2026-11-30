@@ -2123,7 +2123,7 @@ function normalizeApp(app){
 }
 
 /* ===== 사용자 설정 (블록과 무관한 전역 값) ===== */
-const SETTINGS_DEFAULTS={dayStartHour:4, name:'', bdayM:0, bdayD:0, fontScale:'md', reduceMotion:false, sound:true, volume:'mid', notify:true, bdayCelebrated:'', obsVault:''};
+const SETTINGS_DEFAULTS={dayStartHour:4, name:'', bdayM:0, bdayD:0, fontScale:'md', reduceMotion:false, sound:true, volume:'mid', notify:true, bdayCelebrated:'', obsVault:'', obsSemester:''};
 function normalizeSettings(app){
   if(!app.settings || typeof app.settings!=='object') app.settings={};
   Object.keys(SETTINGS_DEFAULTS).forEach(k=>{ if(app.settings[k]===undefined) app.settings[k]=SETTINGS_DEFAULTS[k]; });
@@ -2830,7 +2830,9 @@ function lectureListText(){
       return `${lecNoteName(l)}${prof && prof!=='미정' ? ` (${prof})` : ''} — 시험 ${q}문항 · 예상 기출 ${q*examQMult()}문제${merged}`;
     });
   if(!rows.length) return '';
-  return `### 강의 목록 (강의 번호·제목·교수는 이 목록 기준 — 다시 묻지 마. 정리본 노트 이름은 '—' 앞부분(교수 제외) 그대로)\n${rows.join('\n')}\n\n시험 총 ${examTotalQ()}문항 · ${examLecCount()}개 강의 · 시험 시간 ${examMinutes()}분\n\n`;
+  const pre=notePrefix();
+  const preRule = pre ? `### 노트 이름 규칙 (블록끼리 겹치지 않게)\n옵시디언 링크는 이름으로 노트를 찾으니, 이 블록이 만드는 모든 .md 노트 이름은 맨 앞에 '${pre} '를 붙인다. 정리본·압축본은 위 강의 목록 이름 그대로, 족보 노트는 '${pre} 2026 Q01', 분석 폴더의 .md는 '${pre} 족보 분석.md' · '${pre} 교수 후기 정리.md' · '${pre} 통합 정리 설계.md' · '${pre} 족보 목록.md' · '${pre} 시험 회고.md', 블록 홈은 '${pre} 00 블록 홈.md'처럼. [[링크]]도 이 이름으로 쓴다. 이름 안 제목('# …')과 HTML·JS 파일, CLAUDE.md는 접두사 없이 둔다. 다른 블록 폴더의 노트는 읽기만 하고 고치지 않는다.\n\n` : '';
+  return `### 강의 목록 (강의 번호·제목·교수는 이 목록 기준 — 다시 묻지 마. 정리본 노트 이름은 '—' 앞부분(교수 제외) 그대로)\n${rows.join('\n')}\n\n시험 총 ${examTotalQ()}문항 · ${examLecCount()}개 강의 · 시험 시간 ${examMinutes()}분\n\n${preRule}`;
 }
 function customInstructions(){
   return lectureListText() + customInstructionsBody();
@@ -3024,8 +3026,9 @@ function supPending(st){ return !!st && st.supFrom!=null && st.supDone==null; }
 function isJjal(l){ return !!l && l.type!=='과제' && lecGroup(l).some(o=>S.lec[o.id] && S.lec[o.id].jjal); }
 function jjalCodesText(){ return LEC.filter(l=>l.type!=='과제' && S.lec[l.id] && S.lec[l.id].jjal && /^\s*\d+/.test(String(l.code||''))).sort((a,b)=>lecSeq(a)-lecSeq(b)).map(l=>parseInt(String(l.code).match(/^\s*(\d+)/)[1],10)).join(', '); }
 function supEligible(l, st){ return !!l && l.type!=='과제' && !!st && !st.excluded && st.supFrom==null && st.supDone==null; }
-/* 보완은 수업일 전에 인코딩해 둔 강의만 — 수업 뒤 올해 필기로 처음 인코딩하면 그 인코딩이 보완까지 겸한다 (족보 먼저 강의는 강의록 인코딩 = 1차 자리) */
-function encodedBefore(l, st, day){ if(!st) return false; if(isJjal(l)) return !!(st.r && st.r[1] && st.rDay && st.rDay[1]!=null && st.rDay[1] < day); return st.enc!=null && st.enc < day; }
+/* 보완은 수업 당일까지 인코딩해 둔 강의만 — 당일 인코딩도 포함한다(올해 필기가 올라오기 전에 했을 수 있으니 보완을 없애지 않는다).
+   수업 다음 날 이후에 올해 필기로 처음 인코딩하면 그 인코딩이 보완까지 겸한다 (족보 먼저 강의는 강의록 인코딩 = 1차 자리) */
+function encodedBefore(l, st, day){ if(!st) return false; if(isJjal(l)) return !!(st.r && st.r[1] && st.rDay && st.rDay[1]!=null && st.rDay[1] <= day); return st.enc!=null && st.enc <= day; }
 function supLastDay(){ return S.examDay-1; } // 비워 둔 날에도 수업이 있으면 그날 보완은 배정한다
 function classDaySupAhead(l, st){ return supEligible(l, st) && supDay(l) > S.cur && supDay(l) <= supLastDay() && encodedBefore(l, st, supDay(l)); }
 function autoClassDaySup(){
@@ -3100,10 +3103,30 @@ function remainingCredits(){
    Vault 안 구조: {블록 폴더}/00 블록 홈.md · 정리본/nn강. 강의제목.md · 족보/(블록 폴더 이름) 2026 Q01.md · 분석/
    강의 노트 이름은 지침의 강의 목록에도 똑같이 들어가, Claude가 같은 이름으로 만든다. */
 function obsVault(){ return String(settings().obsVault||'').trim(); }
+/* 학기 폴더 — 블록 폴더가 들어갈 한 단계 위 폴더(예: 1학년 2학기). 설정에 적은 값, 없으면 이미 폴더를 정해 둔 다른 블록의 상위 폴더를 따른다.
+   (이게 없으면 블록 폴더가 Vault 맨 위(jaesuh)에 바로 만들어진다) */
+function obsSemester(){
+  const s=String(settings().obsSemester||'').trim().replace(/\\/g,'/').replace(/^\/+|\/+$/g,'');
+  if(s) return s;
+  for(const b of App.blocks){
+    const p=String((b&&b.obsFolder)||'').split('/').map(x=>x.trim()).filter(Boolean).slice(0,-1).join('/');
+    if(p) return p;
+  }
+  return '';
+}
+function defaultObsFolder(block){
+  const n=String((block&&block.name)||'').replace(/[\\/:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').trim();
+  const sem=obsSemester();
+  return sem && n ? sem+'/'+n : n;
+}
 function obsFolder(block){
   block = block || App.blocks.find(b=>b.id===App.active);
-  return String((block && (block.obsFolder || block.name)) || '').trim();
+  return String((block && (block.obsFolder || defaultObsFolder(block))) || '').trim();
 }
+/* 노트 이름 앞 접두사 — 블록 폴더의 맨 끝 이름. 블록마다 켜고 끈다(새 블록은 켜짐, 이미 노트를 만든 예전 블록은 꺼짐).
+   켜면 정리본·압축본·족보·분석 .md 이름 앞에 붙어 다른 블록의 같은 이름 노트와 링크가 섞이지 않는다 */
+function notePrefixOn(block){ block=block||App.blocks.find(b=>b.id===App.active); return !!(block && block.notePrefix===true); }
+function notePrefix(block){ return notePrefixOn(block) ? (obsFolder(block).split('/').filter(Boolean).pop()||'') : ''; }
 function noteCodeHead(code){
   const c=String(code||'').trim();
   const m=c.match(/^(\d+)\s*강?\s*(.*)$/);
@@ -3121,7 +3144,8 @@ function lecNoteName(l){
       head = ns.every((n,i)=>i===0||n===ns[i-1]+1) ? `${two(ns[0])}-${two(ns[ns.length-1])}` : ns.map(two).join('+');
     } else head=codes.map(noteCodeHead).join('+');
   } else head=noteCodeHead(l.code);
-  return `${head}. ${String(l.title||'').trim()}`.replace(/[\\/:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').trim();
+  const pre=notePrefix();
+  return `${pre?pre+' ':''}${head}. ${String(l.title||'').trim()}`.replace(/[\\/:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').trim();
 }
 function obsUri(path){ return `obsidian://open?vault=${encodeURIComponent(obsVault())}&file=${encodeURIComponent(path)}`; }
 function lecNotePath(l){ return `${obsFolder()}/정리본/${lecNoteName(l)}`; }
@@ -7099,7 +7123,7 @@ document.getElementById('nbSubmit').onclick = ()=>{
   if(new Date(examStr) < new Date(startStr)){ statusEl.textContent='시험일이 시작일보다 빠릅니다.'; return; }
   const schoolDays = buildSchoolDays(startStr, examStr, subject);
   const lec = [];
-  const block = {id:'b'+Date.now(), name:subject, emoji:'', profReviews:'', startDate:startStr, examDate:examStr, schoolDays, lec, state:freshState(schoolDays, lec)};
+  const block = {id:'b'+Date.now(), name:subject, notePrefix:true, emoji:'', profReviews:'', startDate:startStr, examDate:examStr, schoolDays, lec, state:freshState(schoolDays, lec)};
   App.blocks.push(block); App.active=block.id;
   activateBlock(block.id);
   saveApp();
@@ -9039,6 +9063,10 @@ function renderSettings(){
     <p class="sethint">두 가지만 정하면 됩니다. <b>① Vault 폴더</b>: 옵시디언에서 연 폴더 자체(예: jaesuh)를 한 번 고르기 — 이름은 자동으로 채워집니다. <b>② 블록 폴더</b>: Vault 안에서 이 블록 노트가 있는 위치(예: <code>1학년 2학기/감염과 면역</code>). Vault 이름은 앞에 쓰지 않습니다.</p>
     <div class="setrow"><label for="stObsVault">① Vault 이름 <span class="setsub">폴더 고르면 자동</span></label><input id="stObsVault" class="stin wide" type="text" maxlength="80" value="${esc(st.obsVault||'')}" placeholder="폴더를 고르면 채워집니다"></div>
     <div class="stacts" style="justify-content:flex-start"><button class="stbtn" type="button" id="stVaultPick">Vault 폴더 고르기 (한 번만)</button></div>
+    <div class="setrow"><label for="stObsSemester">학기 폴더 <span class="setsub">모든 블록 공통</span></label><input id="stObsSemester" class="stin wide" type="text" maxlength="80" value="${esc(settings().obsSemester||'')}" placeholder="${esc(obsSemester()||'예: 1학년 2학기')}"></div>
+    <p class="sethint">블록 폴더를 따로 정하지 않은 블록은 <b>Vault / 학기 폴더 / 블록 이름</b> 안에 만들어집니다. 비워 두면 이미 폴더를 정해 둔 다른 블록의 상위 폴더를 따릅니다.</p>
+    ${hasBlock?`<div class="setrow"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="stNotePrefix" ${block.notePrefix===true?'checked':''}> 노트 이름 앞에 블록 이름 붙이기 <span class="setsub">현재 블록</span></label></div>
+    <p class="sethint">정리본·압축본·족보·분석 노트 이름이 <code>${esc((obsFolder(block).split('/').filter(Boolean).pop()||'블록 이름'))} 07강. 제목</code>처럼 되어 다른 블록과 링크가 섞이지 않습니다. 새 블록은 켜져 있습니다. 이미 만든 노트가 있는 블록은 이름을 바꾸기 전에는 끄고 두세요(켜면 새 지침·옵시디언 버튼이 접두사 이름을 찾습니다).</p>`:''}
     ${hasBlock?`<div class="setrow"><label for="stObsFolder">② 블록 폴더 <span class="setsub">현재 블록</span></label><input id="stObsFolder" class="stin wide" type="text" maxlength="80" list="stObsFolderList" value="${esc(obsFolder(block))}" placeholder="예: 1학년 2학기/감염과 면역"><datalist id="stObsFolderList"></datalist></div>
     <p class="sethint" id="stObsPreview"></p>`:''}
     <p class="sethint">정리본은 <code>Vault / 블록 폴더 / 정리본 / nn강. 강의제목</code>에 저장되고, 오늘 카드의 '옵시디언' 버튼이 그 노트를 바로 엽니다. 프롬프트의 {블록폴더}도 이 값으로 채워집니다. 칸을 누르면 Vault 안에 이미 있는 폴더가 목록으로 나옵니다(Vault 폴더를 고른 뒤).</p>
@@ -9154,21 +9182,27 @@ function renderSettings(){
 
   /* 옵시디언 */
   body.querySelector('#stObsVault').addEventListener('change', e=>{ st.obsVault=e.target.value.trim(); saveApp(); render(); });
+  body.querySelector('#stObsSemester').addEventListener('change', e=>{
+    st.obsSemester=e.target.value.trim().replace(/\\/g,'/').replace(/^\/+|\/+$/g,''); saveApp(); render();
+    const keep=body.scrollTop; renderSettings(); body.scrollTop=keep;
+  });
+  const npx=body.querySelector('#stNotePrefix');
+  if(npx) npx.onchange=()=>{ block.notePrefix=npx.checked; saveApp(); render(); const keep=body.scrollTop; renderSettings(); body.scrollTop=keep; };
   const obsF=body.querySelector('#stObsFolder');
   if(obsF){
     obsF.addEventListener('change', e=>{
       /* 흔한 실수 정리: 역슬래시→/, 앞뒤 /, 맨 앞에 Vault 이름을 또 쓴 경우(폴더 안에 같은 이름 폴더가 또 생기는 원인) */
       const v=normalizeObsFolder(e.target.value);
-      if(!v || v===block.name) delete block.obsFolder; else block.obsFolder=v;
+      if(!v || v===defaultObsFolder(block)) delete block.obsFolder; else block.obsFolder=v;
       saveApp(); render();
     });
     const prev=body.querySelector('#stObsPreview');
-    const paintPreview=()=>{ if(prev) prev.innerHTML=`노트가 저장될 위치: <b>${esc(obsVault()||'(Vault)')} / ${esc(normalizeObsFolder(obsF.value)||block.name).split('/').join(' / ')} / 정리본</b>`; };
+    const paintPreview=()=>{ if(prev) prev.innerHTML=`노트가 저장될 위치: <b>${esc(obsVault()||'(Vault)')} / ${esc(normalizeObsFolder(obsF.value)||defaultObsFolder(block)).split('/').join(' / ')} / 정리본</b>`; };
     obsF.addEventListener('input', paintPreview); paintPreview();
     listVaultFolders().then(list=>{ const dl=body.querySelector('#stObsFolderList'); if(dl) dl.innerHTML=list.map(p=>`<option value="${esc(p)}"></option>`).join(''); });
   }
   const obsH=body.querySelector('#stObsHome');
-  if(obsH) obsH.onclick=()=>{ downloadText('00 블록 홈.md', blockHomeMarkdown()); showToast('블록 홈 노트를 받았습니다. Vault의 블록 폴더에 넣어 주세요.'); };
+  if(obsH) obsH.onclick=()=>{ downloadText((notePrefix()?notePrefix()+' ':'')+'00 블록 홈.md', blockHomeMarkdown()); showToast('블록 홈 노트를 받았습니다. Vault의 블록 폴더에 넣어 주세요.'); };
   const obsHC=body.querySelector('#stObsHomeCopy');
   if(obsHC) obsHC.onclick=()=> copyPlain(blockHomeMarkdown(), '블록 홈 노트를 복사했습니다.');
   body.querySelector('#stVaultPick').onclick=async()=>{
