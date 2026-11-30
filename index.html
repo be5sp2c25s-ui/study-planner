@@ -3028,7 +3028,7 @@ function jjalCodesText(){ return LEC.filter(l=>l.type!=='과제' && S.lec[l.id] 
 function supEligible(l, st){ return !!l && l.type!=='과제' && !!st && !st.excluded && st.supFrom==null && st.supDone==null; }
 /* 보완은 수업 당일까지 인코딩해 둔 강의만 — 당일 인코딩도 포함한다(올해 필기가 올라오기 전에 했을 수 있으니 보완을 없애지 않는다).
    수업 다음 날 이후에 올해 필기로 처음 인코딩하면 그 인코딩이 보완까지 겸한다 (족보 먼저 강의는 강의록 인코딩 = 1차 자리) */
-function encodedBefore(l, st, day){ if(!st) return false; if(isJjal(l)) return !!(st.r && st.r[1] && st.rDay && st.rDay[1]!=null && st.rDay[1] <= day); return st.enc!=null && st.enc <= day; }
+function encodedBefore(l, st, day){ return !!st; } // 인코딩 여부와 상관없이 수업일이면 보완이 뜬다 (신규를 아직 안 했어도, 올해 필기가 올라오기 전 인코딩일 수 있으니 없애지 않는다)
 function supLastDay(){ return S.examDay-1; } // 비워 둔 날에도 수업이 있으면 그날 보완은 배정한다
 function classDaySupAhead(l, st){ return supEligible(l, st) && supDay(l) > S.cur && supDay(l) <= supLastDay() && encodedBefore(l, st, supDay(l)); }
 function autoClassDaySup(){
@@ -4470,7 +4470,7 @@ function comparisonCandidates(){
   return activeLectures().filter(l=>{
     if(l.type==='과제' || l.day!==S.cur) return false;
     const st=S.lec[l.id];
-    return st && st.enc!=null && st.enc < l.day; // 수업일보다 앞서 인코딩해둔 강의만
+    return st && st.enc!=null && st.enc <= l.day; // 수업 당일까지 인코딩해둔 강의 (당일 인코딩도 올해 필기 전이면 보완이 필요)
   });
 }
 /* ===== 렌더 유틸 ===== */
