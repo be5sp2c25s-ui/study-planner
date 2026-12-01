@@ -2328,8 +2328,8 @@ const STAGE_DESC = [
 const SUB_STEPS = {
   new: ['올해 강의록·필기 PDF를 블록 자료 폴더에 저장','인코딩 프롬프트(올해 필기) → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항 + 통합 정리 반영까지 한 번에)','압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 채점 화면에서 틀린 문항 몰라서/실수 고르기 → 오답 정리 프롬프트 복사 → 정리본 반영'],
   newPre: ['강의록(+작년 필기) PDF를 블록 자료 폴더에 저장','인코딩 프롬프트 → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항까지 한 번에)','압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 채점 화면에서 틀린 문항 몰라서/실수 고르기 → 오답 정리 프롬프트 복사 → 정리본 반영'],
-  newJjal: ['족보 CBT.html에서 이 강의 족보를 먼저 풀기 (정리본이 아직 없어 해설은 비어 있지만 정답은 채점에서 확인) → 틀린 문항마다 몰라서/실수 고르기','오답 정리 프롬프트는 아직 쓰지 말고 두기 — 정리본이 생긴 뒤 아래 1차 카드에서 한 번에 사용'],
-  r1Jjal: ['강의록(+작년 필기) PDF를 블록 자료 폴더에 저장','인코딩 프롬프트 → Claude Code (족보를 먼저 푼 강의: 족보 위주로 전체본 + 족보 해설 + 압축본 + 예상 기출 문항까지 한 번에)','압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 틀린 문항 몰라서/실수 고르기','오답 정리 프롬프트 복사 → Claude Code (먼저 푼 족보 + 예상 기출 오답 · 몰라서: 오답 태그 · 정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드까지 한 번에)','옵시디언에서 이 강의 카드 복습 (Spaced Repetition)'],
+  newJjal: ['강의록(+작년 필기) PDF를 블록 자료 폴더에 저장','인코딩 프롬프트 → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항까지 한 번에 — 해설이 채워져야 족보를 풀고 볼 수 있음)','족보 CBT.html에서 이 강의 족보를 먼저 풀기 (해설이 채워진 상태) → 틀린 문항마다 몰라서/실수 고르기','오답 정리 프롬프트는 아래 1차 카드에서 압축본·예상 기출 오답과 한 번에 사용 (먼저 하고 싶으면 지금 써도 됨)'],
+  r1Jjal: ['압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 틀린 문항 몰라서/실수 고르기','오답 정리 프롬프트 복사 → Claude Code (먼저 푼 족보 + 예상 기출 오답 · 몰라서: 오답 태그 · 정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드까지 한 번에)','옵시디언에서 이 강의 카드 복습 (Spaced Repetition)'],
   r1: ['압축본을 열기 전, 개요(제목)만 보고 핵심 떠올리기 (2~3분)','족보 CBT.html에서 이 강의 풀기 → 틀린 문항마다 몰라서/실수 고르기','채점 화면의 오답 정리 프롬프트 복사 → Claude Code (몰라서: 오답 태그 · 정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드까지 한 번에)','옵시디언에서 이 강의 카드 복습 (Spaced Repetition)'],
   r2: ['족보 CBT에서 다시 풀기 (틀렸던 문항 + 오답·실수 태그 문항)','이 강의 카드 복습 (Spaced Repetition)','압축본 2회독 (덮고 떠올리기 → 막힌 곳만 확인)'],
   sup: ['수업 듣기 → 전체본에 멘트·스탬프·#암기 옮기기 (수업 전에 인코딩한 강의)','전체본·압축본 먼저 읽기','강의록 보완 프롬프트 한 번에 (정리본·압축본 보완 + 달라진 족보 해설 갱신 → 통합 정리 반영까지)','바뀐 부분 다시 읽기'],
@@ -2604,7 +2604,7 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 | 블록 시작 | 블록 첫날 | 너 | 블록 폴더 · 교수 후기로 학습 전략 · 한 채팅에서: 족보 노트(해설 없이 문항만) → 족보 출제 패턴 분석(강의마다 족보 먼저 / 강의록 먼저 판정) → 족보 CBT(족보 문항 전부, 해설 칸은 비워 둠) → 통합 정리 설계(형태 고르기 + 빈 뼈대) |
 | 1. 신규 인코딩 | 강의록이 올라온 날 — 수업 전이면 올해 강의록 + 작년 필기(또는 작년 필기만), 수업 뒤면 올해 필기 | 너 | 한 채팅에서: 전체본 → 족보 해설(족보 노트 + 족보 CBT) → 압축본 → 예상 기출 문항(족보 CBT의 예상 기출). 수업 뒤 올해 필기로 처음 인코딩한 강의는 통합 정리 반영까지 |
 | 1-1. 읽고 풀기 | 신규 당일 | 나 | 압축본 읽기(전체본은 새로 걸리는 것만) → 족보 CBT에서 예상 기출 풀기 → 오답 정리 프롬프트 |
-| 족보 먼저 강의 | 짤족성 강의 | 나 → 너 | 신규 자리: 족보 CBT 먼저 풀기(해설 없이 정답만) / 1차 자리: 위 1처럼 인코딩 → 압축본 읽기 → 예상 기출 풀기 → 오답 정리 한 번(족보 + 예상 기출, 앵커 카드까지) |
+| 족보 먼저 강의 | 짤족성 강의 | 너 → 나 | 신규 자리: 위 1처럼 인코딩(전체본 + 족보 해설 + 압축본 + 예상 기출)한 뒤 족보 CBT를 먼저 풀기(해설이 채워진 상태) / 1차 자리: 압축본 읽기 → 예상 기출 풀기 → 오답 정리 한 번(족보 + 예상 기출, 앵커 카드까지). 단계 순서는 상황에 따라 바뀔 수 있으니 고정하지 말고 내가 알려 준 대로 |
 | 보완 | 수업 전에 인코딩한 강의의 수업일 | 나 + 너 | 수업 들으며 전체본에 멘트·스탬프·'#암기' 옮기기 → 한 채팅에서: 정리본·압축본 보완 + 달라진 족보 해설 갱신 → 통합 정리 반영 |
 | 2. 1차 복습 | 신규 다음 날 | 나 (+너) | 압축본 개요만 보고 떠올리기 → 족보 CBT 풀이 → 오답 정리 프롬프트 한 번(몰라서: 오답 태그·정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드) → 카드 복습 |
 | 3. 2차 복습 | 신규 3일 뒤 | 나 | 족보 CBT 다시 풀기(틀렸던 문항·오답·실수 태그) → 카드 복습 → 압축본 2회독 |
@@ -3036,7 +3036,7 @@ function supPending(st){ return !!st && st.supFrom!=null && st.supDone==null; }
 /* 수업일 보완 — 올해 자료는 보통 수업일 오후에 올라오므로, 미리 인코딩했는지와 상관없이 모든 강의는
    수업일에 보완 세션이 무조건 그날 계획에 들어간다(신규가 아직이면 신규 바로 뒤에).
    수업일이 아직이면 미리보기에서 수업일에 보완 몫을 잡아 둔다. */
-/* 족보 먼저(짤족성) 강의 — 신규 자리에 족보 풀이가 오고, 1차 자리에 강의록·압축본이 온다. 합본이면 한 명이라도 표시돼 있으면 */
+/* 족보 먼저(짤족성) 강의 — 신규 자리: 인코딩(해설 채움) 후 족보 풀이, 1차 자리: 압축본 읽기·예상 기출·오답 정리. 합본이면 한 명이라도 표시돼 있으면 */
 function isJjal(l){ return !!l && l.type!=='과제' && lecGroup(l).some(o=>S.lec[o.id] && S.lec[o.id].jjal); }
 function jjalCodesText(){ return LEC.filter(l=>l.type!=='과제' && S.lec[l.id] && S.lec[l.id].jjal && /^\s*\d+/.test(String(l.code||''))).sort((a,b)=>lecSeq(a)-lecSeq(b)).map(l=>parseInt(String(l.code).match(/^\s*(\d+)/)[1],10)).join(', '); }
 function supEligible(l, st){ return !!l && l.type!=='과제' && !!st && !st.excluded && st.supFrom==null && st.supDone==null; }
@@ -4093,7 +4093,7 @@ const PY_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 작년 필기 — �
 4. 강의록 뒤 족보 문항: 이 강의 정리본(방금 만든 전체본)과 강의록·필기 기준으로 족보 노트({블록폴더}/족보) 해설을 채우고(상태 '해설 완료'), '{블록폴더}/분석/족보 CBT 데이터.js'에 이 강의 문항이 있으면 같은 문항 id의 explain(core·detail·choices·caution)·links를 채우고 pending을 false로, 정리본의 해당 개념에 ==하이라이트== + 문항 라벨. 근거 없는 선지는 ~~취소선~~ (근거 없음)
 5. 노트 맨 끝에 '올해 강의록·필기에서 확인할 것' 목록 — 올해 강의록이 올라오면 강의록 보완 때 이것부터 대조할 거야 (올해 슬라이드에서 빠지거나 바뀌었을 수 있는 내용, 작년 교수 개인 강조, 약한 근거로 쓴 부분)`;
 const PH_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 올해 필기 — 파일 이름을 여기에 · 정리본은 {블록폴더}/정리본/{강의}.md]
-{강의}는 올해 강의록(필기 전)이나 작년 필기로 미리 인코딩해 둔 강의야. 나는 정리본을 먼저 읽고 올해 필기를 보며 보완할 거야. 수업을 들으면서 내가 정리본에 직접 고치거나 덧붙인 부분(내 멘트·스탬프·#암기·내가 바꾼 문장)이 있을 수 있어. 그건 이미 올해 수업 기준으로 내가 다듬은 거니까 워딩을 최대한 그대로 유지해: 올해 필기와 사실이 어긋나는 곳만 최소한으로 고치고, 단순히 표현을 더 낫게 바꾸는 건 하지 마. 내가 쓴 건지 처음 인코딩 때 네가 쓴 건지 헷갈리면 건드리지 말고 표에 '확인 필요'로만 적어. 순서대로:
+{강의}는 올해 강의록(필기 전)이나 작년 필기로 미리 인코딩해 둔 강의야. 나는 정리본을 먼저 읽고 올해 필기를 보며 보완할 거야. (순서는 상황에 따라 달라: 정리본이 아직 없으면 보완 대신 올해 필기·강의록으로 전체본을 먼저 만들고 아래 1~6을 같은 기준으로 해. 이미 올해 필기로 만든 정리본이면 달라진 점만 확인해.) 수업을 들으면서 내가 정리본에 직접 고치거나 덧붙인 부분(내 멘트·스탬프·#암기·내가 바꾼 문장)이 있을 수 있어. 그건 이미 올해 수업 기준으로 내가 다듬은 거니까 워딩을 최대한 그대로 유지해: 올해 필기와 사실이 어긋나는 곳만 최소한으로 고치고, 단순히 표현을 더 낫게 바꾸는 건 하지 마. 내가 쓴 건지 처음 인코딩 때 네가 쓴 건지 헷갈리면 건드리지 말고 표에 '확인 필요'로만 적어. 순서대로:
 1. 달라진 점·새 강조: 표 (슬라이드 p. | 정리본 | 올해 필기 | 출제 의미)
 2. 정리본 수정사항: 표 (위치(챕터·항목) | 추가/수정/삭제/강조 | 그대로 붙여넣을 문장) — 기존 문장은 통째로 다시 쓰지 말고 바뀐 단어·수치·항목만 고치고, 내가 고쳐 둔 문장은 그 워딩 위에 필요한 만큼만 덧붙여
 3. 누락 전수검토: 올해 필기를 첫 슬라이드부터 정리본과 대조해 빠진 개념·수치·분류·예외를 전부 2에 포함. 끝에 대조 완료 범위(p.1~p.N)
@@ -5028,15 +5028,15 @@ function flowCard(type, l, isPulled){
   if(!st.subCheck) st.subCheck={new:{},r1:{},r2:{},assign:{}};
   if(!st.subCheck.assign) st.subCheck.assign={};
   const isAssign = type==='assign';
-  const jj = (type==='new' || type==='r1') && isJjal(l); // 족보 먼저 강의: 신규 자리 = 족보 풀이, 1차 자리 = 강의록·압축본
+  const jj = (type==='new' || type==='r1') && isJjal(l); // 족보 먼저 강의: 신규 자리 = 인코딩(전체본·족보 해설) → 족보 풀이, 1차 자리 = 압축본 읽기 → 예상 기출·오답 정리
   const stepKey = jj ? (type==='new' ? 'newJjal' : 'r1Jjal') : ((type==='new' && supDay(l) > S.cur) ? 'newPre' : type); // 수업 전에 인코딩하는 강의는 수업 듣기 없이 압축본까지 한 번에
   const steps = isAssign ? (Array.isArray(l.checklist)?l.checklist:[]) : subSteps(stepKey);
   const sc = st.subCheck[stepKey] || (st.subCheck[stepKey]={});
-  const label = jj ? (type==='new' ? '족보 먼저' : '강의록') : (STAGE_LABEL[type] || type);
-  const promptTypes = jj ? (type==='new' ? [] : ['new','r1']) : [type];
+  const label = jj ? (type==='new' ? '족보 먼저' : '압축본') : (STAGE_LABEL[type] || type);
+  const promptTypes = [type]; // 족보 먼저 강의도 신규 자리에서 인코딩(전체본·족보 해설)을 먼저 한다 — 해설이 있어야 족보를 풀며 볼 수 있다
   /* 카드마다 그 상황에 쓰는 프롬프트만 — 압축본·예상 기출·통합 정리·앵커 카드는 인코딩·보완·오답 정리에 이어져 있어 따로 띄우지 않는다 */
-  const CARD_HIDE = {newPre:['pb','pz','pl'], new:['pz','pl'], r1Jjal:['pz','pl','pk'], r1:['pk'], sup:['pu']};
-  const CARD_ORDER = {new:['pb','pg','py']};
+  const CARD_HIDE = {newPre:['pb','pz','pl'], new:['pz','pl'], newJjal:['pz','pl'], r1Jjal:['pk'], r1:['pk'], sup:['pu']};
+  const CARD_ORDER = {new:['pb','pg','py'], newJjal:['pb','pg','py']};
   let promptList = isAssign ? [] : promptTypes.flatMap(t=>promptsForStage(t)).filter(p=>!(CARD_HIDE[stepKey]||[]).includes(p.id));
   if(CARD_ORDER[stepKey]){ const o=CARD_ORDER[stepKey]; const r=id=>{ const i=o.indexOf(id); return i<0?99:i; }; promptList=promptList.slice().sort((a,b)=>r(a.id)-r(b.id)); }
   promptList = promptList.map(p=>({...p, text:fillPromptVars(p.text, l)}));
@@ -6139,7 +6139,7 @@ function buildRow(l, st){
     ${excluded?'':`<button class="undo upl-toggle${st.upl!=null?' on':''}" title="${st.upl!=null?`Day${st.upl}에 강의록 올라옴 표시 · 누르면 취소`:(enc?'올해 강의록이 올라왔으면 — 정리본 보완 세션(0.5 크레딧)이 오늘 계획에 추가됩니다':'ETL에 강의록이 올라왔으면 — 이 강의 신규 학습이 최우선으로 배정됩니다')}">${st.upl!=null?'강의록 ✓':'강의록 올라옴'}</button>`}
     ${groupSize(l)>1?'<button class="undo mg-edit" type="button">합본 편집</button>':''}
     <button class="undo edit-lec">수정</button>
-    ${(excluded || l.type==='과제')?'':`<button class="undo jjal-toggle${isJjal(l)?' on':''}" type="button" title="짤족성 강의는 신규 자리에 족보 풀이를 먼저 하고, 그 뒤에 강의록·압축본을 읽습니다">${isJjal(l)?'족보 먼저 ✓':'족보 먼저'}</button>`}
+    ${(excluded || l.type==='과제')?'':`<button class="undo jjal-toggle${isJjal(l)?' on':''}" type="button" title="짤족성 강의는 인코딩(해설 채움) 뒤 족보 풀이를 먼저 하고, 그 뒤에 압축본을 읽습니다">${isJjal(l)?'족보 먼저 ✓':'족보 먼저'}</button>`}
     <button class="undo excl-toggle">${excluded?'포함시키기':'시험범위 제외'}</button>
     <button class="tabdel del-lec" title="강의 삭제">×</button>
   </div>`);
@@ -9071,7 +9071,7 @@ function renderSettings(){
       <input class="stin num" data-plan="jokboQ" type="number" step="10" min="0" max="5000" placeholder="모름" value="${jokboQ()||''}"><span class="stunit">문항 (하루에 다 풀 수 있는 양을 넘으면 비워 둔 날이 하루씩 늘어납니다)</span>
     </div></div>
     <div class="setrow"><span class="setlbl">족보 먼저 강의</span><div class="stgrp"><input class="stin wide" id="stJjal" type="text" placeholder="예: 7, 9, 12" value="${esc(jjalCodesText())}"><span class="stunit">강의 번호 — 족보 출제 패턴 분석이 알려 준 짤족성 강의를 붙여넣으세요</span></div></div>
-    <p class="sethint">표시한 강의는 신규 자리에 족보 풀이가 먼저 오고, 그 뒤 1차 자리에서 강의록·압축본을 읽습니다. 강의 목록 탭의 각 강의 '족보 먼저' 버튼으로도 바꿀 수 있어요.</p>
+    <p class="sethint">표시한 강의는 신규 자리에서 인코딩(전체본·족보 해설)을 하고 족보를 먼저 푼 뒤, 1차 자리에서 압축본을 읽습니다. 강의 목록 탭의 각 강의 '족보 먼저' 버튼으로도 바꿀 수 있어요.</p>
     <div class="setrow"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="stDropR2" ${r2On()?'':'checked'}> 2차 복습 없이 신규·1차까지만</label></div>
     <p class="sethint">하루 배정량이 ${DAY_SOFT_MAX}을 넘는 날이 생기면 학습 계획 탭에서 이 방법을 제안합니다.</p>
     <p class="sethint">복습 간격은 신규 학습을 한 날(아직 하지 않았다면 수업일)을 기준으로 합니다. 값을 바꾸면 오늘 배정량을 다시 계산하며, 이미 완료한 항목은 그대로 유지됩니다.</p>
