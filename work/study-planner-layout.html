@@ -1,0 +1,155 @@
+<div id="studyPlannerPreview" class="viz-carousel" aria-label="스터디플래너 오늘 화면 시안" data-previous-label="이전 시안" data-next-label="다음 시안">
+  <section class="sp-window" data-variant="다음 공부 중심" aria-label="다음 공부 중심">
+    <div class="sp-chrome">
+      <span><strong>생식 성장 발달 1</strong><small>화면 예시 · D−4</small></span>
+      <div class="sp-tabs"><span aria-current="page">오늘</span><span>시험 준비</span><span>자료</span></div>
+    </div>
+    <div class="sp-body">
+      <div class="sp-grid">
+        <main class="sp-main">
+          <div class="sp-topline"><span>지금 할 공부</span><span data-room>40분 가능</span></div>
+          <h2>07강 · 가계도 감별</h2>
+          <p>어제 본 압축본의 판단 기준을 새 문항으로 확인할 차례예요.</p>
+          <div class="sp-task" data-task>
+            <b data-plan>압축본 5분 → 새 변형 3문항</b>
+            <div class="sp-actions"><button type="button" class="sp-primary" data-start>변형 문제 미리보기</button><button type="button" data-short aria-pressed="false">20분밖에 없다면</button></div>
+          </div>
+          <div class="sp-task" data-question hidden>
+            <b>어떤 단서가 X연관을 다시 검토하게 할까요?</b>
+            <div class="sp-actions"><button type="button" data-answer="yes">아버지에서 아들로 전달</button><button type="button" data-answer="no">여성 환자 등장</button></div>
+            <p data-feedback aria-live="polite"></p>
+            <button type="button" data-back>오늘로 돌아가기</button>
+          </div>
+        </main>
+        <aside class="sp-aside">
+          <h3>다음 일정</h3>
+          <div class="sp-event"><time>15:00</time><div><b>TBL 실습</b><small>고정 일정</small></div></div>
+          <div class="sp-event"><time>저녁</time><div><b>올해 필기로 압축본 보완</b><small>필기 공개 후 · 21시 전 예상</small></div></div>
+          <details><summary>시간이 남으면</summary><p>08강의 대표 족보를 해설 없이 1문항 다시 풀어요.</p></details>
+        </aside>
+      </div>
+      <div class="sp-evidence"><b>시험 범위</b><span>압축본 12/15강 · 새 문제로 확인 7/15강</span></div>
+    </div>
+  </section>
+  <section class="sp-window" data-variant="시간표 중심" aria-label="시간표 중심" hidden>
+    <div class="sp-chrome">
+      <span><strong>생식 성장 발달 1</strong><small>화면 예시 · D−4</small></span>
+      <div class="sp-tabs"><span aria-current="page">오늘</span><span>시험 준비</span><span>자료</span></div>
+    </div>
+    <div class="sp-body">
+      <div class="sp-grid sp-calendar">
+        <main class="sp-main">
+          <h2>공부할 수 있는 시간</h2>
+          <div class="sp-event"><time>14:10</time><div><b>07강 · 가계도 감별</b><small>40분 · 압축본 + 변형 문제</small></div></div>
+          <div class="sp-event"><time>15:00</time><div><b>TBL 실습</b><small>고정 일정</small></div></div>
+          <div class="sp-event"><time>저녁</time><div><b>올해 필기로 압축본 보완</b><small>필기 공개 후 · 21시 전 예상</small></div></div>
+        </main>
+        <aside class="sp-aside">
+          <h3>실습이 길어지면</h3>
+          <p>덜 본 07강에 압축본과 문제를 함께 배정해요.</p>
+          <div class="sp-actions"><button type="button" class="sp-primary" data-shift aria-expanded="false" aria-controls="studyPreviewChange">변경 미리보기</button></div>
+          <div id="studyPreviewChange" hidden>
+            <p><b>오늘 20분</b> · 압축본 + 변형 1문항</p>
+            <p><b>내일 첫 복습</b> · 남은 변형 2문항</p>
+          </div>
+        </aside>
+      </div>
+      <div class="sp-evidence"><b>시험 범위</b><span>압축본 12/15강 · 새 문제로 확인 7/15강</span></div>
+    </div>
+  </section>
+</div>
+<style>
+#studyPlannerPreview {
+  color-scheme: light dark;
+  --sp-paper: light-dark(#fffdfa,#1f2428);
+  --sp-panel: light-dark(#f3f2ea,#292f33);
+  --sp-ink: light-dark(#252930,#f5f1e6);
+  --sp-quiet: light-dark(#555e60,#b6c1c4);
+  --sp-line: light-dark(#dbded7,#475155);
+  --sp-action: light-dark(#434222,#f2d975);
+  --sp-action-text: light-dark(#fffbed,#22220e);
+  font: 15px/1.5 "Pretendard","Malgun Gothic",system-ui,sans-serif;
+  color:var(--sp-ink);
+}
+#studyPlannerPreview * { box-sizing:border-box }
+#studyPlannerPreview .sp-window { background:var(--sp-paper); color:var(--sp-ink); border:1px solid var(--sp-line); border-radius:16px; min-height:390px }
+#studyPlannerPreview .sp-chrome { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 24px; padding:14px 20px; border-bottom:1px solid var(--sp-line) }
+#studyPlannerPreview small { display:block; color:var(--sp-quiet); font-size:12px }
+#studyPlannerPreview .sp-tabs { display:flex; align-items:center; flex-wrap:wrap; gap:16px; color:var(--sp-quiet) }
+#studyPlannerPreview .sp-tabs [aria-current] { font-weight:700; color:var(--sp-ink); border-bottom:2px solid var(--sp-action) }
+#studyPlannerPreview .sp-body { padding:20px }
+#studyPlannerPreview .sp-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:20px }
+#studyPlannerPreview .sp-calendar { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+#studyPlannerPreview .sp-main,#studyPlannerPreview .sp-aside { padding:16px; background:var(--sp-panel); border-radius:12px; min-width:0 }
+#studyPlannerPreview .sp-topline,#studyPlannerPreview .sp-evidence { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--sp-quiet) }
+#studyPlannerPreview .sp-topline { margin-bottom:7px }
+#studyPlannerPreview h2 { font-size:24px; font-weight:700; letter-spacing:-.03em; margin:0 }
+#studyPlannerPreview h3 { font-size:17px; margin:0 0 8px }
+#studyPlannerPreview p { margin:6px 0 9px; color:var(--sp-quiet) }
+#studyPlannerPreview .sp-task { margin-top:13px }
+#studyPlannerPreview .sp-event { display:grid; grid-template-columns:4rem minmax(0,1fr); gap:6px; padding:9px 0; border-bottom:1px solid var(--sp-line) }
+#studyPlannerPreview .sp-event time { color:var(--sp-quiet); font-variant-numeric:tabular-nums }
+#studyPlannerPreview .sp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+#studyPlannerPreview button { min-height:40px; padding:7px 11px; font:inherit; color:var(--sp-ink); background:var(--sp-paper); border:1px solid var(--sp-line); border-radius:8px; cursor:pointer }
+#studyPlannerPreview button.sp-primary { border-color:var(--sp-action); background:var(--sp-action); color:var(--sp-action-text); font-weight:700 }
+#studyPlannerPreview button[aria-pressed=true] { border-color:var(--sp-action) }
+#studyPlannerPreview details { margin-top:10px }
+#studyPlannerPreview details summary { cursor:pointer }
+#studyPlannerPreview .sp-evidence { margin-top:16px; justify-content:flex-start; padding-top:10px; border-top:1px solid var(--sp-line) }
+#studyPlannerPreview [data-feedback]:empty { display:none }
+#studyPlannerPreview .sp-enter { animation:sp-planner-enter 180ms ease-out both }
+@keyframes sp-planner-enter { from { transform:translateY(5px);opacity:.5 } to { transform:translateY(0);opacity:1 } }
+@media (prefers-reduced-motion:reduce) { #studyPlannerPreview .sp-enter { animation:none } }
+@media(max-width:590px) {
+  #studyPlannerPreview .sp-grid { grid-template-columns:1fr;gap:12px }
+  #studyPlannerPreview .sp-body { padding:12px }
+  #studyPlannerPreview .sp-chrome { padding:12px }
+  #studyPlannerPreview .sp-window { min-height:575px }
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('studyPlannerPreview');
+  const task = root.querySelector('[data-task]');
+  const question = root.querySelector('[data-question]');
+  const feedback = root.querySelector('[data-feedback]');
+  const short = root.querySelector('[data-short]');
+  const start = root.querySelector('[data-start]');
+  const back = root.querySelector('[data-back]');
+  const shift = root.querySelector('[data-shift]');
+  const change = document.getElementById('studyPreviewChange');
+  short.addEventListener('click', () => {
+    const limited = short.getAttribute('aria-pressed') !== 'true';
+    short.setAttribute('aria-pressed', String(limited));
+    short.textContent = limited ? '40분 계획 보기' : '20분밖에 없다면';
+    root.querySelector('[data-room]').textContent = limited ? '20분 가능' : '40분 가능';
+    root.querySelector('[data-plan]').textContent = limited ? '압축본 5분 → 새 변형 1문항' : '압축본 5분 → 새 변형 3문항';
+  });
+  start.addEventListener('click', () => {
+    task.hidden = true;
+    question.hidden = false;
+    question.classList.add('sp-enter');
+    feedback.textContent = '';
+    question.querySelector('button').focus();
+  });
+  back.addEventListener('click', () => {
+    question.classList.remove('sp-enter');
+    question.hidden = true;
+    task.hidden = false;
+    start.focus();
+  });
+  question.querySelectorAll('[data-answer]').forEach(button => {
+    button.addEventListener('click', () => {
+      feedback.textContent = button.dataset.answer === 'yes'
+        ? '맞아요. 아버지에서 아들로 이어진 전달이 가계도 해석을 가르는 단서예요.'
+        : '여성 환자의 존재만으로는 결정하기 어려워요. 부모와 자녀 사이의 전달 방향을 확인해 보세요.';
+    });
+  });
+  shift.addEventListener('click', () => {
+    change.hidden = !change.hidden;
+    shift.setAttribute('aria-expanded', String(!change.hidden));
+    shift.textContent = change.hidden ? '변경 미리보기' : '미리보기 닫기';
+    change.classList.toggle('sp-enter', !change.hidden);
+  });
+})();
+</script>

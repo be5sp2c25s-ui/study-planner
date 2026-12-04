@@ -1,0 +1,111 @@
+.evidence-screen {
+  display: grid;
+  gap: 18px;
+  padding: clamp(16px, 3.5vw, 26px);
+}
+.evidence-heading,
+.evidence-actions,
+.evidence-mock-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.evidence-heading,
+.evidence-mock-row { justify-content: space-between }
+.evidence-heading h2,
+.evidence-subtitle,
+.evidence-review h2,
+.evidence-lecture h3 { margin: 0 }
+.evidence-heading h2 { font-size: clamp(20px, 4vw, 27px) }
+.evidence-heading p,
+.evidence-lecture p,
+.evidence-review p,
+.evidence-screen details p { margin: 4px 0 0; color: var(--muted) }
+.evidence-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.evidence-metrics > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+  background: var(--surface2);
+  border-radius: 12px;
+}
+.evidence-metrics span,
+.evidence-metrics small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.evidence-metrics strong { font-size: clamp(14px, 3vw, 20px) }
+.evidence-lectures { list-style: none; padding: 0; margin: -8px 0 0 }
+.evidence-lecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 6px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.evidence-lecture h3 { font-size: 15px; overflow-wrap: anywhere }
+.evidence-lecture p { font-size: 12px }
+.evidence-lecture .evidence-next { color: var(--ink) }
+.evidence-lecture .evidence-actions { gap: 6px }
+.evidence-lecture details { font-size: 12px; color: var(--muted); grid-column: 1/-1 }
+.evidence-lecture details ul { margin: 6px 0; padding-left: 18px }
+.evidence-lecture details summary { cursor: pointer }
+.evidence-expand,
+.evidence-review { border-top: 1px solid var(--line); padding-top: 10px }
+.evidence-expand summary { cursor: pointer; padding: 2px 0; font-weight: 650 }
+.evidence-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+.evidence-form label { display: grid; gap: 4px; min-width: 0; font-size: 12px }
+.evidence-form label:has(textarea) { grid-column: 1/-1 }
+.evidence-form textarea,
+.evidence-form select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px;
+  min-width: 0;
+}
+.evidence-form textarea { resize: vertical }
+.evidence-screen button,
+.evidence-screen .evidence-actions a {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 650;
+  min-height: 32px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.evidence-screen button:hover,
+.evidence-screen .evidence-actions a:hover { background: var(--surface2) }
+.evidence-screen button[type="submit"] { justify-self: start }
+.evidence-mock-row { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px }
+.evidence-mock-row span { display: block; color: var(--muted) }
+.evidence-message { margin: 0; color: var(--ink); font-size: 13px }
+.evidence-message:empty { display: none }
+@media (max-width: 600px) {
+  .evidence-lecture { grid-template-columns: 1fr }
+  .evidence-metrics > div { padding: 8px }
+}
+@media (pointer: coarse) {
+  .evidence-screen button,
+  .evidence-screen .evidence-actions a { min-height: 44px }
+}

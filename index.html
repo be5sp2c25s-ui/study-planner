@@ -1141,24 +1141,26 @@
 
     <div id="banner"></div>
 
-    <div id="onboardBox"></div>
-
-    <div id="timetableBar"></div>
-
     <div class="tabs">
       <span class="tabink" id="tabInk" aria-hidden="true"></span>
       <button class="tab on" data-tab="today">오늘</button>
       <button class="tab" data-tab="plan">학습 계획</button>
+      <button class="tab" data-tab="evidence">시험 준비</button>
       <button class="tab" data-tab="list">전체 강의</button>
       <button class="tab" data-tab="prompts">프롬프트 모음</button>
       <button class="tab" data-tab="guide">시작 가이드</button>
     </div>
 
     <div class="panelset on" id="tab-today">
-      <div class="panel" id="loadPanel" style="margin-bottom:12px"></div>
-      <div id="compareBox"></div>
+      <div id="studyRoute"></div>
       <div id="eeveBox"></div>
-      <div class="dayflow" id="dayFlow"></div>
+      <details class="study-detail" id="studyPlanDetails">
+        <summary>오늘의 전체 계획 · 완료 기록</summary>
+        <div id="timetableBar"></div>
+        <div class="panel" id="loadPanel" style="margin-bottom:12px"></div>
+        <div id="compareBox"></div>
+        <div class="dayflow" id="dayFlow"></div>
+      </details>
       <details class="pre">
         <summary id="preSummary">미리 신규 학습하기</summary>
         <div class="panel" style="margin-top:8px" id="preQ"></div>
@@ -1188,6 +1190,7 @@
       </div>
     </div>
 
+    <div class="panelset" id="tab-evidence"></div>
     <div class="panelset" id="tab-list">
       <details class="ttpanel" id="ttPanel" open>
         <summary>시간표</summary>
@@ -1226,6 +1229,7 @@
 
     <div class="panelset" id="tab-guide">
       <div class="guide">
+        <div class="study-setup" id="onboardBox"></div>
         <p class="gd-lead">새 블록을 만든 첫날부터 첫 강의를 끝낼 때까지의 순서입니다. 내용은 <b>옵시디언</b>, 일정은 <b>플래너</b>, 만드는 일은 <b>Claude Code</b>가 맡습니다. 한 번 해 두면 다음 블록에서는 1번~11번만 반복하면 됩니다.</p>
 
         <details class="gd" open>
@@ -1278,22 +1282,20 @@
               <div class="gd-do"><b>족보 출제 패턴 분석</b>을 붙여넣어 요약 표를 확인하고 <code>분석/족보 분석.md</code>로 저장합니다. 마지막의 교수별 한 줄 요약을 학습 전략 칸에 추가하면 지침 파일은 자동으로 갱신됩니다.</div>
             </li>
             <li>
-              <div class="gd-t">족보 CBT 만들기<span class="gd-where">사전 준비 · Claude Code</span></div>
-              <div class="gd-why">강의를 골라(여러 강의 묶기·전체 선택·순서 섞기 가능) 그 강의 족보를 학교 CBT 화면 그대로 풉니다. 틀린 문항은 몰라서/실수로 나누고, 체크한 문제·모르겠음 선지도 모아서 오답 정리 프롬프트에 채워 복사됩니다.</div>
-              <div class="gd-do"><b>족보 CBT 만들기</b>를 붙여넣으면 <code>분석/족보 CBT.html</code>과 <code>족보 CBT 데이터.js</code>가 생깁니다. 오늘은 강의 선택 화면만 — 문항은 강의마다 1차 복습 때 <b>족보 CBT에 강의 넣기</b>로 채웁니다(그때는 해설이 다 들어 있으니까).</div>
+              <div class="gd-t">공통 CBT 과목 등록<span class="gd-where">사전 준비 · Claude Code</span></div>
+              <div class="gd-do">공통 CBT의 과목 탭을 등록한 뒤 파일 탐색기에서 <code>공통/족보 CBT.html</code>을 엽니다. 문항과 그림은 블록별 데이터 폴더에서 불러옵니다.</div>
+              <div class="gd-tip"><b>제출 후 채점</b>은 시험처럼 풀 때, <b>즉시 채점</b>은 선지의 혼동을 바로 잡을 때 고릅니다. <b>족보 먼저</b>는 대표 문항의 단서 짚기 → 해설 → 압축본 → 해설 없이 다시 풀기 → 변형 문제 순서입니다.</div>
             </li>
             <li>
-              <div class="gd-t">통합 정리 설계<span class="gd-where">사전 준비 · Claude Code (블록 시작 한 번에 안에 포함)</span></div>
-              <div class="gd-why">강의별 압축본은 강의 안에서는 이해되지만, 강의를 넘나드는 문제나 여러 강의에 걸친 개념은 한곳에서 같이 봐야 풀립니다. 블록마다 맞는 형태가 달라서(감염과 면역 1차는 마인드맵, 2차는 단서 → 답 반사표가 더 좋았음) 블록 개념을 보고 형태부터 고릅니다.</div>
-              <div class="gd-do"><b>통합 정리 설계</b>가 족보 분석을 바탕으로 마인드맵 HTML · 단서 → 답 반사표 · 축 교차 매트릭스 · 증례 카드 데이터베이스 등을 비교해 이 블록에 맞는 형태를 고르고, <code>분석/통합 정리 설계.md</code>와 빈 뼈대 파일만 만듭니다. 내용은 강의마다 <b>보완</b> 때(수업 뒤 올해 필기로 처음 인코딩한 강의는 인코딩 때) 자동으로 이어서 채워집니다.</div>
-              <div class="gd-tip">시험이 다가오면 비워 둔 날의 압축본 읽기와 함께 통합 정리를 회독합니다. 블록 시작에 마인드맵을 한 번에 만들고 싶으면 프롬프트 모음의 '마인드맵 HTML 만들기'를 따로 쓰면 됩니다.</div>
+              <div class="gd-t">통합 정리 제안<span class="gd-where">블록 시작</span></div>
+              <div class="gd-do">여러 강의에 걸친 감별이나 기전이 실제로 시험에 함께 나오면 효과적인 형식을 제안합니다. 만들거나 갱신할 범위는 필요할 때 정합니다.</div>
             </li>
             <li>
               <div class="gd-t">블록 홈 노트 받기<span class="gd-where">설정 → 옵시디언</span></div>
               <div class="gd-do"><b>블록 홈 노트 받기</b>로 받은 <code>00 블록 홈.md</code>를 블록 폴더에 넣습니다. 일주일에 한 번 다시 받아 덮어쓰면 진도표가 갱신됩니다.</div>
             </li>
           </ol>
-          <div class="gd-tip">4~11번은 오늘 탭의 <b>블록 사전 준비</b> 체크리스트에 같은 순서로 들어 있고, 줄마다 프롬프트 복사·폴더 만들기·파일 선택·업데이트 버튼이 붙어 있습니다. 한 번에 다 못 해도 체크하면서 이어서 하면 됩니다.</div>
+          <div class="gd-tip">오늘 탭의 <b>블록 사전 준비</b>에서 필요한 순서와 프롬프트를 확인할 수 있습니다.</div>
         </details>
 
         <details class="gd" open>
@@ -1317,8 +1319,8 @@
               <div class="gd-do">붙여넣은 프롬프트 첫 줄의 "파일 이름을 여기에" 자리에 파일 이름을 적습니다: <code>26강 강의록.pdf, 26강 작년 필기.pdf</code></div>
             </li>
             <li>
-              <div class="gd-t">목차 확인</div>
-              <div class="gd-do">Claude가 올해와 작년 슬라이드 차이표, 대단원 목차·우선순위 표를 보여 줍니다. 빠진 게 있으면 말하고, 괜찮으면 "진행해"라고 답합니다.</div>
+              <div class="gd-t">작년 필기와 같은 해 족보 대조</div>
+              <div class="gd-do">작년 교수의 시험 예고·제외와 실제 문항을 연결합니다. 교수 교체 첫해의 반복 근거로 승계형과 단절형을 가르고, 압축본의 공부 순서에 반영합니다.</div>
             </li>
             <li>
               <div class="gd-t">전체본 생성</div>
@@ -1335,13 +1337,12 @@
               <div class="gd-tip">두께는 교수 후기·족보 분석으로 정합니다. 짤족 교수는 얇게, 탈족 이력이 있는 교수는 세부까지 담아 두껍게. 압축본 맨 아래 '빠진 것'은 외우지 말고 시험 전에 한 번 훑으면 선지를 지울 수 있습니다.</div>
             </li>
             <li>
-              <div class="gd-t">압축본 읽고 전체본 훑기<span class="gd-where">카드의 옵시디언 버튼 · Ctrl+O</span></div>
-              <div class="gd-do">압축본을 처음부터 끝까지 읽어 뼈대를 잡고, 그다음 전체본을 한 번 훑으며 새로 걸리는 것만 읽습니다. 오른쪽 사이드바에 <b>개요</b>를 띄우면 편합니다.</div>
-              <div class="gd-tip">족보 라벨 <code>[[블록이름 2023 Q54|2023 Q54]]</code>은 Ctrl+마우스 올리기로 <b>미리보기만</b> 하세요(풀이는 1차 때). 그림 자리(figure)에는 강의록 그림을 캡처해 붙여넣고, 이해 안 되거나 더 넣고 싶은 건 뽀모도로 창의 메모에 한 줄씩 적어 흐름을 끊지 않습니다.</div>
+              <div class="gd-t">압축본으로 시험 공부<span class="gd-where">오늘 카드 → 압축본</span></div>
+              <div class="gd-do"><b>압축본을 주 교재</b>로 학습하고, 수업 중 기록이나 슬라이드 원문이 필요하면 전체본의 해당 위치를 엽니다. 두 노트의 <b>필기 반영 상태·반영 자료·필기 판본·반영일</b>은 각각 확인합니다.</div>
             </li>
             <li>
-              <div class="gd-t">예상 기출문제 풀기<span class="gd-where">카드 → 프롬프트 복사 → 예상 기출문제</span></div>
-              <div class="gd-do">Claude Code에 붙여넣으면 시험 문항 수 × 3만큼(예: 3문항 → 9문제)을 <code>분석/족보 CBT 데이터.js</code>의 그 강의 예상 기출 칸에 넣어 줍니다. 문제는 채팅이 아니라 <b>족보 CBT.html</b>에서 '문제 출처: 예상 기출'을 골라 학교 CBT 화면 그대로 풉니다. 채점 화면에서 틀린 문항을 몰라서/실수로 나누고 <b>오답 정리 프롬프트 복사</b>를 Claude Code에 붙여넣으면 틀린 것만 다시 설명하고 정리본을 보강합니다. 문항 구성(족보 재출제·변형·족보 밖, 묻는 방식)은 족보 분석의 출제 유형 표 비율을 따르고, 압축본에 있는 내용으로만 냅니다. 출제 근거(출처·묻는 방식·예고·족보 반복·★강조)는 채점 화면에 나옵니다.</div>
+              <div class="gd-t">공통 CBT에서 예상 기출 풀기</div>
+              <div class="gd-do">과목 탭에서 <b>예상 기출</b>과 <b>즉시 채점</b>을 골라 풉니다. 오답과 헷갈렸던 선지의 근거는 압축본에서 다시 확인합니다.</div>
             </li>
             <li>
               <div class="gd-t">완료 체크<span class="gd-where">오늘 카드 → 완료</span></div>
@@ -1354,8 +1355,8 @@
         <details class="gd">
           <summary><span>③ 그다음 단계 — 보완 · 1차 · 2차</span><small>읽기가 아니라 꺼내 보기</small></summary>
           <table class="gd-tbl">
-            <tr><th>보완 (0.5)</th><td>모든 강의의 수업일(올해 자료는 보통 오후에 올라옴) — 플래너가 그날 계획에 자동으로 넣습니다. <b>전체본·압축본을 먼저 읽고</b> 올해 필기를 넘기며 비교 → 올해 필기를 <code>자료</code>에 저장 → <b>강의록 보완</b> 프롬프트 → Claude가 달라진 점 표를 보여 주면서 바로 정리본에 반영합니다.</td></tr>
-            <tr><th>1차 (0.5)</th><td>신규 다음 날. 열기 전 2~3분은 <b>압축본의 개요만 보고</b> 챕터마다 핵심을 떠올리기(압축본이 아직 없으면 먼저 <b>압축본 만들기</b>) → <b>족보 CBT에 강의 넣기</b> 프롬프트 → <code>분석/족보 CBT.html</code>에서 이 강의 풀기 → 채점 화면에서 틀린 문항마다 <b>몰라서/실수</b> 고르기 → <b>오답 정리 프롬프트 복사</b>를 Claude Code에 붙여넣기(몰라서는 오답 태그·정리본 보강, 실수는 실수 태그만) → <b>앵커 인출 카드 만들기</b> 프롬프트(Claude Code가 정리본 맨 아래 <code>## 카드</code>에 정방향·역방향 카드를 바로 만들어 줌) → 옵시디언 Spaced Repetition으로 카드 한 바퀴 돌리기.</td></tr>
+            <tr><th>보완</th><td>올해 필기는 수업일 저녁 9시 전 공개됩니다. 압축본부터 보완하고, 올해 필기로 처음 만들었으면 카드의 <b>올해 필기로 신규·보완 완료</b>를 씁니다. 이후 새 판본은 <b>필기 V2 보완</b>으로 바뀐 곳을 확인합니다.</td></tr>
+            <tr><th>1차</th><td>압축본 개요로 핵심을 떠올린 뒤 공통 CBT에서 족보를 풉니다. 오답과 헷갈린 선지의 근거를 압축본에 보강하고 필요한 카드를 복습합니다.</td></tr>
             <tr><th>2차 (0.25)</th><td>신규 3일 뒤. 프롬프트 없이 혼자: 족보 CBT에서 이 강의를 <b>다시 풀기</b>로(틀렸던 문항 + <code>오답</code>·<code>실수</code> 태그 문항) → 옵시디언에서 이 강의 카드 복습(Spaced Repetition) → 압축본 2회독(덮고 떠올린 뒤 막힌 곳만 확인).</td></tr>
           </table>
         </details>
@@ -1364,7 +1365,7 @@
           <summary><span>④ 매일 시작과 마무리</span><small>순서가 중요합니다</small></summary>
           <table class="gd-tbl">
             <tr><th>시작 5분</th><td>플래너 · VS Code · 옵시디언 열기. ETL에 새 강의록이 있는지 확인하고 <b>강의록 올라옴</b> 체크.</td></tr>
-            <tr><th>계획 5분</th><td>오늘 탭에서 진도와 카드 목록 확인. 못 하는 항목은 <b>미루기</b>, 순서는 ⋮⋮를 끌어서 바꾸기.</td></tr>
+            <tr><th>계획 5분</th><td>오늘 탭에서 수업 일정과 공부 순서를 확인합니다. 시험 직전에 밀리면 덜 본 강의의 압축본과 족보를 한 세션으로 우선 배치합니다.</td></tr>
             <tr><th>공부</th><td>카드를 하나씩: 🍅 25분 집중 → 메모는 한 줄씩 → 끝나면 <b>완료</b>.</td></tr>
             <tr><th>마무리 15분</th><td>옵시디언에서 오늘 나온 카드만 복습 → 메모함을 <b>해결 / 계획에 추가 / 정리본에 반영</b>으로 정리(여러 개면 전체 복사 후 "이 메모들 해당 정리본에 반영해줘") → 플래너에서 남은 항목은 미루기.</td></tr>
           </table>
@@ -1386,6 +1387,7 @@
   </div>
 </div>
 
+<dialog id="studyDesk" aria-labelledby="studyDeskTitle"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="drawer-mask" id="setMask"></div>
@@ -1546,6 +1548,10 @@
   </div>
 </div></div>
 
+<link rel="stylesheet" href="study-workspace.css">
+<script src="study-rhythm.js"></script>
+<link rel="stylesheet" href="study-evidence.css">
+<script src="study-evidence.js"></script>
 <script type="module">
 /* ===== Firebase (Realtime Database) 백업 저장소 =====
    Claude.ai 아티팩트 안에서는 기존처럼 window.storage를 그대로 쓰고,
@@ -1885,6 +1891,110 @@ function migrateMindmapPics(app){
   if(app.promptOverrides) delete app.promptOverrides.pn;
   if(app.promptDefaults) delete app.promptDefaults.pn;
 }
+
+function reviseStudyInstructions(text){
+  if(!text || text.includes('### 전체본과 압축본')) return text;
+  const fresh=CUSTOM_INSTRUCTIONS_TEMPLATE;
+  const section=(heading,next)=>fresh.slice(fresh.indexOf(heading),fresh.indexOf(next));
+  const rules=section('### 전체본과 압축본','### 전체 학습 흐름');
+  const at=text.indexOf('### 전체 학습 흐름');
+  let updated=at>=0 ? text.slice(0,at)+rules+text.slice(at) : rules+text;
+  const flow=section('### 전체 학습 흐름','### 작업 원칙');
+  updated=updated.replace(/### 전체 학습 흐름\n(?:\|[^\n]+\n)+/, ()=>flow.trimEnd()+'\n');
+  updated=updated.replace(/### 통합 정리 \(블록 전체[^\n]*\n[\s\S]*?(?=\n### |$)/, ()=>section('### 통합 정리','### 1-2단계').trimEnd());
+  updated=updated.replace(/### 재구성·인출 원칙[^\n]*\n[\s\S]*?(?=\n### |$)/, ()=>section('### 압축본의 재구성','### 복습 도우미').trimEnd());
+  updated=updated.replace(/### 시험 전 총정리[^\n]*\n[\s\S]*?(?=\n### |$)/, ()=>section('### 시험 전 총정리','### 시험 후').trimEnd());
+  if(!updated.includes('### 통합 정리 (')) updated=updated.replace('### 1-2단계',()=>section('### 통합 정리','### 1-2단계')+'### 1-2단계');
+  if(!updated.includes('### 시험 후')) updated=updated.replace('### 가독성',()=>section('### 시험 후','### 가독성')+'### 가독성');
+  const freshRule=n=>fresh.split('\n').find(line=>line.startsWith(n+'. '));
+  return updated
+    .replace(/^5\. 모든 강의는 동일 비중[^\n]*/m, ()=>freshRule(5))
+    .replace(/^7\. 대단원 목차[^\n]*/m, ()=>freshRule(7))
+    .replace(/^9\. 무생략:[^\n]*/m, ()=>freshRule(9))
+    .replace(/^10\. 필기에[^\n]*/m, ()=>freshRule(10))
+    .replace(/^21\. 새 노트를 만들지 말고[^\n]*(?:\n {3}\d\.[^\n]+)*/m, ()=>freshRule(21))
+    .replace(/^21-1\.[^\n]*(?:통합 정리|마인드맵)[^\n]*/m, ()=>freshRule('21-1'))
+    .replace(/^22\. 강의록·필기·교수 후기[^\n]*/m, ()=>freshRule(22))
+    .replace(/^24\. frontmatter:[^\n]*/m, ()=>freshRule(24))
+    .replace(/^29\. 챕터 시작:[\s\S]+?(?=\n36\. )/m, ()=>section('29. 전체본은','36. 최소 분량').trimEnd())
+    .replace("나는 '족보 CBT.html'에서", "나는 '공통/족보 CBT.html'의 과목 탭에서");
+}
+
+function migrateStudyWorkflow(app){
+  if((app.studyWorkflowVersion||0)>=2) return;
+  const alreadyMigrated=!!app.studyWorkflowVersion;
+  const defaults=new Map(PROMPTS().map(p=>[p.id,p]));
+  const old={ps:'cxbh6o8', pj:'cowocpb', pw:'c1a8832d', pq:'c1njpe63', pg:'c3hk7cn', py:'cs7h7i3', pb:'c1jau7zj', pz:'c87pyu9', pl:'caunxj3', ph:'c65jjfg', pu:'c4hum4f', pt:'c12noyca', po:'c1kuyfol', pk:'cyk50t5', pe:'c8ns70f', pr:'c15atw70'};
+  const previous={'ps':'c1v4sksa', 'pj':'c1keyydt', 'pw':'c10dfw2a', 'pg':'c1l05j6r', 'py':'c97vxiu', 'pb':'c8onuqd', 'pz':'cgtnr7j', 'pl':'cotcw44', 'ph':'c1g0lovl', 'p-revision':'c3sqjal', 'po':'cjrpc9c', 'pk':'cyk50t5', 'pe':'c8ns70f', 'pr':'c15atw70', 'p-route':'c1v0g4nr'};
+  const changes={
+    ps:'블록 시작에는 족보 노트·올해 교수 기반 분석·공통 CBT 과목 등록을 진행해. 통합 정리는 형태와 이유를 한 줄 제안해.',
+    pj:'올해 담당 교수가 실제 출제한 해를 분모로 삼고, 교체 첫해의 이어짐으로 승계형·단절형·판정 보류를 가려. 작년 필기 예고·제외는 같은 해 족보와 대조해.',
+    pw:'화면은 공통/족보 CBT.html을 사용해. 과목마다 분석/족보 CBT 데이터.js와 공통 파일 SUBJECTS의 과목 등록만 갱신해.',
+    pq:'이 작업의 결과는 채팅에서 형태·필요성을 한 줄 제안하는 거야. 파일 생성은 요청할 때 해.',
+    pu:'통합 정리를 직접 갱신해 달라고 요청받았을 때 사용해.',
+    pt:'실전 문항을 선정해 공통 CBT 과목 데이터의 expected와 top에 반영하고 세트 구성·판본을 기록해.',
+    pl:'압축본을 기준으로 공통 CBT 과목 데이터를 갱신해. 유지하는 문항의 id는 보존해.',
+    ph:'압축본을 먼저 보완하고, 두 노트의 반영 속성과 실제로 달라진 문항을 갱신해.',
+    pg:'작년 필기의 예고·제외를 같은 해 족보와 대조해. 전체본은 슬라이드 순서를 유지하고 압축본에 시험 근거를 모아.',
+    py:'작년 필기의 예고·제외를 같은 해 족보와 대조해. 전체본은 슬라이드 순서를 유지하고 압축본에 시험 근거를 모아.',
+    pb:'전체본은 수업 순서를 유지하고 압축본에 시험 근거를 모아.',
+    pz:'시험 공부는 압축본을 기준으로 해.',
+    po:'오답과 헷갈린 문제의 근거는 압축본에 보강하고, 같은 문제가 익숙해졌으면 변형 문항으로 확인해.',
+    pk:'내 암기 표시와 압축본의 외울 것, 올해 담당 교수의 직접 출제 근거를 우선해 카드를 골라.',
+    pe:'시험에 필요한 현재 범위와 출제 근거를 강의별 압축본에서 점검해.',
+    pr:'당시 전체 모의고사 점검 결과에서 실제 시험과 대조하고 공부 순서를 바꿀 조건을 적어.'
+  };
+  const withRoute=['pg','py','pb','pz','pl','ph','p-revision','po'];
+  const exactDefault=(id,text)=>[old[id],previous[id]].includes(labelKey(text));
+  function revise(id,text){
+    if(typeof text!=='string' || !text || text===defaults.get(id)?.x) return text;
+    if(exactDefault(id,text)) return defaults.get(id).x;
+    if(alreadyMigrated || !old[id]){
+      return withRoute.includes(id) && !text.includes('{공부루트}') ? text+'\n\n'+STUDY_ROUTE_BLOCK : text;
+    }
+    let updated=text.replace(/\n(?:\d+\.\s*)?이어서 같은 채팅에서 이 강의를 블록 통합 정리에도 넣어[^\n]*/g,'')
+      .replace(/\n\n\[통합 정리 반영\][\s\S]*$/,'');
+    if(id==='ph') updated=updated.replace(/\n6\. 예상 기출 다시 만들기[^\n]*(?:\n {3}-[^\n]+)*/,'\n6. 바뀐 예상 기출과 실전 top을 확인해. 발문·정답이 달라진 예상 문제에만 새 id를 사용해.');
+    if(['pg','py','pb','ph','pz'].includes(id) && !updated.includes('[전체본·압축본 속성]')) updated+='\n\n'+NOTE_PROPERTIES_TEXT;
+    if(withRoute.includes(id) && !updated.includes('{공부루트}')) updated+='\n\n'+STUDY_ROUTE_BLOCK;
+    return '[현재 공부 방식]\n'+changes[id]+'\n\n'+updated;
+  }
+
+  const renamed={pw:'족보 CBT 만들기',pq:'통합 정리 설계',pt:'전체 예상 기출문제 (CBT)'};
+  app.customPrompts.forEach(p=>{
+    if(!p || !defaults.has(p.id)) return;
+    const fresh=defaults.get(p.id);
+    if(exactDefault(p.id,String(p.text||''))) p.when=fresh.w;
+    if(p.name===renamed[p.id]) p.name=fresh.t;
+    p.text=revise(p.id,p.text);
+  });
+  [app.promptDefaults,app.promptOverrides].forEach(dict=>{
+    Object.keys(dict).forEach(id=>{ dict[id]=revise(id,dict[id]); });
+  });
+  if(!alreadyMigrated) ['p-last-year','p-revision','p-mock-review','p-route'].forEach(id=>{
+    if(!app.customPrompts.some(p=>p?.id===id)) app.customPrompts.push(builtinPromptEntry(defaults.get(id),null));
+  });
+  ['customInstructionOverride','customInstructionDefault'].forEach(key=>{ app[key]=reviseStudyInstructions(app[key]); });
+  if(!alreadyMigrated && Array.isArray(app.onboardSteps)){
+    app.onboardSteps=app.onboardSteps.map(label=>{
+      if(typeof label!=='string') return '';
+      if(label.startsWith('블록 시작 한 번에 (족보 노트')) return ONBOARD_ITEMS.find(it=>it.key==='blockStart').label;
+      if(label.startsWith('족보 CBT 만들기 (')) return ONBOARD_ITEMS.find(it=>it.key==='jokboCbt').label;
+      if(label.startsWith('통합 정리 설계 (이 블록에 맞는 통합 정리 형태')) return '';
+      return label;
+    }).filter(Boolean);
+  }
+  if(!alreadyMigrated) Object.values(app.subSteps).filter(Array.isArray).forEach(steps=>{
+    steps.forEach((line,i)=>{
+      if(typeof line!=='string') return;
+      steps[i]=line.replace(/ \+ 통합 정리 반영(?=까지|[)])/g,'')
+        .replace(/ → 통합 정리 반영까지/g,'')
+        .replace(/족보 CBT\.html/g,'공통 CBT');
+    });
+  });
+  app.studyWorkflowVersion=2;
+}
+
 function normalizeApp(app){
   if(!app || !Array.isArray(app.blocks)) return app;
   if(!app.promptOverrides || typeof app.promptOverrides!=='object') app.promptOverrides={};
@@ -1896,6 +2006,7 @@ function normalizeApp(app){
   if(typeof app.rev!=='number') app.rev=0; // 옛 저장분 호환용 기본값
   if(!app.subSteps || typeof app.subSteps!=='object') app.subSteps={};
   if(!Array.isArray(app.customPrompts)) app.customPrompts=[];
+  const migrateLegacyContent=(app.contentVersion||0)>0 && app.contentVersion<25 && !app.studyWorkflowVersion;
   migrateBuiltinPrompts(app);
   /* 직접 고친 체크리스트들(사전 준비·전날 루틴·매일 반복). 없으면 기본값을 쓴다. */
   if(app.onboardSteps!=null && !Array.isArray(app.onboardSteps)) delete app.onboardSteps;
@@ -1909,6 +2020,7 @@ function normalizeApp(app){
   const fixMdName=t=> typeof t==='string' ? t.replace(/CLAUDE \([^)\n]*\) 지침\.md/g,'CLAUDE.md') : t;
   app.customPrompts.forEach(cp=>{ if(cp){ cp.text=fixMdName(cp.text); cp.when=fixMdName(cp.when); } });
   ['customInstructionOverride','customInstructionDefault'].forEach(k=>{ app[k]=fixMdName(app[k]); });
+  if(migrateLegacyContent){
   /* 정리본 형식: '아니다'를 뜻하는 X는 ❌로 — 직접 고쳐 둔 지침에도 27번 줄만 덧붙인다(여러 번 돌려도 결과 같음) */
   const fixX=t=> (typeof t==='string' && t.includes("27. 기호:") && !t.includes('알파벳 X 말고'))
     ? t.replace(/(27\. 기호:[^\n]*)/, "$1 '아니다·틀림·해당 없음·금지'를 뜻하는 X는 알파벳 X 말고 항상 ❌ 이모티콘으로 쓴다 (맞다는 ✅).")
@@ -1967,7 +2079,7 @@ function normalizeApp(app){
   try{
     // 예전 체인 꼬리(보완 뒤 해설 · 마인드맵 반영 · 통합 정리 없는 수업 뒤 인코딩)는 걷어내고 새 꼬리를 붙인다
     app.customPrompts.forEach(cp=>{ if(cp && ['pg','py','pb','ph'].includes(cp.id) && typeof cp.text==='string' && cp.text.includes(CHAIN_MARK) && (cp.text.includes('[족보 해설]') || cp.text.includes('[마인드맵 반영]') || (cp.id==='pb' && !cp.text.includes('[통합 정리 반영]')))){ const i=cp.text.search(/\n(?:\(내가 이 강의 족보를 먼저 풀었으면[^\n]*\n)?(?:6|3)\. 이어서 같은 채팅에서/); if(i>0) cp.text=cp.text.slice(0,i); } });
-    const hasChain=t=> typeof t==='string' && (t.includes(CHAIN_MARK) || t.includes('이어서 압축본도 한 번에'));
+    const hasChain=t=> typeof t==='string' && (t.includes(CHAIN_MARK) || t.includes('이어서 압축본도 한 번에') || t.includes('{공부루트}'));
     app.customPrompts.forEach(cp=>{ if(cp && ['pg','py','pb','ph','po'].includes(cp.id) && typeof cp.text==='string' && !hasChain(cp.text)) cp.text=cp.text+chainTail(cp.id); });
     const freshP=id=>PROMPTS().find(x=>x.id===id);
     const pw2=freshP('pw');
@@ -1986,7 +2098,7 @@ function normalizeApp(app){
         if(c.id==='pu' && fu && !c.text.includes('통합 정리 설계.md')){ c.name=fu.t; c.text=fu.x; c.when=fu.w; }
         if(c.id==='ps' && fs && !c.text.includes('통합 정리 설계')){ c.text=fs.x; c.when=fs.w; }
       });
-      if(Array.isArray(app.onboardSteps)) app.onboardSteps=app.onboardSteps.map(x=> x==='마인드맵 HTML 만들기 (족보·선배 정리본 → 증례 감별 같은 지도 + 암기 탭)' ? ONBOARD_ITEMS.find(it=>it.key==='integrated').label : x==="블록 시작 한 번에 (족보 노트 → 족보 분석 → 족보 CBT(문항 전부) → 마인드맵을 한 채팅에서 — 아래 네 줄을 따로 하지 않아도 됨)" ? ONBOARD_ITEMS.find(it=>it.key==='blockStart').label : x);
+      if(Array.isArray(app.onboardSteps)) app.onboardSteps=app.onboardSteps.map(x=> x==='마인드맵 HTML 만들기 (족보·선배 정리본 → 증례 감별 같은 지도 + 암기 탭)' ? null : x==="블록 시작 한 번에 (족보 노트 → 족보 분석 → 족보 CBT(문항 전부) → 마인드맵을 한 채팅에서 — 아래 네 줄을 따로 하지 않아도 됨)" ? ONBOARD_ITEMS.find(it=>it.key==='blockStart').label : x).filter(Boolean);
       const fixFlow=t=>{ if(typeof t!=='string' || t.includes('| 족보 먼저 강의 |')) return t; const m=CUSTOM_INSTRUCTIONS_TEMPLATE.match(/\| 단계 \| 시점 \| 담당 \| 내용 \|[\s\S]*?족보·문제 풀이와 회독은 내가 직접 해\./); return m ? t.replace(/\| 단계 \| 시점 \| 담당 \| 내용 \|[\s\S]*?족보·문제 풀이와 회독은 내가 직접 해\./, ()=>m[0]) : t; };
       const fixInteg=t=>{ if(typeof t!=='string' || t.includes('### 통합 정리 (블록 전체') || !t.includes('### 1-2단계: 예상 기출문제')) return t; const m=CUSTOM_INSTRUCTIONS_TEMPLATE.match(/### 통합 정리 \(블록 전체[\s\S]*?(?=### 1-2단계: 예상 기출문제)/); return m ? t.replace('### 1-2단계: 예상 기출문제', ()=>m[0]+'### 1-2단계: 예상 기출문제') : t; };
       ['customInstructionOverride','customInstructionDefault'].forEach(k=>{ app[k]=fixInteg(fixFlow(app[k])); });
@@ -2090,6 +2202,8 @@ function normalizeApp(app){
     [app.promptOverrides, app.promptDefaults].forEach(o=>{ if(o && o.ph) o.ph=fixPH(o.ph); });
   }catch(e){}
   ['onboardSteps','examEveSteps','examEveD2Steps','examEveD3Steps','dailySteps'].forEach(k=>{ if(Array.isArray(app[k])) app[k]=app[k].map(fixMdName); });
+  }
+  migrateStudyWorkflow(app);
   /* 매일 반복 항목이 여러 개가 될 수 있게 ankiCheck(단일 체크) → dailyCheck(항목별 체크)로 옮긴다 */
   app.blocks.forEach(b=>{
     const st=b && b.state; if(!st) return;
@@ -2314,25 +2428,20 @@ const BLOCK_EMOJIS = [
   '🌡️','🤒','🤕','🤢','🤮','🤧','🥵','🥶','😷','😴','😵','😵‍💫','🤯','😰','😢','🫠','🫨','🧑‍🦽','🧑‍🦯','🧑‍🦼','🧑‍🍼','🛏️','🪑','🚪','🛡️','🔒','🫧','💧','🌡️','⏱️','⏲️','🔔','📞','☎️','🆘','🚨','⚠️','❗','❓','⭕','❌','➕','➖','✖️','➗','♻️','🧯','🗑️'
 ];
 
-/* ===== 3단계 체크리스트 정의 =====
-   신규(당일): 강의록 → Claude Code가 옵시디언 정리본(전체본) 작성 → 수업 → 압축본 → 내가 압축본 읽고 전체본 훑기 → 예상 기출문제(족보 CBT 화면에서 풀이).
-   1차(D+1): 족보 CBT로 직접 풀고(인출), 틀린 건 몰라서/실수로 나눠 Claude Code가 태그·정리본 보강, 앵커 인출 카드(정방향·역방향)를 옵시디언에 바로 만들고 → 카드 복습.
-   2차(D+3): 족보 CBT 다시 풀기(오답·실수) → 카드 복습 → 정리본 2회독. */
-const STAGE_DESC = [
-  {name:'신규', desc:'강의록 → 전체본 → 수업 → 압축본 → 예상 기출문제'},
-  {name:'1차 복습', desc:'압축본 떠올리기 → 족보 CBT 풀이 → 오답 정리 → 앵커 인출 카드 만들기 → 카드 복습'},
-  {name:'2차 복습', desc:'족보 CBT 다시 풀기 → 카드 복습 → 압축본 2회독'},
+/* 단계별 체크리스트 */
+const STAGE_DESC=[
+  {name:'신규', desc:'수업은 전체본 · 시험 공부는 압축본 → 예상 기출'},
+  {name:'1차 복습', desc:'압축본으로 인출 → 족보 CBT 풀이 → 오답과 헷갈린 단서 정리'},
+  {name:'2차 복습', desc:'족보 다시 풀기 → 압축본에서 막힌 곳 확인 → 카드 복습'},
 ];
-/* 각 단계 실제 작업 순서 — 메인 리스트에서 항목별로 펼쳐 보여주는 체크리스트.
-   여기 체크는 순전히 개인 트래킹용이라 알고리즘(enc/r)에는 영향 없음. */
-const SUB_STEPS = {
-  new: ['올해 강의록·필기 PDF를 블록 자료 폴더에 저장','인코딩 프롬프트(올해 필기) → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항 + 통합 정리 반영까지 한 번에)','압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 채점 화면에서 틀린 문항 몰라서/실수 고르기 → 오답 정리 프롬프트 복사 → 정리본 반영'],
-  newPre: ['강의록(+작년 필기) PDF를 블록 자료 폴더에 저장','인코딩 프롬프트 → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항까지 한 번에)','압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 채점 화면에서 틀린 문항 몰라서/실수 고르기 → 오답 정리 프롬프트 복사 → 정리본 반영'],
-  newJjal: ['강의록(+작년 필기) PDF를 블록 자료 폴더에 저장','인코딩 프롬프트 → Claude Code (전체본 + 족보 해설 + 압축본 + 예상 기출 문항까지 한 번에 — 해설이 채워져야 족보를 풀고 볼 수 있음)','족보 CBT.html에서 이 강의 족보를 먼저 풀기 (해설이 채워진 상태) → 틀린 문항마다 몰라서/실수 고르기','오답 정리 프롬프트는 아래 1차 카드에서 압축본·예상 기출 오답과 한 번에 사용 (먼저 하고 싶으면 지금 써도 됨)'],
-  r1Jjal: ['압축본 읽기 → 전체본은 새로 걸리는 것만 훑기 (그림 붙여넣기, 궁금한 건 메모)','족보 CBT.html에서 문제 출처를 예상 기출로 골라 이 강의 풀기 → 틀린 문항 몰라서/실수 고르기','오답 정리 프롬프트 복사 → Claude Code (먼저 푼 족보 + 예상 기출 오답 · 몰라서: 오답 태그 · 정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드까지 한 번에)','옵시디언에서 이 강의 카드 복습 (Spaced Repetition)'],
-  r1: ['압축본을 열기 전, 개요(제목)만 보고 핵심 떠올리기 (2~3분)','족보 CBT.html에서 이 강의 풀기 → 틀린 문항마다 몰라서/실수 고르기','채점 화면의 오답 정리 프롬프트 복사 → Claude Code (몰라서: 오답 태그 · 정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드까지 한 번에)','옵시디언에서 이 강의 카드 복습 (Spaced Repetition)'],
-  r2: ['족보 CBT에서 다시 풀기 (틀렸던 문항 + 오답·실수 태그 문항)','이 강의 카드 복습 (Spaced Repetition)','압축본 2회독 (덮고 떠올리기 → 막힌 곳만 확인)'],
-  sup: ['수업 듣기 → 전체본에 멘트·스탬프·#암기 옮기기 (수업 전에 인코딩한 강의)','전체본·압축본 먼저 읽기','강의록 보완 프롬프트 한 번에 (정리본·압축본 보완 + 달라진 족보 해설 갱신 → 통합 정리 반영까지)','바뀐 부분 다시 읽기'],
+const SUB_STEPS={
+  new:['올해 필기와 강의록 확인','올해 필기로 인코딩 → 전체본·압축본·족보 해설·예상 기출','압축본에서 원리와 시험 단서 확인','공통 CBT 예상 기출 → 즉시 채점 → 오답 근거를 압축본에 보강'],
+  newPre:['올해 강의록과 작년 필기, 담당 교수와 작년 문항 확인','인코딩 → 전체본·압축본·족보 해설·예상 기출','압축본으로 먼저 공부하고 수업 때 전체본에 기록','공통 CBT 예상 기출 → 즉시 채점 → 압축본 보강'],
+  newJjal:['강의 자료와 올해 교수 출제 근거 확인','대표 족보 해설과 압축본을 인코딩으로 준비','공통 CBT에서 족보 먼저 → 단서 하나 떠올리고 해설 보기','압축본에서 이유·갈림 기준·족보 밖 강조 확인 → 해설 없이 재풀이'],
+  r1Jjal:['대표 족보의 단서에서 답과 이유를 다시 떠올리기','공통 CBT에서 예상·변형 문항 풀기 → 바뀐 단서 확인','오답과 헷갈린 선지의 근거를 압축본에 보강','필요한 암기 카드 복습'],
+  r1:['압축본 개요를 보며 핵심 떠올리기','공통 CBT에서 이 강의 족보 풀기 → 몰라서/실수 표시','오답 정리로 압축본 근거 보강','필요한 암기 카드 복습'],
+  r2:['공통 CBT에서 오답·실수·모르겠음 문항 다시 풀기','필요한 암기 카드 복습','압축본 덮고 떠올리기 → 막힌 근거만 열기'],
+  sup:['수업 중 전체본에 교수 멘트·스탬프·#암기 적기','수업일 저녁 올해 필기와 반영 판본 확인','압축본부터 보완하고 전체본·해설·예상 기출 변경분과 속성 갱신','바뀐 부분만 압축본에서 다시 확인'],
 };
 /* 프롬프트 탭에서 직접 고친 체크리스트가 있으면 그걸 쓰고, 없으면 위 기본값을 쓴다.
    체크 기록(subCheck)은 배열 인덱스로 저장되므로, 항목 순서를 바꾸면 체크 위치도 함께 밀린다. */
@@ -2467,7 +2576,7 @@ function hideEditBox(view, viewActions, editInput, editActions){
 /* ===== 새 블록 온보딩 체크리스트 ===== */
 
 const PROF_REVIEW_PROMPT_TEMPLATE = String.raw`[읽을 파일: {후기파일}]
-이 엑셀은 교수님 후기(친구·동아리 선배가 정리한 것)야. 시트에서 [과목명] 블록 교수님들 후기만 골라 이 블록의 학습 전략을 만들어줘. 이 블록 교수님과 이름이 겹치는 다른 과목 후기는 섞지 마.
+이 엑셀은 교수님 후기(친구·동아리 선배가 정리한 것)야. 시트에서 [과목명] 블록 교수님들 후기만 골라 이 블록의 학습 전략을 만들어줘. 올해 담당이 이 강의를 직접 출제한 해의 후기에서 경향을 뽑아. 이전 교수나 다른 과목 후기는 출제자·연도를 밝혀 참고 근거로 써. 교수 교체 첫해는 족보 분석의 승계형·단절형 판정을 함께 봐.
 1) 학습 전략 — 스터디플래너 '학습 전략' 칸에 그대로 붙여넣을 코드블록 하나, 800~1500자
    - 내가 정리본을 만들고 예상 기출문제를 풀 때 네가 지켜야 할 규칙만: 교수/파트별 "설명 깊이 + 출제 방향 + 주의점"을 한두 문장씩
      예) 강조·별표만 다루면 되는지 / 세부·예외·수치까지 필요한지 / 개념 흐름 위주인지 / 지엽 선지 감별까지 필요한지 /
@@ -2499,11 +2608,10 @@ const ONBOARD_ITEMS = [
   {key:'pasteStrategy', label:'학습 전략을 프롬프트 모음 탭 \'학습 전략 붙여넣기\'에 저장', action:'openPrompts', btn:'열기'},
   {key:'claudeMdLink', label:'지침을 넣을 CLAUDE.md 파일 선택 (연결)', action:'linkClaudeMd', btn:'파일 선택'},
   {key:'claudeMd', label:'연결한 파일에 지침 업데이트', action:'updateClaudeMd', btn:'업데이트'},
-  {key:'blockStart', label:'블록 시작 한 번에 (족보 노트 → 족보 분석 → 족보 CBT(문항 전부) → 통합 정리 설계를 한 채팅에서 — 아래 네 줄을 따로 하지 않아도 됨)', get prompt(){ return builtinPromptText('ps', psText()); }},
+  {key:'blockStart', label:'블록 시작 한 번에 (족보 노트·교수별 분석·공통 CBT 과목 등록)', get prompt(){ return builtinPromptText('ps', psText()); }},
   {key:'jokboNotes', label:'족보 노트 만들기 (해설 없이 문항만)', get prompt(){ return builtinPromptText('pi', PI_TEXT); }},
   {key:'jokboAnalysis', label:'족보 출제 패턴 분석 → 교수별 한 줄 요약을 학습 전략에 추가', get prompt(){ return builtinPromptText('pj', PJ_TEXT); }},
-  {key:'jokboCbt', label:'족보 CBT 만들기 (족보 문항 전부 포함 — 해설은 인코딩 때 자동으로 채워짐)', get prompt(){ return builtinPromptText('pw', PW_TEXT); }},
-  {key:'integrated', label:'통합 정리 설계 (이 블록에 맞는 통합 정리 형태 고르기 + 빈 뼈대 — 내용은 강의마다 보완 때 채움)', get prompt(){ return builtinPromptText('pq', PQ_TEXT); }},
+  {key:'jokboCbt', label:'공통 CBT 과목 등록', get prompt(){ return builtinPromptText('pw', PW_TEXT); }},
 ];
 function defaultOnboardLabels(){ return ONBOARD_ITEMS.map(it=>it.label); }
 /* 라벨 문자열에서 만든 안정적인 체크 키 — 문구가 그대로면 체크 기록도 유지된다 */
@@ -2523,8 +2631,8 @@ function onboardItems(){
 /* ===== 시험 전 총정리 루틴 (크레딧 분배 대상 아님) ===== */
 const EXAM_EVE_ITEMS = ['압축본 전 강의 1회독 + 암기 목록 노트 1회독 (전체본 X)','전체 예상 기출 · 족보에서 틀린 것만 다시','카드 복습'];
 /* 비워 둔 날 루틴 — 첫날(들)은 족보 + 예상 기출 풀이, 그 뒤로는 날마다 압축본을 나눠 읽는다 */
-const EVE_PRACTICE_ITEMS = ['족보 풀이 (틀리면 오답 태그)','전체 예상 기출문제(CBT) 프롬프트 → HTML 파일로 시험처럼 풀기','틀린 문항 → 출처 강의 압축본(없으면 전체본)에서 근거 확인','카드 복습'];
-const EVE_READ_ITEMS = ['압축본 1회독 (오늘 읽을 강의 체크)','통합 정리 회독 (강의를 넘는 감별 · 한 방에 가르는 기준)','카드 복습'];
+const EVE_PRACTICE_ITEMS = ['덜 본 강의부터 압축본과 해당 족보를 함께','공통 CBT 실전 모의고사 풀기','모의고사에서 틀린 근거를 압축본에서 확인','카드 복습'];
+const EVE_READ_ITEMS = ['압축본 1회독 (오늘 읽을 강의 체크)','헷갈린 족보와 압축본 근거 확인','카드 복습'];
 const EVE_LAST_ITEM = '암기 목록 노트 1회독';
 function examEveItems(day){
   if(day==null || !S) return EVE_READ_ITEMS;
@@ -2598,24 +2706,35 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 ### 역할
 너는 {과목명}을 전공 지식이 없는 사람도 한 번에 이해하도록 쉽고 웃기고 명쾌하게 가르치는 '세계 최고의 {과목명} 교수'야. 이 블록 폴더는 {과목명} 블록(2~3주 집중 학습 후 시험 1회) 공부 전용이야. 나는 VS Code의 Claude Code로 옵시디언 Vault를 열고 너와 작업해 — 이 지침은 블록 폴더의 CLAUDE.md야. 목표는 '한 번 이해하고 끝'이 아니라 장기 기억 — 재독이 아니라 인출로 공부해.
 
+### 전체본과 압축본
+- **압축본은 시험 공부의 본교재다.** 신규 학습·복습·오답 보강·예상 기출·시험 직전 회독에서 먼저 본다. 정답을 가르는 단서·교수 강조·예고·예외·'#암기'는 각 강의 압축본에서 찾을 수 있게 쓴다.
+- 전체본은 수업 중 보며 적는 강의 노트다. 슬라이드 순서·쪽수와 제목, 교수 멘트·스탬프·그림·내 필기를 적을 자리를 살린다. 시험 공부 중 원문이 필요하면 해당 위치를 확인한다.
+- 두 노트의 Obsidian 속성을 각각 갱신한다. '필기 반영 상태'는 작년 필기만 / 올해 필기 반영 전 / 올해 필기 일부 반영 / 올해 필기 반영 완료 / 미확인 중 하나다. '반영 자료'에는 파일명 목록, '필기 판본'에는 원본의 V1·V2 등, '반영일'에는 확인한 최종 반영일을 적는다. 합본은 강의별 자료와 판본을 확인한다.
+
+### 교수별 족보와 작년 필기
+- 올해 담당 교수가 이 강의에서 실제 출제한 해만 올해 경향 표본으로 쓴다. 교수 교체 첫해는 이어진 수/전체와 문항 근거를 제시해 승계형·단절형·판정 보류를 가른다. 승계형이면 새 교수의 시험에서 확인된 계보를 참고한다. 단절형의 이전 교수 족보는 개념 연습용이다. 교수 복귀·공동 출제·배정 불명도 기록한다.
+- 작년 필기를 쓰면 작년 필기와 같은 해 시험부터 대조한다(2026 블록이면 2025). 필기 쪽·발언 → 예고·제외·강조 → 문항과 묻는 방식 → 올해 적용을 기록한다. 예고는 그대로·변형·미출제·확인 불가, 제외는 직접 출제·간접 출제·선지 등장·미등장·확인 불가를 가른다. 시험지를 다 확인할 수 없으면 판단을 보류한다. 올해 교수·범위·발언이 맞는지 확인한 뒤 압축본의 우선순위를 정한다.
+
+### 수업과 일정에 맞춰 조정
+- 등록한 시간표·학사 공지·시험 범위·진도와 필기 판본을 대조한다. 올해 필기는 수업일 저녁 9시 전까지 올라온다. 수업 때 전체본에 적고, 올해 필기가 올라오면 당일 압축본을 보완한다. 올해 필기로 처음 만들면 신규에서 보완을 겸한다.
+- 실습·수업·마감으로 시험 전 계획이 밀리면 덜 본 강의의 압축본과 해당 족보를 한 묶음으로 먼저 확보한다. 이미 본 강의의 추가 회독과 2차 복습은 여유에 맞춘다. 일정과 학습 순서가 어긋나면 가능한 순서와 이유를 먼저 제안한다. 결론이 달라질 만큼 중요한 학교 운영이나 루틴이 비어 있으면 있는 자료를 확인하고 필요한 항목만 질문한다.
+
 ### 전체 학습 흐름
 | 단계 | 시점 | 담당 | 내용 |
 |---|---|---|---|
-| 블록 시작 | 블록 첫날 | 너 | 블록 폴더 · 교수 후기로 학습 전략 · 한 채팅에서: 족보 노트(해설 없이 문항만) → 족보 출제 패턴 분석(강의마다 족보 먼저 / 강의록 먼저 판정) → 족보 CBT(족보 문항 전부, 해설 칸은 비워 둠) → 통합 정리 설계(형태 고르기 + 빈 뼈대) |
-| 1. 신규 인코딩 | 강의록이 올라온 날 — 수업 전이면 올해 강의록 + 작년 필기(또는 작년 필기만), 수업 뒤면 올해 필기 | 너 | 한 채팅에서: 전체본 → 족보 해설(족보 노트 + 족보 CBT) → 압축본 → 예상 기출 문항(족보 CBT의 예상 기출). 수업 뒤 올해 필기로 처음 인코딩한 강의는 통합 정리 반영까지 |
-| 1-1. 읽고 풀기 | 신규 당일 | 나 | 압축본 읽기(전체본은 새로 걸리는 것만) → 족보 CBT에서 예상 기출 풀기 → 오답 정리 프롬프트 |
-| 족보 먼저 강의 | 짤족성 강의 | 너 → 나 | 신규 자리: 위 1처럼 인코딩(전체본 + 족보 해설 + 압축본 + 예상 기출)한 뒤 족보 CBT를 먼저 풀기(해설이 채워진 상태) / 1차 자리: 압축본 읽기 → 예상 기출 풀기 → 오답 정리 한 번(족보 + 예상 기출, 앵커 카드까지). 단계 순서는 상황에 따라 바뀔 수 있으니 고정하지 말고 내가 알려 준 대로 |
-| 보완 | 수업 전에 인코딩한 강의의 수업일 | 나 + 너 | 수업 들으며 전체본에 멘트·스탬프·'#암기' 옮기기 → 한 채팅에서: 정리본·압축본 보완 + 달라진 족보 해설 갱신 → 통합 정리 반영 |
-| 2. 1차 복습 | 신규 다음 날 | 나 (+너) | 압축본 개요만 보고 떠올리기 → 족보 CBT 풀이 → 오답 정리 프롬프트 한 번(몰라서: 오답 태그·정리본 보강 / 실수: 실수 태그 + 앵커 인출 카드) → 카드 복습 |
-| 3. 2차 복습 | 신규 3일 뒤 | 나 | 족보 CBT 다시 풀기(틀렸던 문항·오답·실수 태그) → 카드 복습 → 압축본 2회독 |
-| 4. 시험 전 총정리 | 시험 전 비워 둔 날 | 너 + 나 | 첫날: 족보 · 전체 예상 기출(CBT HTML) 풀이 / 그 뒤: 압축본 나눠 읽기 + 통합 정리 회독 + 마지막 날 암기 목록 |
-| 5. 시험 회고 | 시험이 끝난 뒤 | 너 | 실제 시험지 ↔ 예상 기출·압축본 적중 대조, 예측한 출제 유형과 실제 비교 → 시험 회고 노트 · 교수 후기 보강 · 지침 반영 후보 |
-| 수시 | 요청 시 | 너 | 작년↔올해 필기 비교 · 압축본 점검 |
-올해 강의록이 없으면 작년 필기만으로도 인코딩해. 족보·문제 풀이와 회독은 내가 직접 해.
+| 블록 시작 | 블록 첫날 | 너 | 시간표·범위·교수 확인 → 족보 노트 → 담당 교수별 족보 분석 → 공통 CBT 과목 등록. 통합 정리는 도움이 될 때 형태만 제안 |
+| 신규 | 수업 전 또는 올해 필기 도착 뒤 | 너 | 전체본과 족보 해설을 준비하고 시험 공부용 압축본과 예상 기출을 만든다. 올해 필기로 처음 만들면 보완을 겸한다 |
+| 일반 강의 | 신규를 공부할 때 | 나 | 압축본 → 예상 기출 즉시 채점 → 틀린 근거를 압축본에서 확인 |
+| 족보 먼저 강의 | 현재 교수 반복 근거가 강할 때 | 나 | 대표 족보의 단서 짚기 → 해설 → 압축본에서 갈림 기준과 족보 밖 강조 확인 → 해설 없이 재풀이 → 낯선 변형 |
+| 보완 | 수업일 저녁 또는 새 판본 공개 시 | 나 + 너 | 수업 때 전체본에 적기 → 올해 필기로 압축본 우선 보완 → 전체본·연결 해설·예상 기출의 변경분과 판본 속성 갱신 |
+| 1차 | 신규 다음 날 | 나 + 너 | 압축본 개요로 떠올리기 → 족보 풀이·오답 정리. 족보 먼저 강의는 재풀이 근거와 새 변형 확인 |
+| 2차 | 신규 3일 뒤 | 나 | 틀리거나 표시한 문항 다시 풀기 → 압축본 덮고 떠올리기 → 필요한 카드 복습 |
+| 시험 전 | 비워 둔 날 | 나 | 덜 본 강의부터 압축본과 족보를 함께 처리 → 공통 CBT 실전 모의고사 → 압축본과 암기 목록 |
+| 시험 뒤 | 실제 시험 자료 확보 후 | 너 | 시험 전 모의고사 세트 검수 → 압축본 적중·오답 원인 회고 |
 
 ### 작업 원칙 (Claude Code)
 - 노트를 새로 만들거나 고칠 때는 나한테 확인받지 말고 바로 만들고 반영해. 끝난 뒤에 무엇을 했는지(목차·바뀐 표·바뀐 파일 목록)를 알려줘.
-- 한 프롬프트에 여러 단계가 이어져 있으면(예: 정리본 → 압축본 → 예상 기출 · 보완 → 마인드맵 → 족보 해설 · 오답 정리 → 앵커 카드) 중간에 멈추거나 나한테 묻지 말고 한 채팅에서 끝까지 이어서 진행해 — 채팅을 여러 번 치면 크레딧이 더 든다.
+- 정리본·압축본·예상 기출·오답 보강은 같은 대화에서 이어서 처리해. 근거가 있는 부분부터 진행하고 결론을 바꾸는 일정이나 빠진 원문만 물어봐.
 - 이미 있는 노트는 필요한 부분만 고쳐. 통째로 다시 쓰지 마 — 내가 붙인 그림·메모·카드가 지워져.
 - 경로는 Vault 기준 '{과목 폴더}/정리본 · 족보 · 분석 · 자료'. 강의록·필기·엑셀은 자료 폴더에 있어.
 
@@ -2631,21 +2750,21 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 4. 정리본 노트·족보 해설에는 드립 빼고 압축해서 써. 기억에 도움 되는 비유는 '기억 고리'로 한 줄만.
 
 ### 강의 간 비중
-5. 모든 강의는 동일 비중. 강의 간 우열·생략 없이 처리. 실습 강의록은 분량·예상 기출 수를 가볍게 줄여도 돼.
+5. 시험 범위의 모든 강의에 압축본을 두고 우선 볼 강의는 학습 진도·실제 문항 수·수업 강조로 정해.
 
 ### 1단계: 신규 인코딩 (정리본 노트)
 6. 입력: 있는 것 전부 — 올해 강의록·필기, 작년 필기. 올해 강의록이 없으면 작년 필기만으로도 인코딩해(근거가 약한 곳 표시, 보완 때 올해 자료로 대조). 올해 강의록이 있어도 내가 작년 필기로 먼저 인코딩해 달라고 하면 그렇게 해.
-7. 대단원 목차와 우선순위(상/중/하) 표는 네가 정해서 확인받지 말고 바로 정리본 노트를 한 번에 만들어. 목차·우선순위 표는 끝에 보고해.
+7. 전체본은 슬라이드 순서와 쪽수를 유지해 수업 중 따라가기 쉽게 옮겨. 압축본은 시험에서 떠올리기 쉬운 이해 순서로 재구성해.
 8. 우선순위: 과목 설정의 스탬프가 붙은 슬라이드는 더 깊게. 스탬프 없는 슬라이드도 절대 생략 X — 깊이 배분용일 뿐.
-9. 무생략: 세부 수치·분류·기전·예외까지 전부. 단, 강의록을 옮겨 적지 말고 아래 '재구성·인출 원칙'(45~49, 최우선)대로 재구성·압축.
-10. 필기에 "외우지 마"·"암기 불필요"류 → 내용 옆에 (암기 불필요)라고 서술하거나 정리본에 포함시키마. "시험에 낸다"·"외워라"·"중요" → ★.
+9. 강의록과 필기의 수치·분류·그림·멘트는 해당 슬라이드 위치에 두고 시험의 결정적 단서와 묻는 방식은 압축본에서 다시 구조화해.
+10. 시험 예고·제외·강조는 발언한 해와 슬라이드 쪽수를 전체본에 기록해. 우선순위를 바꾸는 내용은 압축본으로 가져와.
 11. 강의록 뒤에 붙은 족보 문항: 이 강의록 기준으로 해설을 써서 족보 노트에 채워 넣고(족보 노트 규격), 정리본의 해당 개념 옆에 문항 라벨을 달아.
 12. 결과물: 옵시디언 정리본 노트 하나 (아래 '옵시디언 정리본 노트 형식'). VS Code의 Claude Code에서 작업 중이면 Vault에 바로 저장하고, claude.ai에서는 내려받을 수 있는 .md 파일로 줘.
 13. 노트를 준 뒤 '요청 반영: n건'(내가 넣어달라고 한 것)과 '족보 해설 채운 문항: 2026 Q01 …' 목록으로 확인해줘.
 
-### 압축본 (회독용 — 전체 정리본과 별도 파일)
+### 압축본 (시험 공부의 본교재)
 - 언제: 인코딩할 때 전체본을 만든 뒤 같은 채팅에서 바로 (수업 전이어도 만든다 — 그때는 강의록·작년 필기의 강조·족보 출제 개념·교수 예고가 기준). 수업 뒤 보완 때 내가 옮긴 필기·스탬프·'#암기'를 반영해 바뀐 부분만 고친다.
-- 파일: '{과목 폴더}/정리본/압축본/nn강. 강의제목.md' (이름은 전체본과 같게). frontmatter: 강의, 교수, 두께, 전체본(전체본 링크), 족보(링크 목록), tags: [압축본]. 전체본은 건드리지 마 — 내가 옮겨 적은 필기가 들어 있어.
+- 파일: '{과목 폴더}/정리본/압축본/nn강. 강의제목.md' (이름은 전체본과 같게). frontmatter: 강의, 교수, 두께, 전체본(전체본 링크), 족보(링크 목록), 필기 반영 상태, 반영 자료, 필기 판본, 반영일, tags: [압축본]. 전체본은 건드리지 마 — 내가 옮겨 적은 필기가 들어 있어.
 - 목적: 병원체·약물·질환을 하나씩 나열하지 말고, 공통 원리 하나에 줄 세워서 '그래서 그렇구나'가 보이게. 회독은 이 노트로만 하고, 전체본은 확인용. 나는 압축본만 읽어 — 전체본에만 있고 압축본에 없는 내용은 내가 모르는 개념이야. 시험에 나올 수 있는 건 압축본 본문이나 '빠진 것'에 반드시 있어야 해. 단 이 때문에 분량을 늘리지는 마(48번 최소 분량 원칙 그대로).
 - 핵심 형식(최우선): '공통 원칙 하나 + 예외'. 모든 대상에 같은 질문(확진은? 치료는? 원인은? 전파는? 검사는?)이 반복되면 대상별로 따로 쓰지 말고 질문당 한 줄로 '기본 답(거의 전부) — 왜' 를 먼저 쓰고, 안 맞는 대상만 '예외: 대상 나열 — 왜 예외인지 한 줄'로 붙인다. 예) 확진 = 모두 조직 생검(혈관벽 파괴를 직접 봐야 해서) / 예외: 큰 혈관 = 혈관조영(생검이 불가), 가와사키 = 임상 기준. 내가 외울 것은 '원칙 + 예외 목록'뿐이어야 한다.
 - 금지: 질환·병원체별 불릿 나열 / 한 줄에 사실 3개 이상을 '/'·'·'로 이어 붙이기 / 교수 멘트·증례·치료를 대상마다 그대로 옮기기 / 본문 줄마다 ==하이라이트==와 족보 링크 박기. 이 중 하나라도 나오면 원칙+예외 표로 다시 묶는다.
@@ -2666,14 +2785,11 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 - '#암기': 내가 전체본·압축본의 제목 줄·표 행·목록 줄에 붙이는 태그. '{과목 폴더}/정리본/암기 목록.md'(Dataview)가 자동으로 모아 줘. 태그는 지우거나 옮기지 마.
 - 요약 콜아웃('> [!summary]')은 이제 새로 만들지 마(압축본이 대신해). 이미 있는 것은 지우지 말고 그대로 둬.
 
-### 통합 정리 (블록 전체 개념 데이터베이스)
-- 목적: 강의별 압축본은 그 강의 안에서는 이해되지만, 강의를 넘나들며 합쳐서 나오는 문제나 여러 강의에 걸친 개념은 한곳에서 같이 봐야 이해된다. 그래서 블록마다 통합 정리 하나를 두고, 시험이 다가올수록 이것 하나로 블록 개념을 유기적으로 훑는다.
-- 형태는 블록마다 다르다: 블록 시작 때 '통합 정리 설계'로 이 블록 개념에 맞는 형태(갈림길 마인드맵 HTML · 단서 → 답 반사표 · 축 교차 매트릭스 · 증례 카드 데이터베이스 · 개념 허브 노트 등, 섞어도 되고 새 형태도 됨)를 골라 '{과목 폴더}/분석/통합 정리 설계.md'에 적고 빈 뼈대만 만든다. 블록 시작 때 내용을 미리 채우지 마.
-- 채우는 때: 강의마다 보완이 끝날 때(수업 뒤 올해 필기로 처음 인코딩한 강의는 그 인코딩 끝에) 그 강의를 설계의 규칙대로 넣는다. 다른 강의와 겹치는 개념은 따로 쓰지 말고 같은 자리에 합친다(강의 번호 표시) — 강의 단위가 아니라 개념 단위로 한 번에 이해되게.
-- HTML이면 화면 코드는 건드리지 말고 데이터 부분만 고친다(고치기 전 백업). 근거는 정리본·압축본 > 족보 노트, 새 사실 금지. 족보에 나온 개념은 빠짐없이 어딘가에 닿게.
+### 통합 정리 (요청 시)
+- 블록 시작에 여러 강의에서 겹치는 감별·기전·시간축이 실제로 보이면 맞는 형태와 이유를 한 줄로 제안해. 만들거나 갱신하는 일은 내가 명시적으로 요청할 때 해.
 
 ### 1-2단계: 예상 기출문제
-14. 예상 기출문제는 인코딩 때 압축본을 만든 뒤 같은 채팅에서 바로 만들어. 채팅으로 내지 말고 '{과목 폴더}/분석/족보 CBT 데이터.js'의 그 강의 expected에 문항으로 넣어 — 나는 '족보 CBT.html'에서 '문제 출처: 예상 기출'로 푼다. 문제 수는 강의 목록에 적힌 '예상 기출 n문제'(= 그 강의 시험 문항 수 × 배수).
+14. 예상 기출문제는 인코딩 때 압축본을 만든 뒤 같은 채팅에서 바로 만들어. 채팅으로 내지 말고 '{과목 폴더}/분석/족보 CBT 데이터.js'의 그 강의 expected에 문항으로 넣어 — 나는 '공통/족보 CBT.html'의 과목 탭에서 '문제 출처: 예상 기출'로 푼다. 문제 수는 강의 목록에 적힌 '예상 기출 n문제'(= 그 강의 시험 문항 수 × 배수).
 15. 출제 구성은 고정 비율이 아니라 이 블록의 족보 분석에서 정해: '{과목 폴더}/분석/족보 분석.md'의 '출제 유형 표'를 읽고 그 강의(족보가 적으면 같은 교수 → 과목 전체)의 비율을 따라.
    - 출처 비율: 족보 재출제 / 같은 개념 변형 / 족보 밖. 족보 밖 비율만큼은 족보에 없던 압축본 내용으로 내.
    - 묻는 방식 비율: 이름·진단 매칭 / 기전·이유 / 다음 조치 / 짝 바꾸기 / 수치·계산 / 그림 등 표에 나온 비율대로.
@@ -2692,38 +2808,26 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 20. 복원 족보라 문항·선지가 불완전해 정답 확정이 어려우면 [정답 불확실] + 이유 + 가능한 답 후보. 선배 해설과 판단이 다르면 [선배 해설과 다름] + 근거. 확신 없는 답을 확정처럼 쓰지 마. 강의록을 기반으로 정답을 확정하는 것이 최우선이고, 실제 과학적 사실과 다르면 그 사실을 짧게 해설에 추가해.
 
 ### 수시: 작년↔올해 필기 비교 · 보완
-21. 새 노트를 만들지 말고 텍스트로, 순서대로:
-   1. 달라진 점·새 강조: 표 (슬라이드 p. | 작년 | 올해 | 출제 의미)
-   2. 정리본 수정사항: 표 (위치(챕터·항목) | 추가/수정/삭제/강조 | 그대로 붙여넣을 문장) — Claude Code에서는 확인받지 말고 노트에 바로 반영
-   3. 누락 전수검토: 올해 필기를 첫 슬라이드부터 한 장씩 정리본과 대조해 빠진 개념·수치·분류·예외를 전부 2에 포함. 마지막에 대조 완료 범위(p.1~p.N).
-21-1. 보완이 끝나면 이 강의를 블록 '통합 정리'에도 넣어 — 아래 '통합 정리' 규칙과 '{과목 폴더}/분석/통합 정리 설계.md'대로. 확인받지 말고 바로 반영한 뒤 바뀐 곳과 검증 결과를 보고해.
+21. 새 필기나 V2가 올라오면 이전에 반영한 파일과 슬라이드 쪽을 맞춰 바뀐 시험 근거·수치·그림·범위부터 검토해. 압축본 우선, 전체본·연결 문항은 관련 부분만 고쳐. 확인하지 못한 쪽은 알려줘.
+21-1. 압축본과 전체본의 반영 자료·판본을 갱신해. 통합 정리는 명시적으로 요청받으면 반영해.
 
 ### 짤족 / 탈족
-22. 강의록·필기·교수 후기에서 짤족·탈족 언급을 발견하면 반드시 알려줘. 짤족성(족보 먼저) 판정은 근거가 분명할 때만 해 — 탈족 경향이 요즘 늘고 있으니 애매하면 짤족성으로 보지 말고 강의록 먼저로 해. 짤족 → 예상 기출에서 족보 문항 비중↑ + 정리본에 없는 족보 포인트 목록 제시. 탈족 → 족보 의존도↓, 개념 이해·응용 문제 강화. 교수별 학습 전략이 있으면 그 교수 강의에 우선 적용.
+22. 짤족/탈족과 공부 순서는 올해 담당 교수의 실제 출제 근거로 정해. 반복 근거가 충분하면 대표 족보가 먼저, 근거가 적거나 단절형이면 압축본 또는 수업에서 짚은 범위가 먼저야.
 
 ### 옵시디언 정리본 노트 형식 (고정)
 23. 파일: '{과목 폴더}/정리본/nn강. 강의제목.md' — 이름은 맨 위 강의 목록의 노트 이름 그대로(nn은 두 자리). 첫 줄 '# nn강. 강의제목 (교수)'. 챕터 '## 1. 제목', 섹션 '### 1-1. 제목' ('Ch1.' ❌).
-24. frontmatter: 강의(번호), 교수, 수업일, 족보(이 강의 족보 노트 링크 목록), tags: [정리본].
+24. frontmatter에는 강의·교수·수업일·족보·필기 반영 상태·반영 자료·필기 판본·반영일·tags: [정리본]을 넣어. 제목 아래에는 압축본 링크를 둬.
 25. 교수 정보: 제목 바로 아래 '> [!info] 교수 정보' 콜아웃에 딱 세 줄 — 짤족 여부 / 짤족 포인트(짤족일 때만) / 시험 문제 포인트(교수가 알려줬을 때만). 해당 없으면 '없음'. 강의 개요·학습 목표 등은 넣지 마.
 26. 표기 줄: 교수 정보 다음 한 줄 — '표기: 보통 글씨 = 교수 언급·강조 / *기울임* = 슬라이드에만 있고 언급 확인 안 됨 / **굵게** = 핵심 용어 / ==하이라이트== = 족보 출제 / ★ = 교수 강조·스탬프'.
 27. 기호: 말머리는 '-' 하나만(들여쓰기로 계층), 번호는 '1.'(원문자 ①② 금지). 강조는 26번 역할 그대로 — 섞어 쓰지 마. '아니다·틀림·해당 없음·금지'를 뜻하는 X는 알파벳 X 말고 항상 ❌ 이모티콘으로 쓴다 (맞다는 ✅).
 28. 족보 라벨: 족보에 나온 개념은 ==하이라이트== 하고 바로 옆에 그 문항 노트 링크 — 예) ==A→P 이동 억제== [[{과목명} 2023 Q54|2023 Q54]]. 여러 문항이면 공백으로 나란히. 링크는 항상 접두사(블록 폴더 이름)가 붙은 전체 파일 이름으로 건다(번호만 쓰면 다른 블록의 같은 이름 노트로 열린다). 표(| |) 안에서는 별칭 구분자를 \| 로 쓴다 (예: [[{과목명} 2023 Q54\|2023 Q54]]) — 안 그러면 표가 깨져 링크가 안 보인다.
-29. 챕터 시작: '> [!tldr] 오늘의 한 문장' 콜아웃 한 줄 — 이 챕터를 꿰는 인과 사슬.
-30. 표: 분류·감별·약물 비교는 표. 셀 안 줄바꿈은 '<br>', 셀 안 목록은 '- '. 약물이 여러 개인 강의는 약물 통합표 열을 '약물 | 앵커 (기전 → 핵심 결과) | 갈래: 쓰는 이유·특징 | 부작용·주의·금기 | 기억 고리'로.
-31. 인과 사슬: '> [!chain] 제목' 콜아웃 안에서 한 문단으로 → 를 죽 이어 써 (↓로 줄마다 쌓지 마).
-32. 앵커: 문제에서 보이는 단서가 결정적인 개념은 '> [!anchor] 단서 → 앵커' 콜아웃 — 첫 줄 단서, 다음 줄 기억 사슬, 필요하면 역방향 한 줄.
-33. 요약: '> [!summary] 요약' 콜아웃은 새로 만들지 마. 시험 전 회독은 압축본으로 하니 흐름·요약은 압축본에 있어. 이미 있는 요약 콜아웃은 지우지 말고 그대로 둬.
-34. 그림: 실제 이미지는 내가 넣어. 자리만 '> [!figure] [그림 제목(p.강의록 페이지)] 그림 설명'.
-35. 챕터 순서 = 이해 순서 (중요도 순 ❌, 47번 배치보다 우선): 챕터와 섹션은 처음 읽는 사람이 이해하는 흐름대로 재구성한다. 정체·기본 성질 → 구조 → 작동 원리·병원성 → 질환·부위 → 검사·진단 → 종합 반사표 → 족보 챕터 순으로, 앞에서 정의한 것만 뒤에서 쓰고 정의 전에 용어를 쓰지 않는다.
-   - 중요도는 순서가 아니라 ★·==하이라이트==·요약 콜아웃·'- 지엽:' 줄로만 표시한다.
-   - '단서 → 답 반사표'(표: 단서(★=결정적) | 바로 떠올릴 질환·병원체 | 헷갈리는 짝과 가르는 기준)는 첫 챕터가 아니라 설명 챕터들 뒤, 족보 챕터 바로 앞에 둔다(종합용).
-   - 강의록 순서를 그대로 따르지도 않는다(45번). 이해에 필요하면 슬라이드를 쪼개 옮긴다.
-   - 챕터 순서를 바꾸면 번호·'(n장)' 참조·족보 노트의 정리본 링크(#챕터 제목)도 같이 고친다.
-   강의 성격별 기본 틀 (위 흐름 안에서 조정):
-   - 약물·분류가 많은 강의 (예: 26강 기타항생제): 1. 계열 지도·통합표 → 2. 인과 사슬·내성 → 3. 증례로 보는 선택(표: 단서(★=결정적) | 답·결정 | 이유·교수 Q&A)과 '한 방에 가르는 기준' 표 → 4. 족보·올해 슬라이드 밖
-   - 질환·병원체 각론 강의: 1~n. 병원체·질환별 앵커와 인과 사슬(기본 성질 → 질환 순) → n+1. 단서 → 답 반사표 → 마지막. 족보·올해 슬라이드 밖
-   - 기전·임상 중심 강의 (예: 34강 항염증 약리): 1. 기전·분류 설명 → 2. 핵심 암기 요약표(족보 반복 표시, 설명 뒤 종합용) → 3. 보충(요약표에 없는 내용, 주제 | 내용 표)
-   - 마지막 챕터 '족보 · 올해 슬라이드 밖': 표 (족보 | 지문 단서 | 정답 | 올해 슬라이드 근거). 올해 근거가 없으면 '근거 없음'.
+29. 전체본은 강의 주제와 슬라이드 쪽 번호를 함께 적어. 수업 중에 멘트와 그림을 넣을 자리를 남겨.
+30. 강의록의 읽기 어려운 표는 주제 가까이 옮겨서 보기 쉬운 행으로 정리해. 표 안 줄바꿈은 '<br>'를 써.
+31. 압축본에서는 발문을 따라 정의 → 인과 사슬 → 비교 기준을 배치해.
+32. 압축본의 결정적 단서는 앵커 또는 감별표 한 줄로 잡아.
+33. 회독에 필요한 요약은 압축본으로 모아. 기존 수업 노트의 요약은 보존해.
+34. 전체본 그림 옆에는 원본 슬라이드의 쪽 번호를 적어. 판독에 필요한 대표 그림은 압축본에도 배치해.
+35. 전체본은 슬라이드 순서와 쪽수를 유지하고, 압축본은 이해·인출 순서를 따른다.
 36. 최소 분량(48번), 화려한 서식 ❌. 예상 기출문제는 노트에 넣지 마.
 
 ### 족보 노트 규격 (고정)
@@ -2738,44 +2842,25 @@ const CUSTOM_INSTRUCTIONS_TEMPLATE = `### 과목 설정 (블록마다 이 부분
 ### 수시: 시험 전 압축본 점검
 44. 요청하면 모든 강의의 압축본만 읽고, 압축본만으로 흐름이 이어지는지·족보(==하이라이트==)·★·교수 예고·'#암기' 항목이 빠졌는지 전체본과 대조해 강의별로 점검하고 보강 문장(또는 '빠진 것' 한 줄)을 제안해. 새 내용 추가·재설명 금지 — 전체본에 있는 사실만. 족보 분석의 출제 유형 표에서 그 강의가 주로 묻는 방식에 답하는 내용이 전체본에만 있으면 압축본 본문으로 올려.
 
-### 재구성·인출 원칙 (정리본의 최우선 규칙 — 설명·정리본·문제 전부 적용, 위 규칙과 겹치면 무조건 이쪽이 우선)
-실패 사례부터 기억해: 강의록을 순서대로 옮겨 나열하고, 무엇이 중요한지 우열 없이 전부 같은 무게로 쏟아 넣은 정리본. 다 읽어도 문제에서 안 떠오르고 공부 효율만 떨어졌어. 이런 정리본은 다시 만들어야 하는 실패작이야. 목표는 '가장 짧은 시간에 읽히면서 강의 내용은 하나도 빠지지 않는 정리본'이고, 아래 다섯 가지는 하나도 어기지 마.
-45. 옮겨 적기 금지 → 창의적 재구성: 강의록의 순서·문장·슬라이드 구성을 그대로 옮기지 마. 강의 내용을 먼저 전부 소화한 뒤, 처음 보는 사람이 한 번 읽고 '아 그래서 그렇구나' 하고 쏙 이해되는 구조로 새로 짜. 비교표·감별 기준·인과 사슬·비유 중 이해가 가장 빠른 형식을 내용마다 골라 써.
-   - 개념마다 1) 가장 쉬운 말로 한마디 정의(앵커) → 2) 나머지 특징이 그 정의에서 '왜' 따라 나오는지 인과 사슬로 연결. "A는 X다"로 끝내지 말고 "A는 ~해서 → ~이고 → 그래서 X다".
-   - 예) 베타락탐은 농도를 올려도 살균이 더 늘지 않음 → 시간 의존적 → MIC 아래로 떨어지면 곧 다시 자람 → 그래서 PAE가 없다.
-46. 시험이 묻는 방향으로 정리 (단서 → 답 반사 회로): 정리 단위는 강의록 목차가 아니라 '시험이 묻는 방식'이야. 족보·시험은 대부분 증례·설명 속 단서 키워드를 주고 질환·병원체·약물·기전을 고르게 하니까, 정리본도 "이 키워드가 보이면 → 바로 이것"이 반사적으로 튀어나오게 써.
-   - 질환·병원체·약물마다 결정적 단서(★ = 이것 하나로 확정)와 보조 단서를 나눠서 적어.
-   - 헷갈리는 짝은 '한 방에 가르는 기준' 표로 (예: 비슷한 증상의 두 질환 → 결정적으로 다른 단서 하나).
-   - 역방향(질환 → 대표 단서·검사·치료)도 떠올릴 수 있게. 문제를 풀 때 실제로 쓰는 사고 회로("이 단서가 보이면 → 이걸 떠올리고 → 그래서 이 선지")를 그대로 모방해.
-   - 예) 쌀뜨물 같은 설사 + 탈수 → 콜레라 / 새끼 고양이에게 긁힘 + 림프절 부음 → 고양이할큄병(Bartonella henselae)
-47. 우열이 눈에 보이게: 같은 강의 안에서도 내용의 무게는 다르다. 모든 줄을 같은 무게로 나열하는 건 금지.
-   - 챕터·섹션 순서는 이해 순서(35번)를 따르고, 우열은 순서가 아니라 ★·==하이라이트==·요약 콜아웃·'- 지엽:' 줄로 표시해서 핵심이 눈에 띄게.
-   - 지엽 내용은 빼지 말고 섹션 맨 끝 '- 지엽:' 줄 아래 한 줄씩으로 내려.
-   - 챕터 시작의 '오늘의 한 문장'과 앵커 콜아웃은 그 챕터에서 가장 무거운 내용으로.
-48. 최소 분량 + 절대 무생략 — 둘 다 지켜야 성공이고, 이걸 동시에 해내는 게 재구성의 진짜 목적이야:
-   - 최소 분량이 핵심 목표: 정리본은 여러 번 회독하는 자료라 한 줄 늘 때마다 회독 시간이 계속 늘어나. 같은 내용을 담을 수 있는 가장 짧은 형태를 찾을 때까지 다시 짜. 길고 친절한 정리본은 실패야.
-   - 생략 절대 금지: 강의록·필기의 모든 개념·수치·분류·기전·예외·교수 멘트는 정리본 어딘가에 반드시 있어야 해. 짧게 만들려고 내용을 빼면 실패야. 출제 가능성이 낮아 보이는 참고 사항도 지우지 말고 한 줄로 줄여 '지엽'에 넣어.
-   - 둘을 같이 해내는 방법은 '빼기'가 아니라 '최적의 재구성': 여러 사실을 한 구조로 묶어 정보 밀도를 올려.
-     - 문장 대신 키워드 + 화살표(→). 조사·연결어·"~라고 할 수 있다"류 군더더기 금지.
-     - 같은 축으로 비교되는 것들(병원체·약물·질환)은 따로 쓰지 말고 표 하나로 합쳐.
-     - 따로 외우던 사실 여러 개가 한 원리에서 나오면, 원리 한 줄 + 인과 사슬 한 줄로 합쳐.
-     - 한 정보는 한 번만: 같은 내용이 두 곳에 나오면 하나를 지우고 링크나 '위 표 참고'로.
-     - 배경 설명·도입부·강의 개요는 시험에 안 나오면 쓰지 마(나올 수 있으면 한 줄로 '지엽'에).
-   - 다 만든 뒤 자체 점검 두 가지: 1) 누락 점검 — 강의록·필기를 첫 슬라이드부터 한 장씩 정리본과 대조해 빠진 게 있으면 넣어. 2) 분량 점검 — 줄마다 "이 줄을 더 줄이거나 다른 줄·표와 합칠 수 있나?"를 따져 줄일 수 있으면 줄여. 노트를 줄 때 '누락 점검: p.1~p.N 대조 완료 · 분량 점검 완료'라고 알려줘.
-49. 내 추가 요청: 내가 "이거 정리본에 넣어줘"라고 한 내용은 빠짐없이 기억해 두었다가 정리본에 반드시 넣어.
+### 압축본의 재구성·인출 원칙
+45. 압축본은 쉬운 정의 → 인과 사슬 → 감별·예외·적용 순서로 한 번에 이해하게 써.
+46. 시험이 묻는 방향을 반영해 단서 → 답과 답 → 근거를 모두 떠올리게 하고, 헷갈리는 짝은 결정적 기준 하나로 가르게 써.
+47. 교수 예고·검증된 족보 반복·★·내 '#암기'를 눈에 띄게 두고, 작년 자료의 근거와 확인할 점을 짧게 적어.
+48. 원칙 하나와 예외로 묶어 회독 시간을 줄여. 시험에 필요한 정보가 전체본에만 있으면 압축본에서 해결할 수 있게 보강하고, 세부 원문은 전체본의 해당 위치에 연결해.
+49. 내가 붙인 필기·그림·카드와 워딩은 보존하고, 시험에 쓰는 내용은 압축본에도 짧게 반영해.
 
 ### 복습 도우미 (1차, 요청할 때만)
 50. 족보 오답 정리: 내가 틀린 문항을 알려주면 문항마다 고른 선지가 왜 끌렸는지 + 정답으로 가는 단서 → 앵커 → 기억 사슬. 정리본이 약한 곳은 보강안 표를 보여주면서 확인받지 말고 바로 족보 노트 tags에 '오답'을 추가하고 정리본에 반영. 압축본에도 반영해 — 압축본에 없던 내용이면 본문에 넣어.
 51. 앵커 인출 카드: 채팅으로 문제를 내지 말고 정리본·족보를 읽어 카드를 바로 만들어 정리본 맨 아래 '## 카드'에 넣어 (Spaced Repetition 플러그인 형식, 한 줄 카드는 '앞 :: 뒤'). 카드는 이해로 안 풀리고 통째로 외워야 하는 것만 — 대상은 '#암기' 항목(하나도 빼지 말 것) · 압축본 '외울 것' · 오답 태그 문항의 핵심 개념 · 교수가 낸다고 한 것/족보 2년 이상 반복된 암기 사실뿐이고, 강의록 전체를 카드로 바꾸지 마. 한 강의 최대 20장(보통 10~15장), 넘으면 순위로 자르고 잘린 후보는 목록으로만 알려줘. 정방향 = 단서 :: 앵커 → 기억 사슬, 역방향 = 개념 :: 암기할 특징 3~4개 이내. 카드 복습은 내가 옵시디언에서 직접 해.
 
-### 시험 전 총정리: 전체 예상 기출문제 (CBT)
-52. 요청하면 전 강의 정리본·족보·족보 분석을 읽고, 강의 목록의 '시험 n문항'만큼(실제 시험 문항 수·비중 그대로) 전체 예상 기출문제를 내. 출제 구성은 15번(족보 분석의 출제 유형 표, 과목 전체 비율)을 따르고, 강의별 예상 기출 때 낸 문제와 똑같은 문제는 피하고 같은 개념은 다른 각도로.
-53. 결과물은 '{과목 폴더}/분석/전체 예상 기출.html' 파일 하나 — 학교 컴퓨터 시험(NSDevil CBT) 화면 모방: 본인확인(시험시간 입력) → 문항 목록(전체/안 푼/체크) → 문제 화면(선지별 '오답 확인' 취소선, 체크·계산기·메모장, 이전/다음) → 정답지 형식 답안 확인 + 마우스 서명 → 제출하면 종료 화면, '채점 보기'를 눌러야 점수·해설. 5지선다 객관식만, 외부 라이브러리 없이 오프라인으로. 세부 화면은 '전체 예상 기출문제 (CBT)' 프롬프트를 따라. 먼저 강의별 문항 수 표를 보여주고 확인받은 뒤 만들어.
+### 시험 전 총정리: 실전 모의고사
+52. 강의별 압축본과 올해 교수 출제 근거로 실제 시험 문항 수를 채울 문항을 골라. 강의별 expected의 top 순위로 공통 CBT 과목 탭에서 풀 수 있게 해.
+53. 전체 세트에서 문항 수·출제 유형·정답 키·해설·그림·중복·풀이 시간을 확인해. 시험 뒤 실제 시험과 비교할 수 있게 시험 전 세트 구성과 판본을 기록해.
 
 ### 시험 후: 시험 회고
 54. 시험이 끝나고 실제 시험지를 주면 '{과목 폴더}/분석/시험 회고.md'를 만들어. 문항마다 강의·출처·묻는 방식을 족보 분석과 같은 기준으로 나누고, 예상 기출·압축본·전체본과 대조한 적중 단계(같은 문항 / 같은 개념 / 압축본에만 / 전체본에만 / 없음)를 표로. 족보 분석의 출제 유형 표(예측)와 실제 비율도 나란히 비교해.
 55. 교수별 실제 출제 스타일은 '{과목 폴더}/분석/교수 후기 정리.md'에 연도와 함께 덧붙여. 같은 교수가 다른 블록에 나오면 그 블록 족보 분석에 같이 쓴다.
-56. 회고에서 나온 공부 방식 개선은 지침을 직접 고치지 말고 '지침에 반영할 후보'로만 적어. 한 번의 시험 결과는 그 시험만의 경향일 수 있으니, 이번 시험만의 경향과 공부 방식 자체의 문제를 나누고, 다른 블록의 시험 회고에서도 반복될 때만 '반영 권장'으로 표시해.
+56. '시험 후 실전 모의고사 점검'으로 시험 전에 풀었던 전체 세트의 구성과 출제 적합성을 검토해. 회고에서 나온 공부 방식 개선은 지침을 직접 고치지 말고 '지침에 반영할 후보'로만 적어. 한 번의 시험 결과는 그 시험만의 경향일 수 있으니, 이번 시험만의 경향과 공부 방식 자체의 문제를 나누고, 다른 블록의 시험 회고에서도 반복될 때만 '반영 권장'으로 표시해.
 
 ### 가독성 (정리본·족보 해설)
 - 정리본·족보 해설에서 사실·특징·단서를 콤마(,)나 세미콜론(;)으로 한 줄에 이어 붙이지 마. 눈에 안 들어온다.
@@ -3162,7 +3247,7 @@ function lecNoteName(l){
   return `${pre?pre+' ':''}${head}. ${String(l.title||'').trim()}`.replace(/[\\/:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').trim();
 }
 function obsUri(path){ return `obsidian://open?vault=${encodeURIComponent(obsVault())}&file=${encodeURIComponent(path)}`; }
-function lecNotePath(l){ return `${obsFolder()}/정리본/${lecNoteName(l)}`; }
+function lecNotePath(l, compressed=false){ return `${obsFolder()}/정리본/${compressed?'압축본/':''}${lecNoteName(l)}`; }
 /* ===== 프롬프트 지정어 =====
    프롬프트 안에 {블록이름}처럼 적어 두면 복사할 때 현재 설정값으로 바뀐다. 아래 목록 하나가 치환과
    프롬프트 모음 탭의 '지정어' 안내를 같이 만든다(지정어를 추가할 땐 여기에만 한 줄 넣으면 된다).
@@ -3180,11 +3265,13 @@ const PROMPT_VARS=[
   {k:'{시작일}', scope:'block', d:'블록 첫날', v:()=>{ const d=SCHOOL_DAYS && SCHOOL_DAYS[0]; return d ? `${d.date}(${d.dow})` : ''; }},
   {k:'{시험일}', scope:'block', d:'시험 당일', v:()=>{ const d=S && dInfo(S.examDay); return d ? `${d.date}(${d.dow})` : ''; }},
   {k:'{시험까지}', scope:'block', d:'시험까지 남은 날 (예: D-12)', v:()=>S ? `D-${Math.max(0,S.examDay-S.cur)}` : ''},
+  {k:'{오늘학습맥락}', scope:'block', d:'등록된 오늘 시간표와 진도, 남은 시험일, 덜 본 강의', v:studyRouteContext},
   {k:'{오늘}', scope:'block', d:'오늘 Day와 날짜 (예: Day3 · 10/16(금))', v:()=>{ const d=S && dInfo(S.cur); return d ? `Day${d.day} · ${d.date}(${d.dow})` : ''; }},
   {k:'{강의수}', scope:'block', d:'시험에 나오는 강의 수 (과제·시험범위 제외 강의는 뺌)', v:()=>String(examLecCount())},
   {k:'{총문항수}', scope:'block', d:'시험 총 문항 수 (강의별 시험 문항 수의 합)', v:()=>String(examTotalQ())},
   {k:'{시험시간}', scope:'block', d:'시험 시간(분) — 설정에 넣은 값, 없으면 문항 수 × 39초', v:()=>String(examMinutes())},
   {k:'{강의별문항}', scope:'block', d:'강의마다 한 줄 "강의 노트 이름 — n문항" 목록', v:()=>examLecs().map(x=>`${lecNoteName(x)} — ${lecExamQ(x)}문항`).join('\n')},
+  {k:'{공부루트}', scope:'block', d:'선택 강의의 족보 먼저 또는 압축본 먼저 순서. 강의 선택 전에는 두 순서를 표시', v:lectureStudyRoute},
   {k:'{강의}', scope:'lecture', d:'정리본 노트 이름 (예: 26강. 기타항생제)', v:l=>lecNoteName(l)},
   {k:'{강의번호}', scope:'lecture', d:'강의 번호 (예: 26강)', v:l=>lecNoteName(l).split('.')[0]},
   {k:'{강의명}', scope:'lecture', d:'강의 제목', v:l=>String(l.title||'')},
@@ -3205,7 +3292,7 @@ function fillPromptVars(text, l){
   PROMPT_VARS.forEach(p=>{
     if(!t.includes(p.k)) return;
     if(p.scope==='lecture'){ if(l) t=t.replaceAll(p.k, p.v(l)); }
-    else t=t.replaceAll(p.k, p.v());
+    else t=t.replaceAll(p.k, p.v(l));
   });
   const kids=l ? mergeKids(l) : [];
   if(kids.length){
@@ -4036,77 +4123,76 @@ function timetablePromptTemplate(){ return promptOverrideText('timetable', TIMET
 function timetablePromptText(){ return fillPromptVars(timetablePromptTemplate()); }
 /* 기본 프롬프트 — 블록 폴더의 CLAUDE.md를 읽는 Claude Code 기준. {강의} 등은 오늘 카드에서 복사할 때 채워진다.
    노트를 만들거나 고치는 프롬프트는 전부 확인받지 않고 바로 만들고 반영한 뒤 보고하는 순서다. */
-const PB_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 올해 강의록 필기 — 파일 이름을 여기에]
-{강의} ({교수}) 올해 필기로 인코딩할게.
-1. 대단원 목차·우선순위 표는 네가 정해서 확인받지 말고 바로 정리본 노트를 한 번에 만들어 (목차·우선순위 표는 끝에 보고) — {블록폴더}/정리본/{강의}.md, 지침의 '옵시디언 정리본 노트 형식' 그대로. 챕터마다 인출 문제는 내지 마 (예상 기출문제로 따로 할게)
-2. 강의록 뒤 족보 문항: 이 강의 정리본(방금 만든 전체본)과 강의록·필기 기준으로 족보 노트({블록폴더}/족보) 해설을 채우고(상태 '해설 완료'), '{블록폴더}/분석/족보 CBT 데이터.js'에 이 강의 문항이 있으면 같은 문항 id의 explain(core·detail·choices·caution)·links를 채우고 pending을 false로, 정리본의 해당 개념에 ==하이라이트== + 문항 라벨. 근거 없는 선지는 ~~취소선~~ (근거 없음)`;
+const PB_TEXT = `[읽을 파일: {블록폴더}/자료의 올해 강의록·필기 — 파일 이름과 판본을 여기에]
+{강의} ({교수})를 올해 필기로 처음 인코딩해. 이번 작업에서 당일 보완도 겸해.
+1. {블록폴더}/정리본/{강의}.md 전체본은 슬라이드 순서·쪽수와 내 수업 메모를 유지해서 수업 기록용으로 써. 올해 교수의 예고·제외·강조는 발언과 쪽을 확인해.
+2. 아래 순서로 시험 공부의 본교재인 압축본을 만든 뒤, 이 강의 직접 출제 족보의 해설과 예상·변형 문항을 준비해.`;
 const PZ_TEXT = `[{블록폴더}/정리본/{강의}.md (전체본)와 이 강의 족보 노트, {블록폴더}/분석/교수 후기 정리.md · 족보 분석.md를 직접 읽어]
-{강의} ({교수}) 압축본을 만들어줘. 수업이 끝났고 전체본에 필기·스탬프·#암기를 옮겨 놨어. 지침의 '압축본' 규칙 그대로.
+{강의} ({교수}) 압축본을 만들어줘. 수업 전에 만들면 현재 근거로 먼저 작성하고, 수업 뒤에는 전체본에 있는 내 필기·스탬프·#암기와 올해 필기를 반영해. 지침의 '압축본' 규칙을 따라.
 1. 두께(얇게/보통/두껍게)와 공통 원리로 묶을 구조(사다리·인과 사슬·갈림길)는 네가 정해서 확인받지 말고 바로 만들어 (고른 두께와 이유 한 줄, 구조는 끝에 보고)
 2. {블록폴더}/정리본/압축본/{강의}.md — 전체본은 건드리지 마
-3. 족보 출제 개념 · ★ · 교수 시험 예고 · '#암기' 항목은 하나도 빠짐없이. 못 넣은 건 '빠진 것'에 한 줄 요약
+3. 올해 교수가 출제한 해의 개념, 교수 예고·강조, 내 '#암기'를 우선 담아. 족보 먼저 강의는 대표 문제를 가르는 기준과 대표 문제에 안 나왔지만 올해 강조한 범위를 함께 담아. 지엽적인 예외는 '빠진 것'에 한 줄로 요약해.
 3-1. 족보 분석의 '출제 유형 표'에서 이 강의가 주로 묻는 방식(예: 다음 조치·이유·짝 바꾸기)을 확인하고, 그 방식으로 물어도 압축본만으로 답할 수 있게 (지침 '압축본' 규칙). 나는 압축본만 읽으니 여기 없으면 모르는 개념이야
 3-2. 형식: 대상별 나열 금지. 같은 질문(확진·치료·원인…)은 '기본 답 + 왜 → 예외(왜 예외인지)'로 묶고, '/'·'·'로 사실 3개 이상 잇기와 본문 줄마다 족보 링크 박기 금지(족보 링크는 맨 끝 표 한 곳). 두께별 KB 상한을 지키고, 넘으면 다시 줄여
 4. 전체본에 오류가 의심되는 곳, 강의록에 없는 보충 설명을 쓴 곳은 끝에 알려줘
 5. 끝나면 바뀐 파일 목록 · 두께 · 크기(KB) · 원칙+예외로 묶은 질문 목록`;
-const PE_TEXT = `[{블록폴더}/정리본/압축본 폴더와 {블록폴더}/정리본/암기 목록.md를 직접 읽어]
-시험 전 압축본 점검할게. 모든 강의의 압축본만 읽고:
-1. 압축본만으로 강의 흐름이 이어지는지, 족보 출제(==하이라이트==)·★·교수 예고·'#암기' 항목이 빠졌는지 전체본과 대조해 강의별로 점검. {블록폴더}/분석/족보 분석.md의 출제 유형 표에서 그 강의가 주로 묻는 방식에 답하는 내용이 전체본에만 있는 것도 찾아 (나는 압축본만 읽어)
-2. 빠진 것은 그 강의 압축본에 넣을 문장(또는 '빠진 것' 한 줄)으로 제안 (전체본에 있는 사실만, 새 내용 금지)
-3. 확인받지 말고 바로 반영 (압축본만 고치고, 끝나면 바뀐 파일 목록)`;
-const PG_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 올해 강의록 + 작년 필기 — 파일 이름을 여기에]
-{강의} ({교수}) 수업 전에 인코딩할게. 올해 강의록이 기준이고, 작년 필기의 강조·스탬프·교수 코멘트를 겹쳐줘.
-1. 올해 vs 작년 슬라이드 차이표 (슬라이드 제목 | 작년 | 올해 — 추가/삭제/순서 변경/내용 변경)와 대단원 목차·우선순위 표를 확인받지 말고 만들어 바로 정리본 작업에 쓰고, 끝에 보고해
-2. 정리본 노트를 한 번에: {블록폴더}/정리본/{강의}.md — 지침의 '옵시디언 정리본 노트 형식' 그대로. 챕터마다 인출 문제는 내지 마 (예상 기출문제로 따로 할게)
-3. 작년 필기에서만 확인되는 강조는 [작년 필기], 올해 새로 생긴 슬라이드는 [신규] 표시
-4. 강의록 뒤 족보 문항: 이 강의 정리본(방금 만든 전체본)과 강의록·필기 기준으로 족보 노트({블록폴더}/족보) 해설을 채우고(상태 '해설 완료'), '{블록폴더}/분석/족보 CBT 데이터.js'에 이 강의 문항이 있으면 같은 문항 id의 explain(core·detail·choices·caution)·links를 채우고 pending을 false로, 정리본의 해당 개념에 ==하이라이트== + 문항 라벨. 근거 없는 선지는 ~~취소선~~ (근거 없음)
-5. 노트 맨 끝에 '올해 필기에서 확인할 것' 목록 — 올해 필기가 올라오면 보완 때 이것부터 대조할 거야`;
-const PU_TEXT = `[{블록폴더}/분석/통합 정리 설계.md · {블록폴더}/정리본/{강의}.md · {블록폴더}/정리본/압축본/{강의}.md · 이 강의 족보 노트({블록폴더}/족보 중 강의가 [[{강의}]]인 것) · 설계에 적힌 통합 정리 파일을 직접 읽어]
-{강의} ({교수}) 정리본·압축본이 올해 필기까지 반영됐어. 이 강의를 이 블록의 통합 정리에 넣어줘. 확인받지 말고 바로 진행해.
-## 공통 규칙
-- '통합 정리 설계.md'의 형태·파일·구성·강의 넣는 규칙을 그대로 따라. 설계 파일이 없으면 만들지 말고 '통합 정리 설계'를 먼저 하라고 알려주고 이 단계는 끝내.
-- 다른 강의 내용은 지우지 마. 이 강의가 다른 강의와 겹치는 개념은 따로 쓰지 말고 같은 자리에 합쳐(강의 번호 표시) — 강의 단위가 아니라 개념 단위로 한 번에 이해되게. 합치다가 앞 강의 내용이 틀렸거나 달라지면 고쳐.
-- 근거: 이 강의 정리본·압축본(올해 필기) > 족보 노트 > 기존 통합 정리. 새 사실을 지어내지 마. 이 강의 족보에 나온 개념은 빠짐없이 어딘가에 닿게.
-- HTML이면 화면 코드는 한 글자도 바꾸지 말고 데이터 부분만 고쳐. 고치기 전에 같은 폴더에 '(파일 이름) 백업.html'로 복사해 둬(이미 있으면 덮어써). 끝나면 <script> 문법 검사(node --check)와 화면 코드가 백업과 같은지 diff.
-- 끝나면 바뀐 곳(추가·수정·합친 개념)과 파일 목록을 알려줘.
-[형태가 갈림길 마인드맵 HTML일 때 — 아래 규칙도 지켜]
-## 원칙
-- UI는 건드리지 마: ① <script> 앞의 HTML·CSS와 ③ '렌더링 — 마인드맵 (여러 장)' 주석부터 끝까지의 렌더러·암기 탭·이벤트 코드는 한 글자도 바꾸지 마. 바꾸는 건 ②데이터('const VAULT=' 줄부터 그 주석 바로 앞까지: NOTES · GN · PIC · P · T · MORE)에서 이 강의 관련뿐이야. 다른 강의 카드·가지는 그대로.
-- '{블록이름} 마인드맵.html'이 없으면 만들지 말고 '마인드맵 HTML 만들기'를 먼저 하라고 알려줘.
-- 고치기 전에 같은 폴더에 '{블록이름} 마인드맵 백업.html'로 복사해 둬 (이미 있으면 덮어써).
-- 근거 우선순위: 보완이 끝난 이 강의 정리본·압축본(올해 필기) > 족보 노트 > 기존 HTML 내용. 올해 필기로 확인된 내용은 src 'n'. 예전에 g:1(작년 필기)·(보충)·b:1로 표시해 둔 것 중 올해 필기로 확인된 건 표시를 떼고, 올해 필기와 어긋나면 고치거나 지워. 새 사실을 지어내지 마.
-## 반영할 것
-1. 카드(P): lec가 '{강의번호}'인 카드마다 f(★ 결정적 한 줄 + 보조 줄) · vs('짝 이름: 한 가지 차이') · j(족보 노트)를 정리본·압축본의 '단서 → 답' 표·갈림길·★·==하이라이트==·'이 강의를 꿰는 한 문장' 기준으로 갱신. 정리본에 새로 생긴 병원체·질환·개념은 카드를 추가(n·k·g·lec·src). 족보에 나온 개념은 어느 카드·가지에든 닿게
-2. 가지(T·MORE): 이 강의 내용이 들어가는 지도의 갈림길을 압축본의 '갈림길'과 정리본 기준으로 추가·수정. 모든 갈림길(n이 있는 노드)에 k(가르는 기준 한 단어)를 달고, 반대 짝(+/− · 있음/없음 · 양성/음성)은 항상 긍정 갈래를 왼쪽·부정 갈래를 오른쪽(o 배열에서 긍정이 먼저)에. 기존 가지는 필요할 때만 바꾸고 id는 그대로 둬
-3. 사진(PIC · im): 보완으로 정리본·압축본에 새로 들어온 이미지(![[…]])가 눈으로 보는 결정 단서(현미경·염색·조직·병변·영상·도식)이면 PIC에 추가하고 카드·가지에 im으로 연결. 후보 이미지를 직접 열어 캡션이 맞는지 확인한 뒤 붙이고(파일명으로 짐작 금지), 확신이 없으면 붙이지 말고 목록으로 알려줘
-4. NOTES: 이 강의 정리본·압축본 경로가 맞는지 확인하고 빠졌으면 추가
-5. 암기 탭: 새 갈림길 기준(k)과 짝(vs)이 암기 문항으로 자연스럽게 나오는지 확인만 해 (렌더러는 건드리지 마. DRILL_SKIP에 넣은 강의는 그대로)
-## 순서
-1. 변경 계획을 표로 정리하되(대상(카드·가지·사진) | 추가·수정·삭제 | 바꿀 내용 한 줄 | 근거(정리본·압축본 위치 또는 족보 문항)) 확인받지 말고 바로 반영해
-2. 반영한 뒤 검증하고 결과를 보고해: ① node 스크립트로 가지의 p가 전부 P에 있는지 · 'to'가 가리키는 덩어리가 있는지 · 모든 갈림길에 k가 있는지 · 카드 j의 족보 파일이 있는지 · NOTES·PIC 경로의 파일이 있는지 · im 키가 PIC에 있는지 ② <script> 문법 검사(node --check) ③ ①·③ 부분이 백업과 글자 그대로 같은지 diff
-3. 끝나면 바뀐 카드·가지·사진 수와 바뀐 파일 목록`;
-const PY_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 작년 필기 — 파일 이름을 여기에]
-{강의} ({교수}) 작년 필기만으로 먼저 인코딩할게 (올해 강의록이 아직 없거나, 있어도 지금은 작년 필기로만). 작년 필기가 유일한 근거야 — 올해 슬라이드를 아는 것처럼 쓰지 마.
-1. 대단원 목차·우선순위 표를 확인받지 말고 만들어 바로 정리본 작업에 쓰고 끝에 보고해. 작년 필기에서 확인되는 강조·스탬프·교수 코멘트·짤족/탈족 언급과, 올해 담당 교수가 작년과 다를 수 있는지(작년 교수 이름이 올해 강의 목록과 다르면 그 필기는 약한 근거)도 함께 정리해서 끝에 보고해
-2. 정리본 노트를 한 번에: {블록폴더}/정리본/{강의}.md — 지침의 '옵시디언 정리본 노트 형식' 그대로. 챕터마다 인출 문제는 내지 마 (예상 기출문제로 따로 할게)
-3. 모든 내용의 출처는 작년 필기이니 구분이 필요한 곳에만 [작년 필기]로 표시해 (줄마다 달지 마 — 작년 필기에서 교수가 강조했다는 표시가 있는 것만). 강의록에 없고 일반 지식으로 보충한 건 (보충) 표시
-4. 강의록 뒤 족보 문항: 이 강의 정리본(방금 만든 전체본)과 강의록·필기 기준으로 족보 노트({블록폴더}/족보) 해설을 채우고(상태 '해설 완료'), '{블록폴더}/분석/족보 CBT 데이터.js'에 이 강의 문항이 있으면 같은 문항 id의 explain(core·detail·choices·caution)·links를 채우고 pending을 false로, 정리본의 해당 개념에 ==하이라이트== + 문항 라벨. 근거 없는 선지는 ~~취소선~~ (근거 없음)
-5. 노트 맨 끝에 '올해 강의록·필기에서 확인할 것' 목록 — 올해 강의록이 올라오면 강의록 보완 때 이것부터 대조할 거야 (올해 슬라이드에서 빠지거나 바뀌었을 수 있는 내용, 작년 교수 개인 강조, 약한 근거로 쓴 부분)`;
-const PH_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 올해 필기 — 파일 이름을 여기에 · 정리본은 {블록폴더}/정리본/{강의}.md]
-{강의}는 올해 강의록(필기 전)이나 작년 필기로 미리 인코딩해 둔 강의야. 나는 정리본을 먼저 읽고 올해 필기를 보며 보완할 거야. (순서는 상황에 따라 달라: 정리본이 아직 없으면 보완 대신 올해 필기·강의록으로 전체본을 먼저 만들고 아래 1~6을 같은 기준으로 해. 이미 올해 필기로 만든 정리본이면 달라진 점만 확인해.) 수업을 들으면서 내가 정리본에 직접 고치거나 덧붙인 부분(내 멘트·스탬프·#암기·내가 바꾼 문장)이 있을 수 있어. 그건 이미 올해 수업 기준으로 내가 다듬은 거니까 워딩을 최대한 그대로 유지해: 올해 필기와 사실이 어긋나는 곳만 최소한으로 고치고, 단순히 표현을 더 낫게 바꾸는 건 하지 마. 내가 쓴 건지 처음 인코딩 때 네가 쓴 건지 헷갈리면 건드리지 말고 표에 '확인 필요'로만 적어. 순서대로:
-1. 달라진 점·새 강조: 표 (슬라이드 p. | 정리본 | 올해 필기 | 출제 의미)
-2. 정리본 수정사항: 표 (위치(챕터·항목) | 추가/수정/삭제/강조 | 그대로 붙여넣을 문장) — 기존 문장은 통째로 다시 쓰지 말고 바뀐 단어·수치·항목만 고치고, 내가 고쳐 둔 문장은 그 워딩 위에 필요한 만큼만 덧붙여
-3. 누락 전수검토: 올해 필기를 첫 슬라이드부터 정리본과 대조해 빠진 개념·수치·분류·예외를 전부 2에 포함. 끝에 대조 완료 범위(p.1~p.N)
-4. 강의록 뒤 족보 문항: 올해 필기 기준으로 족보 노트 해설 갱신 ('{블록폴더}/분석/족보 CBT 데이터.js'에 이 강의 문항이 있으면 같은 문항 id의 explain·links도 같이 갱신). 근거 없는 선지 ~~취소선~~ (근거 없음). 필기에 '올해 필기로 풀 수 없음'·'풀 수 있는 선지만 표시'가 있으면 족보 노트에도 똑같이
-5. 압축본({블록폴더}/정리본/압축본/{강의}.md)이 있으면 바뀐 부분만 고쳐 (두께·공통 원리는 유지)
-6. 예상 기출 다시 만들기: 미리 만들어 둔 예상 기출은 올해 수업 전 자료로 낸 거라 기준이 달라졌어. 고쳐 쓰지 말고, 1~5로 올해 필기 기준으로 보완한 정리본·압축본으로 '{블록폴더}/분석/족보 CBT 데이터.js'의 {강의} 항목 expected를 처음부터 새로 만들어 — 이게 올해 수업 기준으로 실제 시험에 나올 가능성이 가장 높은 {예상기출수}문제 세트야.
-   - 만드는 규칙은 '예상 기출문제 만들기' 프롬프트 그대로: 출제 유형 표 비율, 고르는 순서(교수 예고 → 족보 반복 → 올해 교수 강조 → 나머지), 근거는 보완한 압축본에 있는 내용만, 문항 형식·basis·해설·links. 올해 필기에서 강조가 빠지거나 '안 낸다'·'지엽'이라 한 개념은 내지 말고, 새로 강조되거나 예고된 개념을 우선해
-   - 기존 문항은 참고만 해: 올해 기준으로 봐도 가장 유력한 문항은 그대로 다시 써도 되지만, 기존 세트에 맞추려고 약한 문항을 남기지 마. 사실이 바뀌었거나 정답이 달라진 건 새로 써
-   - id는 '예상 {강의 번호 두 자리}-01'부터 다시 매겨 (이전 세트는 폐기). 시험 문항 수만큼 고르는 '출제율 순위'도 새 세트 기준으로 다시 매겨
-   - 풀이 기록이 localStorage에 남아 있을 수 있으니, 끝에 '이 강의 예상 기출을 새 세트로 바꿨으니 족보 CBT에서 이 강의 예상 기출 풀이 기록을 지우고 다시 풀라'고 알려줘
-   - '{강의}' 항목 expected만 통째로 바꿔 (questions(족보)·다른 강의는 그대로). expected가 비어 있으면 새로 만들지 말고 건너뛰어 (신규 때 '예상 기출문제 만들기'로 만들 거야)
-   - 끝에 보고: 새 세트의 출제 근거별 개수 · 이전 세트에서 빠진 주제(왜 뺐는지: 강조 약화·예고 없음 등) · 새로 들어온 주제
-위 표를 보여주면서 확인받지 말고 바로 정리본·족보 노트에 반영 (필요한 부분만 고치고, 끝나면 바뀐 파일 목록).`;
+const PE_TEXT = `[{블록폴더}/정리본/압축본 · 해당 전체본·필기 · {블록폴더}/분석/족보 분석.md]
+시험 전 강의별 압축본을 점검해.
+1. 최신 반영 상태를 확인하고, 시험 범위·올해 교수의 예고/강조·직접 출제 족보에서 필요한 단서·감별·예외·내 #암기가 압축본에 있는지 대조해. 족보 먼저 강의는 대표 문제로 확인하지 못하는 올해 강조와 변형에 필요한 원리도 점검해.
+2. 검증된 시험 근거가 압축본에 없으면 해당 위치에 보강해. 불확실한 근거는 확인할 곳과 함께 적어. 전체본은 원문 근거를 확인하는 데 사용해.
+3. 덜 본 강의는 압축본과 해당 족보를 함께 한 번 돌릴 수 있게 우선순위를 표시해. 바뀐 위치와 자료 판본을 보고해.`;
+const NOTE_PROPERTIES_TEXT = `[전체본·압축본 속성]
+이번 작업으로 실제 반영 범위가 바뀐 노트의 '필기 반영 상태', '반영 자료'(파일명 목록), '필기 판본', '반영일'(YYYY-MM-DD)을 써. 작년 필기만 / 올해 필기 반영 전 / 올해 필기 일부 반영 / 올해 필기 반영 완료 / 미확인 중 실제 반영 범위에 맞게 표시해. 올해 강의록에 작년 필기를 겹친 상태는 '올해 필기 반영 전'이야. 합본은 구성 강의별로 기록하고 확인 안 된 판본은 비워. 압축본은 시험 공부의 본교재, 전체본은 수업 순서와 쪽수를 따라 기록하는 노트야.`;
+const STUDY_ROUTES = {
+  jokbo: "족보 먼저 · 공통 CBT에서 올해 교수의 대표 족보 단서 짚기 → 해설 → 압축본에서 답이 갈리는 기준과 족보 밖 올해 강조 확인 → 해설 없이 같은 문제 다시 풀기 → 결정적 단서가 달라진 예상 기출",
+  notes: "압축본 먼저 · 교수 지정 범위가 있으면 그 쪽부터 읽기 → 해당 족보·예상 기출 즉시 채점 → 틀린 근거와 헷갈린 짝을 압축본에 보강"
+};
+const STUDY_ROUTE_BLOCK = '[강의별 공부 순서]\n{공부루트}';
+function lectureStudyRoute(l){
+  if(!l) return Object.values(STUDY_ROUTES).join('\n');
+  return STUDY_ROUTES[isJjal(l)?'jokbo':'notes'];
+}
+const LAST_YEAR_TEXT = `[대조할 자료: {강의} 작년 필기 + 작년 실제 시험/족보 원문과 답 + 올해 담당표·공개 자료]
+작년 필기에서 시험에 낸다 / 안 낸다 / 중요하다고 한 내용을 같은 해 시험과 대조해. 2026 블록이면 2025년끼리 연결해.
+1. 강의번호·교수·범위·자료 판본을 확인해. 강의 순서가 달라도 주제로 매칭하고, 볼 수 없는 회차와 빠진 쪽은 적어.
+2. 표에 필기 쪽·발언, 예고/제외/강조, 해당 연도 문항 번호나 링크, 어떻게 물었는지, 판정, 올해 적용을 적어. 예고는 그대로·형식/조건 변형·직접 미출제·확인 불가. 제외 발언은 직접 출제·정답 판단에 간접 사용·선지로만 등장·미등장·확인 불가로 구분해. 시험지 전체를 확인했을 때만 '미출제/미등장'을 써. 예고 없이 나간 대표 유형도 넣어.
+3. 올해도 같은 출제자·범위인지, 올해 발언이 앞선 예고나 제외를 바꿨는지 확인해. 교수 교체 시 첫해 승계/단절 근거를 읽어. 짧은 한 해로 확정하지 말고 압축본에 들어갈 우선순위와 올해 다시 확인할 것을 적어.
+4. '{블록폴더}/분석/족보 분석.md'의 해당 강의에 증거 표를 갱신하고 압축본을 만들거나 갱신할 때 info에 회독에 필요한 결론을 짧게 연결해.`;
+const REVISION_TEXT = `[{블록폴더}/자료의 {강의} 기존 판본과 새 필기(V2 등) · 강의별 전체본과 압축본 · 연계 CBT 데이터]
+1. 강의명·수업일·교수·필기자·판본을 확인해. 최신 파일과 각 노트에 실제 반영된 파일을 비교하고, 다르면 각 노트의 기준판을 따로 대조해. 파일명만으로 판본을 확정할 수 없으면 원문을 확인하고 불명인 항목을 알려줘.
+2. 변경 표에 쪽/슬라이드 | 이전 → 새 판본 | 정오·예고/제외·강조·그림·범위 변화 | 압축본/전체본/문항 영향 을 적어. 교수 멘트와 필기자 첨언을 구분해. 수정된 슬라이드와 참조 자료를 페이지별로 확인해.
+3. 시험에 영향을 주는 변경은 압축본부터 최소 수정하고, 전체본의 해당 슬라이드 위치와 영향을 받은 족보 노트·CBT 해설/정답·예상 기출에 연결해. 내 수업 메모·워딩·스탬프·#암기·그림·카드를 보존해. 기존 발문·정답 의미가 바뀐 예상 문제는 새 id를 사용하고 실전 top을 재검토해.
+4. 반영이 끝난 각 노트의 '필기 반영 상태', '반영 자료', '필기 판본', '반영일'을 실제 범위로 갱신해. 합본 일부만 보완했으면 일부 반영으로, 판본이 같고 실제 차이가 없으면 기존 내용을 유지하고 결과만 알려줘.
+5. 변경 파일과 각 노트의 반영 판본, 재검토할 문항, 미확인 페이지를 보고해. 판본 변경으로 시험 범위나 강조가 바뀌면 대표 족보와 변형 문항 연결을 다시 점검해.`;
+const MOCK_REVIEW_TEXT = `[{블록이름} 시험 후 · 실제 시험 문제/답 및 범위 공지 · 시험 전에 풀었던 실전 모의고사 세트]
+우선 분석/실전 모의고사 구성.md의 당일 스냅숏 또는 당시 저장본을 찾아. 분석/족보 CBT 데이터.js의 expected top과 기존 분석/전체 예상 기출.html이 둘 다 있으면 내가 실제로 푼 세트를 식별해. 당시 판본이 없으면 어떤 시점 파일을 썼는지 밝혀.
+1. 세트 품질부터 점검해. 총문항·강의별 범위/비중·소요 시간·출제 유형(재출제·변형·새 개념과 묻는 방식), 중복 개념 쏠림·난이도·그림·정답 키·선지 단일성·해설과 압축본 근거를 확인해. 압축본 근거 부족, 문항 오류, 족보 근거 약함을 구분해.
+2. 실제 시험의 문항별로 '실제 번호/강의/묻는 방식 | 대응 모의 id | 그대로·변형·개념만·미포함·확인 불가 | 압축본 근거' 표를 만들어. 전체와 교수별로 목표·모의·실제 비중을 대조해. 미확보 시험지는 확인 가능한 분모만 사용해.
+3. 다음 세트에 유지·수정·교체·추가할 문항을 근거와 우선순위로 한 줄씩 적어. 틀린 이유가 문항 결함, 압축본 누락, 알고도 인출 실패 중 어디에 있는지 가능한 범위에서 가려.
+4. '{블록폴더}/분석/실전 모의고사 점검.md'에 근거·결과·다음 세트 수정안을 저장해. 시험 전 세트와 실제 시험 원본을 보존해.`;
+const ROUTE_REVIEW_TEXT = `[스터디플래너의 일정과 학습 진도]
+{오늘학습맥락}
+
+시간표·학사 공지·시험 범위·마감·가용 공부 시간을 먼저 대조해. 당일 필기는 저녁 9시 전 공개야. 수업 중에는 전체본에 적고, 그날 첫 압축본을 올해 필기로 만들면 보완도 함께 끝내. 판본 갱신은 영향을 받은 강의부터 다뤄.
+시험이 가까운데 밀렸으면 덜 본 강의부터 압축본과 해당 족보를 한 세션으로 배치해. 올해 교수 반복이 확실하면 대표 족보 단서 짚기 → 해설 → 압축본 → 해설 없이 재풀이 → 변형 확인. 다른 강의는 압축본에서 올해 범위부터 읽고 족보·예상 기출로 확인해. 이미 본 범위의 2차와 추가 정리는 여유에 맞춰. 고정 수업이나 과제 마감과 겹치면 그 시간을 피하고 현실적으로 할 수 있는 순서를 제시해.
+오늘의 첫 공부 1~3개를 강의명·이유·시작 조건과 함께 주고, 저녁과 내일로 옮길 후보를 한 줄씩 정리해. 등록되지 않은 학교 일정·시간·공부 습관 때문에 순서가 달라질 때만 핵심 질문 1~2개를 마지막에 덧붙여.`;
+const PG_TEXT = `[읽을 파일: {블록폴더}/자료의 올해 강의록·작년 필기와 작년 시험 원문]
+{강의} ({교수})를 수업 전에 인코딩해. 먼저 아래 [작년 필기 대조]로 같은 해의 시험 예고와 제외 발언이 실제로 어떻게 반영됐는지 확인해.
+1. {블록폴더}/정리본/{강의}.md 전체본은 올해 슬라이드 순서·쪽수를 따라 수업 중 표시하고 적기 쉽게 써. 추가·삭제·순서·내용 변경이 실제로 확인된 곳을 표시하고, 작년에만 확인되는 강조는 [작년 필기]로 적어.
+2. 대조 결과를 시험 대비용 압축본의 공부 순서에 반영해. 올해 필기에서 다시 확인할 교수 발언·그림·범위는 짧게 적어 두고, 올해 필기가 올라오면 당일 보완해.`;
+const PU_TEXT = `[내가 요청한 경우에만 · {블록폴더}/분석의 통합 정리 설계와 {블록폴더}/정리본/압축본/{강의}.md]
+{강의}에서 다른 강의와 함께 봐야 풀리는 감별·기전·시간축을 기존 통합 정리에 반영해. 압축본을 기준으로 중복을 합치고 출처 노트의 해당 위치를 연결해. 설계나 통합본이 없으면 필요한 형태와 범위를 제안해. 바뀐 위치와 이유를 알려줘.`;
+const PY_TEXT = `[읽을 파일: {블록폴더}/자료의 작년 필기와 같은 해 시험 원문]
+{강의} ({교수})를 작년 필기로 먼저 인코딩해. 아래 [작년 필기 대조]부터 진행해. 올해 슬라이드와 예고는 새 자료가 확인되면 기록해.
+1. {블록폴더}/정리본/{강의}.md 전체본은 확인한 작년 자료의 슬라이드 순서·쪽수를 따라 수업 기록용으로 준비해. 작년 발언과 자료의 한계를 표시해.
+2. 작년 담당 교수가 올해도 같은지 확인하고, 예고·제외가 실제 문항과 연결된 근거를 압축본의 공부 순서에 반영해. 확인하지 못한 회차나 올해 변경 가능성이 큰 곳은 나중에 보완할 목록에 적어.`;
+const PH_TEXT = `[{블록폴더}/자료의 올해 필기(파일명/판본) · 전체본과 압축본 · 연결된 족보 CBT 데이터]
+{강의}의 올해 필기를 보완해. 수업일에는 저녁 9시 전까지 올라온 필기를 사용해. 전체본이 아직 없으면 올해 필기로 처음 인코딩하고 보완을 겸해. 전체본과 압축본에 실제 반영된 범위를 따로 확인해. 양쪽이 이미 같은 판본을 충분히 반영했다면 확인 결과만 알려줘.
+1. 이전 반영 자료와 올해 필기를 쪽 기준으로 대조해. 새 예고·제외·강조, 숫자·그림·범위 변경을 표로 정리해. 올해 원문에서 확인된 작년 표시와 회색은 원문 근거에 맞게 바로잡아.
+2. 시험 대비할 변경은 압축본에서 먼저 찾기 쉽게 반영해. 전체본은 수업 위치에 최소한으로 덧붙이고 내 수업 멘트·워딩·#암기·스탬프·그림과 카드를 보존해.
+3. 덧붙인 내용에 연결된 족보 설명·정답과 예상 기출만 보완해. 확인된 출제 근거로 필요하면 실전 top을 갱신해. 기존 발문·정답을 바꾼 예상 문항에는 새 id를 부여하고 유지할 문항은 같은 id를 써.
+4. 두 노트에 실제 반영 상태·판본을 갱신하고 바뀐 자료·미확인 쪽·다시 풀 문항을 알려줘. 대표 문제의 담당 교수 근거 또는 올해 범위가 바뀌면 공부 순서를 재검토해. 이미 반영된 판본에 새 V2 등이 올라왔으면 '필기 V2 보완' 프롬프트로 차이를 대조해.
+`;
 const PI_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 족보 PDF(여러 연도) + 선배 해설(있으면) — 파일 이름을 여기에]
 족보를 옵시디언 족보 노트로 나눠줘 ({블록폴더}/족보). 이번에는 해설은 쓰지 말고 문항 노트까지만 — 해설은 강의 인코딩 때 그 강의록 기준으로 채울 거야. 지침의 '족보 노트 규격' 그대로.
 0. 족보 첫 페이지의 강의 구성·교수 목록을 먼저 확인하고, 지침 맨 위 강의 목록(올해)과 대조표를 보여주되 확인받지 말고 바로 진행해. 작년과 강의 순서·번호·교수가 다를 수 있으니 문항은 올해 강의 기준으로 배정. 애매하면 멈추지 말고 [배정 확인 필요]로 표시해 두고 끝에 알려줘.
@@ -4118,28 +4204,23 @@ const PI_TEXT = `[읽을 파일: {블록폴더}/자료/ 의 족보 PDF(여러 �
 6. 마지막에 '{블록폴더}/족보/족보 목록.md': 강의별로 문항 링크 목록.
 7. 그림: 문항에 사진·그래프·검사 결과 이미지가 있으면 '그림 문항'이라고 표시만 하지 말고, 족보 PDF 그 쪽을 이미지로 변환해(예: PyMuPDF) 그 문항의 그림 부분만 잘라 '{블록폴더}/정리본/자료/2023 Q54 그림.png'(여러 장이면 그림1·그림2)로 저장하고 문제 콜아웃 안에 '> > ![[2023 Q54 그림.png]]'로 넣어. 합친 노트는 대표 문항 그림만. 정확히 자르기 어려우면 그 쪽 전체를 저장하고 [그림 확인 필요]로 표시.
 8. 분량이 많아도 멈추지 말고 끝까지 이어서 만들어. 끝나면 만든 노트 수·저장한 그림 수와 [배정 확인 필요]·[그림 확인 필요] 목록.`;
-const PJ_TEXT = `[{블록폴더}/족보 노트와 자료 폴더의 선배 해설을 직접 읽어]
-족보 출제 패턴을 분석해서 '{블록폴더}/분석/족보 분석.md' 노트 하나로 만들어줘. 강의별 요약 표를 보여주면서 확인받지 말고 바로 노트로 저장. 문항은 반드시 족보 노트 링크로 (예: [[블록폴더이름 2025 Q07|2025 Q07]], 표 안에서는 \| ).
-1. 강의별·교수별: 연도별 문항 수, 반복 출제 개념(몇 년 연속인지), 주로 나오는 유형(단답/객관식/감별/기전/수치/그림), 선지 함정 패턴, 짤족/탈족 판단과 근거
-2. 반복 유형 표: 출제 개념 | 출제 문항 | 정답 | 묻는 방식이 어떻게 바뀌었는지
-3. 연도별 경향: 새로 등장한 개념, 사라진 개념
-4. 교수별 출제 스타일 한 줄 요약 — 지침 '교수별 학습 전략' 칸에 그대로 붙여넣을 수 있게 코드블록으로
-5. 출제 유형 표 — 예상 기출 출제 구성과 압축본에 그대로 쓸 거야. 강의별·교수별·과목 전체로: ① 출처 비율 — 연도끼리 비교해 이전 족보 재출제 / 같은 개념 변형 / 족보 밖(새 개념) ② 묻는 방식 비율 — 이름·진단 매칭 / 기전·이유 / 다음 조치(검사·치료·격리·예방) / 짝 바꾸기 함정 / 수치·계산 / 그림 판독 (해당 없는 칸은 0) ③ 최근 2~3년 추세(늘거나 준 방식). 족보 연도가 적은 강의는 '근거 적음' 표시. 다른 블록의 '분석/시험 회고.md'에 같은 교수의 실제 시험 기록이 있으면 같이 반영하고 출처를 적어
-6. 강의마다 '족보 먼저' 판정 — 근거가 분명하면 놓치지 말고 잡되, 탈족 경향이 요즘 늘고 있으니 애매하면 짤족성으로 판정하지 마(강의록 먼저). 아래 중 하나가 분명히 맞으면 '족보 먼저(짤족성)': ① 최근 3개년 중 한 해라도 문항의 절반 가까이가 이전 족보와 같은 개념이거나 변형이다 ② 같은 개념이 2년 이상 반복 출제됐다 ③ 교수 후기·학습 전략에 짤족이라고 돼 있다 ④ 족보 문항이 이 강의 시험 문항을 대부분 덮는다. 근거가 약하거나 애매하면 '강의록 먼저'로 해. 탈족 이력이 있으면 '짤족성 + 탈족 주의'로 같이 적어. 표: 강의 | 판정(족보 먼저 / 강의록 먼저) | 근거 한 줄
-7. 마지막에 코드블록 한 줄로 '족보 먼저 강의: 7, 9, 12' (강의 번호만 쉼표로) — 플래너 설정의 '족보 먼저 강의' 칸에 그대로 붙여넣을 수 있게
-족보 첫 페이지의 강의 구성·교수 목록을 올해 강의 목록과 대조해서 올해 강의 기준으로 묶어줘.`;
-const PR_TEXT = `[읽을 파일: 실제 시험지(문제·정답) — 파일 이름을 여기에 · {블록폴더}/분석/족보 분석.md · {블록폴더}/분석/족보 CBT 데이터.js의 예상 기출 · {블록폴더}/분석/전체 예상 기출.html · {블록폴더}/정리본/압축본 · {블록폴더}/정리본]
-{블록이름} 시험이 끝났어. 지침의 '시험 회고' 규칙대로 회고해줘. 내 점수·등수: (여기에 — 모르면 비워 둠) · 틀린 문항: (아는 것만 — 모르면 비워 둠)
-1. 문항마다 표: 번호 | 강의 | 출처(족보 재출제 / 같은 개념 변형 / 족보 밖) | 묻는 방식 | 적중(예상 기출 같은 문항 / 같은 개념 / 압축본에만 / 전체본에만 / 없음) | 가장 가까운 예상 기출·족보 문항
-2. 족보 분석의 출제 유형 표(예측) vs 실제 비율 — 과목 전체와 교수별. 크게 어긋난 강의·교수는 따로
-3. 압축본에 없었던 문항은 어떤 내용이었는지 (공부 방식의 빈틈)
-4. '{블록폴더}/분석/시험 회고.md'로 저장하고, 교수별 실제 출제 스타일은 '{블록폴더}/분석/교수 후기 정리.md'에 연도와 함께 덧붙여
-5. 지침은 고치지 말고 '지침에 반영할 후보' 목록만: 이번 시험만의 경향과 공부 방식 자체의 문제를 나눠서. Vault의 다른 블록 폴더에 '분석/시험 회고.md'가 있으면 같이 읽고, 블록을 넘어 반복되는 것만 '반영 권장'으로 표시
-6. 틀린 문항을 적었으면 그 문항들의 원인도 (압축본에 없었음 / 있었는데 못 떠올림 / 짝 헷갈림 / 실수)`;
+const PJ_TEXT = `[{블록폴더}/CLAUDE.md의 올해 담당표 · 연도별 족보 첫 장과 문항 · 족보 노트 · 교수 후기 · 작년 필기]
+{블록이름} 족보 분석을 '{블록폴더}/분석/족보 분석.md'에 적어.
+1. 강의별 실제 출제자를 연도별로 확인해. 강의번호·범위 변경, 교수 복귀·공동 출제, 출제자 미확인을 기록해. 올해 교수 출제 경향의 분모는 올해 담당 교수가 이 강의에서 실제 낸 해의 문항이야.
+2. 교체 첫해에서 이전 교수와 이어진 문항 수/전체, 동일·변형·새 문항과 대표 문항 ID를 적고 승계형·단절형·판정 보류로 판단해. 승계형은 새 교수 시험에서 확인된 계보를 참고하고, 단절형의 이전 문항은 개념 연습에 쓴다.
+3. 강의 → 같은 교수 → 블록 순서로 출처(재출제·변형·새 개념)와 묻는 방식(감별·기전·다음 조치·수치·그림 등)별 문항 ID, 함정, 비율을 작성해. 합친 족보 노트는 연도별 원문을 한 번씩 세어. 다른 과목 후기·출제자 미확인·소표본은 별도로 표시해.
+4. 확보한 작년 필기의 예고·제외·강조는 '작년 필기 → 같은 해 족보' 기준으로 연결해. 전체 시험지 또는 배정이 불명확하면 미출제 판단을 유보하고 올해도 같은 교수·범위인지 확인해.
+5. 올해 교수 반복 근거가 충분한 강의만 '족보 먼저'로 추천해. 대표 족보는 한 강의 최대 3개로 서로 다른 결정적 단서를 담고, CBT에서 압축본 확인·해설 없는 재풀이·변형 확인으로 이어지게 골라. 그 외 강의는 압축본을 먼저 읽고, 교수가 페이지를 지정했다면 압축본 안에서 그 범위를 먼저 봐. 플래너 설정에 넣을 '족보 먼저 강의: 8, 10, 13' 형식으로 실제 번호를 적어.`;
+const PR_TEXT = `[실제 시험지·정답 · {블록폴더}/분석/실전 모의고사 점검.md · 족보 분석.md · 해당 압축본과 전체본]
+{블록이름} 시험 뒤 내 공부 방식의 빈틈을 회고해. 실전 모의고사 점검이 있으면 당시 세트의 결과를 먼저 읽어.
+1. 문항별로 실제 강의·출제자·묻는 방식·근거 위치·가장 가까운 족보 또는 예상 문항을 적어. 그대로 적중, 변형, 개념만, 압축본에만, 전체본에만, 확인 불가를 구분해.
+2. 실제와 예상을 강의·교수별로 비교해. 족보 먼저 강의는 해설 없이 재풀이한 뒤 처음 보는 단서에도 근거를 설명할 수 있었는지 봐. 압축본 먼저 강의는 압축본이 질문 방식과 범위를 덮었는지 봐. 시험 자료나 내 풀이 기록이 없는 항목은 확인 가능한 범위를 표시해.
+3. 틀린 문항이 있다면 원인을 압축본 누락, 인출 실패, 감별 기준 혼동, 실수로 구분해. 다음 블록에서 유지할 루트와 바꿀 조건을 짧게 정리해.
+4. '{블록폴더}/분석/시험 회고.md'에 기록해. 교수별 경향은 출제자와 연도가 확인된 것만 후기 정리에 남기고, 일회성 경향과 반복되는 공부 방식 문제를 가려 지침 개선 후보로 적어.`;
 const PK_TEXT = `[{블록폴더}/정리본/{강의}.md 와 {블록폴더}/정리본/압축본/{강의}.md, 이 강의 족보 노트를 직접 읽어]
 {강의} 앵커 인출 카드를 만들어줘. 채팅으로 문제 내지 말고, 옵시디언 정리본 노트에 카드를 바로 넣어. 나는 Spaced Repetition 플러그인으로 직접 복습할 거야.
 카드는 '이해로는 안 풀리고 통째로 외워야 하는 것'만이야. 강의록을 처음부터 끝까지 카드로 바꾸는 게 아니야. 이해하면 따라 나오는 기전·인과·설명은 카드로 만들지 마 (그건 압축본 읽기와 족보 풀이로 충분).
-1. 대상은 이것만: ① '#암기' 태그가 붙은 항목 (전체본에서 수집 — 하나도 빼지 말 것) ② 압축본 '외울 것'에 있는 항목 ③ 족보 노트 tags에 '오답'이 붙은 문항의 핵심 개념 ④ 교수가 "시험에 낸다"고 한 것·족보에서 2년 이상 반복 출제된 암기 사실. 그 밖의 ★·하이라이트·콜아웃·표는 위에 안 걸리면 카드로 만들지 마
+1. 대상은 이것만: ① '#암기' 태그가 붙은 항목 (전체본에서 수집 — 하나도 빼지 말 것) ② 압축본 '외울 것'에 있는 항목 ③ 족보 노트 tags에 '오답'이 붙은 문항의 핵심 개념 ④ 올해 교수가 시험에 낸다고 했거나 이 강의를 직접 출제한 해에 반복해서 물은 암기 사실. 그 밖의 ★·하이라이트·콜아웃·표는 위에 안 걸리면 카드로 만들지 마
 2. 장수: 한 강의에 정방향+역방향 합쳐 최대 20장, 보통 10~15장. 후보가 20장을 넘으면 족보 출제 횟수·#암기 여부·헷갈리기 쉬운 정도로 순위를 매겨 위에서 자르고, 잘린 후보는 목록으로만 알려줘 (카드로 만들지 말 것). #암기 항목이 20장을 넘는 예외는 허용하되 이유를 알려줘
 3. 정방향 카드 (단서 → 개념): 앞면 = 족보·기출에서 보이는 '단서 문구', 뒷면 = 앵커(개념) → 기억 사슬. '앞 :: 뒤' 한 줄
 4. 역방향 카드 (개념 → 특징): 앞면 = 개념 이름 + '특징·감별점은?', 뒷면 = 암기해야 하는 특징 (최대 3~4개, '<br>'로 줄바꿈). '앞 :: 뒤' 한 줄. 정방향과 같은 사실이 중복되면 한쪽만 만들어
@@ -4147,30 +4228,29 @@ const PK_TEXT = `[{블록폴더}/정리본/{강의}.md 와 {블록폴더}/정리
 6. 정리본 맨 아래 '## 카드'에 '### 정방향' · '### 역방향'으로 나눠 추가 (이미 있는 카드와 겹치면 건너뛰기, 이미 있는 카드가 20장 넘으면 새로 만들지 말고 알려줘). frontmatter tags에 'flashcards'가 없으면 추가
 7. 끝나면 정방향 n장 · 역방향 n장 만들었다고, 그리고 잘린 후보 목록만 알려줘`;
 const PL_TOP_BLOCK = `## 출제율 순위 (실전 모의고사용) — 문항을 뽑는 이 작업에서 같이 해
-- 뽑은 문항 중 이 강의에서 실제 시험에 나올 가능성이 가장 높은 {시험문항수}개에만 top: 1, 2, 3 … 을 붙여 (1이 가장 높음, 정확히 {시험문항수}개, 나머지 문항에는 top을 쓰지 마). '족보 CBT.html'의 '실전 모의고사' 탭이 이 문항들만 모아 풀게 돼
-- 고르는 기준 (순서): 교수 예고 → 족보 연속 반복(최근 연도 포함) → 같은 개념이 방향·선지만 바뀌어 돌아오는 패턴 → 교수 강조(★·필기 스탬프) → 나머지. 족보 분석의 출제 유형 표 비율과 짤족/탈족 판단에 맞춰 (짤족이면 족보 반복 위주, 탈족이면 개념·응용 위주). 같은 개념만 몰리지 않게 서로 다른 개념에서 골라
+- 뽑은 문항 중 이 강의에서 실제 시험에 나올 가능성이 가장 높은 {시험문항수}개에만 top: 1, 2, 3 … 을 붙여 (1이 가장 높음, 정확히 {시험문항수}개, 나머지 문항에는 top을 쓰지 마). '공통/족보 CBT.html'의 과목별 '실전 모의고사' 탭이 이 문항들만 모아 풀게 돼
+- 고르는 기준 (순서): 교수 예고 → 올해 교수가 낸 해의 족보 반복 → 같은 개념이 방향·선지만 바뀌어 돌아오는 패턴 → 교수 강조(★·필기 스탬프) → 나머지. 족보 분석의 출제 유형 표 비율과 짤족/탈족 판단에 맞춰 (짤족이면 족보 반복 위주, 탈족이면 개념·응용 위주). 같은 개념만 몰리지 않게 서로 다른 개념에서 골라
 - 데이터 파일의 {강의} 항목에 exam: {시험문항수}가 없으면 추가 (이 숫자가 실전 모의고사의 이 강의 문항 수)
-- 이미 예상 기출이 들어 있는 강의면 문항은 그대로 두고 top만 새로 매겨 (기존 top은 전부 지우고). 아직 없으면 문항을 만들면서 바로 같이 매겨
+- 이미 예상 기출이 들어 있는 강의면 현재 범위와 압축본을 충족하는 문항을 유지하고 top을 재검토해. 부족한 범위나 빠진 변형을 채우고, 현재 발문과 정답을 유지하는 문항의 id는 보존해
 - 끝에 표로 보고: 순위 | 문항 id | 이 순위로 고른 이유 한 줄`;
-const PL_TEXT = `[{강의} 압축본을 읽고 전체본도 훑었어 — {블록폴더}/정리본/압축본/{강의}.md 와 {블록폴더}/정리본/{강의}.md, 이 강의 족보 노트, {블록폴더}/분석/교수 후기 정리.md · 족보 분석.md를 직접 읽어]
-{강의} ({교수}) 예상 기출문제를 만들어서 족보 CBT 화면에서 풀 수 있게 넣어줘. 이 강의는 시험에 {시험문항수}문항 나오니까 {예상기출수}문제를 만들고, 그 중 실제 시험에 나올 가능성이 가장 높은 {시험문항수}개도 같이 골라서(아래 '출제율 순위') 실전 모의고사 탭에도 들어가게 해줘. 이미 예상 기출이 들어 있는 강의라면 문항은 새로 만들지 말고 출제율 순위만 매겨.
+const PL_TEXT = `[{강의} 시험 공부는 압축본 기준이야 — {블록폴더}/정리본/압축본/{강의}.md 와 {블록폴더}/정리본/{강의}.md, 이 강의 족보 노트, {블록폴더}/분석/교수 후기 정리.md · 족보 분석.md를 직접 읽어]
+{강의} ({교수}) 예상 기출문제를 만들어서 족보 CBT 화면에서 풀 수 있게 넣어줘. 이 강의는 시험에 {시험문항수}문항 나오니까 {예상기출수}문제를 만들고, 그 중 실제 시험에 나올 가능성이 가장 높은 {시험문항수}개도 같이 골라서(아래 '출제율 순위') 실전 모의고사 탭에도 들어가게 해줘. 이미 예상 기출이 있으면 현재 근거가 유효한 문항을 유지하고, 비어 있는 범위와 필요한 변형만 채워.
 출제 구성 (지침 15번 — 고정 비율 아님):
 1. 족보 분석.md의 '출제 유형 표'에서 이 강의(족보가 적으면 같은 교수 → 과목 전체)의 출처 비율(족보 재출제 / 같은 개념 변형 / 족보 밖)과 묻는 방식 비율을 읽고 그대로 나눠
 2. 같은 비율 안에서 고르는 순서: 교수 예고·"낸다"고 한 내용(예고된 건 족보 그대로 OK) → 족보 반복 개념(다른 각도·선지로) → 교수 강조(★·필기 스탬프·여러 번 언급) → 출제 가능성 높은 나머지
 3. 교수 예고나 짤족/탈족 판단이 표와 어긋나면 예고·판단 우선. 출제 유형 표가 없으면 '족보 출제 패턴 분석'을 먼저 하라고 알려주고 2번 순서만 따라
-4. 근거는 압축본에 있는 내용만 — 나는 압축본만 읽어. 시험에 나올 만한데 압축본에 없으면 그 내용으로는 문제를 내지 말고, 끝에 '압축본에 없는 출제 후보' 목록으로만 알려줘(압축본은 내가 판단해서 고쳐)
+4. 문항은 압축본 안의 근거로 풀 수 있게 만들어. 시험 가능성이 있는데 압축본에서 빠진 내용은 근거와 추가할 위치를 보고해.
 5. 끝에 표로 보고: 출제 유형 표 비율 | 실제로 낸 문항 수
 규칙:
-- 채팅으로 문제를 내지 마. 문항을 '{블록폴더}/분석/족보 CBT 데이터.js'의 {강의} 항목 expected에 넣고, 나는 '족보 CBT.html'에서 '문제 출처: 예상 기출'로 풀 거야 (채점·오답 분류·오답 정리 프롬프트 복사까지 그 화면에서)
+- 채팅으로 문제를 내지 마. 문항을 '{블록폴더}/분석/족보 CBT 데이터.js'의 {강의} 항목 expected에 넣고, 나는 '공통/족보 CBT.html'의 과목 탭에서 '문제 출처: 예상 기출'로 풀 거야 (채점·오답 분류·오답 정리 프롬프트 복사까지 그 화면에서)
 - 족보 실제 형식 그대로 (객관식은 5지선다, 단답은 주관식). 문제 안에 힌트(굵게 등) 금지. 강의록 번호 나열을 그대로 묻는 얕은 문제 금지
-- 단서 → 앵커 → 기억 사슬로 풀리는 문제. 정방향(단서 → 개념)과 역방향(개념 → 특징 여러 개)을 섞어
+- 정방향(단서 → 개념)과 역방향(개념 → 근거)을 섞어. 족보 먼저 강의에서는 대표 원문을 본 뒤 바로 이어 풀 수 있도록 결정적 단서·조건·그림 하나를 바꾸고, 무엇이 답을 바꾸는지 설명해. 압축본 먼저 강의는 올해 교수의 범위와 주된 사고 방식을 여러 문제에 고르게 담아.
 - 문항마다 출제 근거 basis: '예고' / '족보 반복: 2025 Q07' / '★강조' / '기타' 중 하나, 맨 앞에 출처·묻는 방식 (예: '[변형·다음 조치]') (채점 화면에서만 보여)
 ## 파일 ('{블록폴더}/분석/')
-1. '족보 CBT.html'과 '족보 CBT 데이터.js'가 없으면 만들지 말고 '족보 CBT 만들기'를 먼저 하라고 알려줘
-2. '족보 CBT.html'에 '문제 출처'(족보 / 예상 기출 / 섞기) 선택이나 '실전 모의고사' 탭이 없는 예전 파일이면, 먼저 '족보 CBT 만들기' 프롬프트의 '4. 예상 기출'·'4-1. 실전 모의고사' 부분대로 화면을 고치고(기존 족보 풀이 기록·문항은 그대로), 데이터 파일에도 wrongPromptExpected와 강의마다 expected: []를 추가해. 이미 있으면 건드리지 마
-3. 문항 형식은 데이터 파일 맨 위 주석 그대로 — id: '예상 {강의 번호 두 자리}-01'부터, years: '예상 기출', note: '', aliases·images·tags: [], unsolvable: false, answer는 정답 번호, explain의 core·detail·선지마다 '✅/❌ 이유' 한 줄·caution, links는 정리본 위치({블록폴더}/정리본/{강의}.md + heading), basis는 위 규칙대로
-4. {강의} 항목의 expected만 통째로 바꿔 (questions·다른 강의는 그대로)
-5. 끝나면 넣은 문항 수 · 출제 근거별 개수 · 화면·데이터 파일을 고쳤다면 무엇을 · '정리본에 넣을 것' 목록 (확인받지 말고 바로 전체본에 반영하고, 압축본에도 필요한 곳만 반영)
+1. 해당 강의 expected를 과목 데이터에 넣고 공통 CBT에서 동작을 확인해. 아직 등록이 없으면 공통 CBT 과목 등록 프롬프트의 데이터 구조를 따라 이어서 등록해.
+2. 문항 형식은 데이터 파일 맨 위 주석 그대로 — id: '예상 {강의 번호 두 자리}-01'부터, years: '예상 기출', note: '', aliases·images·tags: [], unsolvable: false, answer는 정답 번호, explain의 core·detail·선지마다 '✅/❌ 이유' 한 줄·caution, links는 압축본 근거 위치({블록폴더}/정리본/압축본/{강의}.md + heading), basis는 위 규칙대로
+3. {강의} 항목 expected를 갱신해. 기존 발문·정답이 그대로면 id를 유지하고, 내용이 바뀐 문항은 새 id를 사용해.
+4. 끝나면 넣은 문항 수와 출제 근거별 개수, 새로 확인할 압축본 근거를 알려줘.
 ${PL_TOP_BLOCK}`;
 const PV_TEXT = `Vault에 이 블록 폴더 '{블록폴더}'를 만들고, 그 안에 정리본 · 족보 · 분석 · 자료 폴더를 만들어줘.
 - 정리본 폴더 안에 '압축본' 폴더도 만들어줘
@@ -4182,122 +4262,36 @@ const PC_TEXT = `[읽을 곳: {블록폴더}/족보 의 '상태: 해설 전' 노
 2. 노트에 바로 쓰지 말고 먼저 표로 보여줘: 문항 | 정답 | 핵심 근거 | [정답 불확실]·[선배 해설과 다름]
 3. 확인받지 말고 바로 족보 노트의 '> [!answer]-' 칸에 해설을 채우고 상태를 '해설 완료'로, 정리본의 해당 개념에 ==하이라이트== + 문항 라벨
 4. 끝나면 바뀐 파일 목록`;
-/* 학교 CBT 화면 공통 문구 — 전체 예상 기출(CBT)과 족보 CBT가 같은 화면을 쓰도록 한 곳에 둔다 */
-const CBT_UI_BASE = `공통 색: 배경 #d3d5d9, 카드 흰색, 글자 #222, 보조 글자 #666, 띠 제목 #6b7178(흰 굵은 글씨), 상단바 #e3e5e8, 파란 강조 #1f5fbf(연한 파랑 #e8f0fc), 빨강 #d62828(연한 빨강 #fde8e8), 정답 초록 #1c8a3e(연한 #e6f5ea). 본문 16px. 화면 가운데에 너비 760px 흰 카드 열(좌우 얇은 회색 테두리)을 세우는 구성. 버튼은 흰 바탕+회색 테두리(주요 버튼만 파랑), border-radius 0.
-상단바(②③④ 공통): 높이 60px, 연한 회색 #e3e5e8, 가운데에 '학번 ○○ · 이름 ○○ · 교시 1교시 · 남은 문제 수 ○ · 남은 시간 [mm:ss]' (남은 시간은 흰 바탕 둥근 상자, 5분 이하면 빨간색), 오른쪽 끝에 작은 '초기화' 버튼(누르면 이 시험의 답·체크·메모·시간을 지우고 처음으로, 확인 창).`;
-const CBT_UI_SOLVE = `② 문항 목록: 상단바 + 760px 열. 위에 아이콘 달린 버튼 셋(전체 문제 ▦ / 안 푼 문제 점선 사각형 / 체크한 문제 ✓) — 선택된 필터는 파랑 채움. 그 아래 한 줄 10칸 정사각형 문항 번호 격자(안 푼 칸 흰색, 푼 칸 파랑 채움+흰 글씨, 체크한 칸은 빨간 테두리 + 오른쪽 위 구석에 빨간 동그라미 ✔). 필터에 맞는 문항이 없으면 안내 문구. 아래 범례(안 푼 문항 / 푼 문항 / ✔ 체크한 문항)와 '문제 풀기'(파랑)·'답안 제출' 버튼. 칸을 누르면 그 문제로.
-③ 문제 풀이: 상단바 아래 3열 구성 — 가운데 760px 흰 문제 카드, 오른쪽에 같은 높이의 세로로 긴 메모장, 왼쪽은 빈 여백.
-   - 문제 카드: 문항 번호 '1.'(굵게, 체크하면 번호 위에 빨간 ✔) + 발문(15px). '<보기>'는 얇은 회색 테두리 상자. 선지 5개는 위아래 연한 회색 가로선으로 구획, 14px. 선지 줄 구성: 왼쪽 지름 30px 원 안에 번호 → 선지 글 → 맨 오른쪽 44px 정사각형 '오답/확인'(두 줄, 11px) 버튼
-   - 선지 줄을 누르면 그 번호 원이 회색으로 채워지고 구석에 ✔ 표시, 다시 누르면 해제(답은 하나). '오답/확인'을 누르면 선지 글에 취소선+흐린 글씨, 버튼은 진한 회색 채움(답 선택과 별개). 숫자키 1~5로 선택, ←/→ 키로 이전/다음(메모 입력 중엔 제외)
-   - 카드 맨 아래 도구 줄(위에 가는 선): 왼쪽 오각형 회색 '이전 문제' · 아이콘 버튼 88×74 다섯 개(전체 문제 / 안 푼 문제 / 체크 / 메모장 / 계산기 — 켜진 것은 파랑 테두리+연한 파랑 바탕) · 오른쪽 오각형 회색 '다음 문제'. 첫 문제에서는 '이전'이 비활성, 마지막 문제에서 '다음'을 누르면 ④로
-   - 메모장: 회색 둥근 상자(너비 300px), 위에 회색 띠 '메모장 · n번', 안에 흰 입력칸(placeholder '이 문항에 대한 메모'). 처음부터 켜져 있고 '메모장' 버튼으로 켜고 끔, 문항마다 따로 저장
-   - 계산기: 화면에 뜨는 너비 280px 회색 둥근 창(위 띠를 끌어 옮기기, ×로 닫기). 위에 수식(작은 글씨)·결과(24px 굵게) 표시, 아래 4열 버튼 C ( ) ← / 7 8 9 ÷ / 4 5 6 × / 1 2 3 − / 0 . = + ('='는 파랑)
-④ 답안 확인·제출: 상단바 + 760px 열. 회색 띠 '답안 확인' → 안내 한 줄(빈칸은 빨간색, 누르면 그 문제로) → 5단 표(칸마다 왼쪽 번호 칸 + 오른쪽 '①~⑤' 답, 안 푼 문항은 빨간 바탕) → 회색 띠 '서명' → 마우스로 그리는 서명 칸(420×130) + 오른쪽에 '서명 지우기'·'문제로 돌아가기'·'제출하기'(파랑, 서명 전에는 비활성) → 안내 '위 칸에 마우스로 서명한 뒤 제출할 수 있습니다.' 제출 누르면 "제출하면 답을 바꿀 수 없습니다" 확인 창. 시간이 다 되면 자동으로 이 화면을 보여준 뒤 서명 없이 제출
-⑤ 제출 후: 가운데 흰 카드에 '시험이 종료되었습니다'(26px) + '수고하셨습니다.' + 아래 작은 회색 '채점 보기' 버튼만. 이걸 눌러야 채점 화면`;
 const PW_REAL_BLOCK = `## 4-1. 실전 모의고사 (같은 화면 — 맨 위 탭)
 - 강의 선택 카드 맨 위(본인확인 띠 위)에 탭 두 개: '족보 · 예상 기출 연습'(기본, 위 화면 그대로) / '실전 모의고사'. 실전 탭에서는 '문제 출처' 라디오 대신 안내 한 줄('강의마다 예상 기출 중 출제 가능성이 가장 높은 문항만, 실제 시험 문항 수만큼')을 보여 줘. 연습 탭으로 돌아오면 원래 고른 출처를 기억
 - 실전 탭의 문제 풀: 각 강의 expected 중 top이 있는 문항을 top 오름차순으로 강의의 exam개(lectures[].exam, 없으면 3)까지만. top이 없는 강의는 '아직 안 넣음'으로 흐리게 고를 수 없게. 맨 윗줄은 '★ 전 강의 모의고사'(모든 강의의 이 문항을 섞어 한 시험으로), 강의 표 문항 수 칸은 '실전 n/exam'
 - 시험명 '{과목명} 실전 모의고사 · 강의 이름', 풀이 기록·이어서 풀기·다시 풀기는 연습과 따로 저장. 채점 팝업의 '출제 근거' 줄 앞에 '출제율 n위'. 오답 정리 프롬프트는 예상 기출용(wrongPromptExpected) 그대로`;
-const PW_TEXT = `[{블록폴더}/족보 노트 · 족보/족보 목록.md · CLAUDE.md 강의 목록을 직접 읽어]
-강의를 골라 그 강의 족보와 예상 기출문제를 학교 CBT 화면 그대로 풀어 보는 '족보 CBT' 하나를 만들어줘 (족보와 예상 기출을 한 화면에서 '문제 출처'로 골라 풀어). 오늘 화면(HTML)과 족보 문항 전부를 한꺼번에 만들어줘 (족보 노트를 다 만든 뒤라 문항 입력은 이 한 번으로 끝낼 거야). 문항의 해설은 강의마다 신규 인코딩 프롬프트가 정리본을 만든 뒤 같은 채팅에서 채우고, 예상 기출은 강의마다 신규 때 같은 데이터 파일의 expected에 넣을 거야. 족보 문항은 새로 지어내지 말고 족보 그대로.
-
-## 1. 파일 두 개 ('{블록폴더}/분석/')
-- '족보 CBT.html': 화면만. 문항 데이터는 넣지 말고 같은 폴더의 '족보 CBT 데이터.js'를 <script src="족보 CBT 데이터.js">로 읽어 (더블클릭으로 열면 되게 — fetch·서버 X). 데이터 파일이 없거나 비어 있으면 안내 문구만. 외부 라이브러리 없이 열리고, 노트북 화면(1280×800 이상) 기준(본문 최소 너비 1240px). 글꼴은 전부 Pretendard 하나 — <head>에 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"> 한 줄만 넣고, font-family는 "Pretendard","Pretendard Variable","Malgun Gothic","맑은 고딕",sans-serif. 푸는 중에 새로고침해도 답·체크·오답 표시·메모·남은 시간·몰라서/실수 선택이 이어지게 localStorage에 저장(저장이 막혀도 에러 없이 동작).
-- '족보 CBT 데이터.js': window.JOKBO_CBT = { vault: '{Vault}', folder: '{블록폴더}', wrongPrompt: 아래 3의 문구(문자열 그대로), wrongPromptExpected: 아래 4의 문구(문자열 그대로), lectures: [ {name: 정리본 노트 이름, prof: 교수, exam: 그 강의 시험 문항 수(CLAUDE.md 강의 목록의 '시험 n문항'), questions: [], expected: []}, … ] }. 강의는 지침 강의 목록 순서대로 전부(과제 제외), questions(족보)는 아래 5번대로 오늘 전부 채우고 expected(예상 기출)는 빈 배열.
-- 문항 하나의 형식 (데이터 파일 맨 위 주석에도 적어 둬 — 강의 넣기·예상 기출 때 이 형식을 따름. questions와 expected 둘 다 같은 형식): {id: '2023 Q54', aliases: ['2021 Q40'], years: '2023 · 2021', type: '객관식' 또는 '주관식', stem: 발문, box: '<보기>' 내용(없으면 ''), choices: [선지 전부 — 여러 해가 합쳐진 문항은 5개를 넘을 수 있어(최대 13개쯤). 줄이지 말고 노트의 모든 선지를 번호 그대로], answer: 정답 번호(정답이 2개 이상이면 [4, 6, 7]처럼 배열, 주관식은 답 글, 못 정했으면 null), explain: {core: 핵심 해설, detail: 상세 해설, choices: [선지 수만큼, 선지마다 '✅/❌ 이유' 한 줄], caution: 주의(없으면 '')}, note: '{블록폴더}/족보/2023 Q54.md', links: [{label: '26강. 기타항생제 › 3. 인과사슬', file: '{블록폴더}/정리본/26강. 기타항생제.md', heading: '3. 인과사슬 · 내성 · 감별'}], tags: 노트 tags, basis: 예상 기출 문항의 출제 근거('예고' / '족보 반복: 2025 Q07' / '★강조' / '기타', 족보 문항은 ''), top: 예상 기출 문항만 — 그 강의에서 출제 가능성 순위(1이 가장 높음, exam 순위까지만 붙이고 나머지는 이 항목 없음), unsolvable: '올해 필기로는 풀 수 없음'이면 true, images: [{at: 'stem' 또는 'box' 또는 선지 번호, src: '족보 그림/파일명.png'}] (그림 없으면 [])}
-- 그림 폴더 '{블록폴더}/분석/족보 그림/': 족보 노트에 들어 있는 사진 파일을 강의 넣기 때 여기로 복사해 (상대 경로로 읽혀서 더블클릭으로 열어도 보임). 오늘은 빈 폴더만 만들어 둬.
-- 옵시디언 링크: obsidian://open?vault=(vault)&file=(경로에서 .md를 뺀 것, heading이 있으면 뒤에 '#heading')을 encodeURIComponent로. 링크는 채점 화면에서만 보여.
-
-## 2. 화면 (학교 CBT 모방 — '전체 예상 기출'과 UI·UX를 똑같이. 장식 없이 사무적이고 각진 모서리)
-${CBT_UI_BASE}
-① 본인확인 · 강의 선택: 너비 640px 흰 카드. 맨 위 '{과목명} 족보 CBT' 제목(30px 굵게, 가운데) → 회색 띠 '본인확인' → 왼쪽 회색 사람 실루엣 사진 칸(130×160), 오른쪽 파란 굵은 글씨 '성명'·'학생번호' 밑줄 입력칸(한 번 쓰면 기억) → 회색 띠 '강의 선택' → 강의 표 (강의 | 교수 | 문항 수 | 최근 결과 'n/m · 날짜' | 다시 풀 문항 수). 문항이 없는 강의는 흐린 글씨 '아직 안 넣음'으로 고를 수 없게. 한 줄을 누르면 연한 파랑으로 선택(그 강의 하나만 풀기). 표 맨 위에 '★ 전체 섞어서 풀기'(모든 강의 문항) 줄도 둬. 표 위 정렬 줄: [진도 순][강의 번호순][이름순(가나다)][교수별(교수마다 회색 소제목 줄)][다시 풀 문항 많은 순] 버튼 + 오른쪽에 [문항 있는 강의만] 토글. 강의 이름 앞에 작은 체크박스를 둬서 여러 강의를 골라 한꺼번에 푸는 묶음 시험도 만들 수 있게(체크 둘 이상이면 시험명이 '선택: 5강, 6강'처럼 번호를 이은 이름, 이 묶음도 강의처럼 풀이 기록·이어서 풀기가 따로 저장). 정렬 줄 오른쪽에 [강의 전체 선택](문항 있는 강의를 전부 체크)·[체크 해제] 버튼과 안내 한 줄 '강의 이름 앞 체크박스로 여러 강의를 골라 한꺼번에 풀 수 있습니다. (한 강의만 풀려면 줄을 클릭)'. 강의를 고르거나 체크하거나 정렬을 바꿔 화면을 다시 그릴 때 강의 표와 페이지의 스크롤 위치가 맨 위로 돌아가지 않게 그대로 유지. → 풀이 방식 두 개(라디오): '전체 문항'(1차 복습) / '다시 풀기 — 틀렸던 문항·모르겠음 표시한 문항 + 노트에 오답·실수·모르는선지 태그가 붙은 문항'(2차 복습, 해당 문항이 없으면 비활성) + 체크 '올해 필기로 풀 수 없는 문항 포함'(기본 끔) + 체크 '문제 순서 섞기'(한 강의는 기본 끔, 전체·묶음은 기본 켬, 새로 시작할 때만 적용되고 이어 풀 때 순서는 그대로, 설정은 기억) → 표 (교시 | 시험명 '{과목명} 족보 · 강의 이름' | 총문항수). 이 표는 흰 카드 안쪽(좌우 24px 여백)에 딱 맞게 — 표 공통 규칙의 width:100%에 밀려 카드 밖으로 튀어나오지 않도록 이 표 전용 규칙의 선택자를 더 구체적으로(예: table.t.exam-tbl) 쓰고 width:calc(100% - 48px). → 맨 아래 파란 '☑ 시험시작' 큰 버튼. 이미 시작한 풀이면 '▶ 이어서 풀기', 제출했으면 '결과 보기' (강의 · 풀이 방식마다 따로)
-${CBT_UI_SOLVE}
-- 족보 CBT는 위 화면 설명을 아래 항목으로 덧쓴다 (전체 예상 기출과 다른 점):
-  · 선지 개수·복수 정답: 선지는 5개 고정이 아니야. 여러 해가 합쳐진 문항은 선지가 9개·13개까지 있으니 있는 대로 전부 보여줘(번호 원은 ①~⑮, 숫자키는 1~9). 정답이 2개 이상(answer가 배열)이면 발문 아래에 빨간 굵은 '※ 정답 N개를 고르시오.'를 보여 주고, 그 개수만큼 고를 수 있게(다 차면 '답은 N개만 고를 수 있습니다' 알림). 정답 개수를 다 고르기 전에는 다른 문제로 못 넘어가게 하고 '정답을 모두 고르지 않았습니다. (정답 N개를 선택해야 다음으로 넘어갈 수 있습니다)' 알림(아무것도 안 고른 건 통과). 답안 확인 표에는 고른 번호를 '①③⑤'처럼 모아서 표시. 채점은 고른 번호 집합이 정답 집합과 같을 때만 맞음.
-  · 선지 줄 오른쪽 버튼은 둘: '모르겠음'(52×44, 눌러 켜면 그 선지 줄이 연노랑 바탕 + 버튼은 주황 채움 — 모르는 선지 표시, 답 선택과 별개)과 '오답 확인'(취소선). 문제 카드의 선지 목록 바로 아래, 도구 줄 위에 가운데 정렬 회색 작은 글씨 '여기가 문제의 끝입니다.' 한 줄(위에 점선).
-  · '체크'는 '이 문제 자체를 모르겠음' 표시를 겸해: 체크한 문제는 채점 화면 '모르겠음 표시한 문제·선지' 카드에 '문제 자체' 꼬리표로 올라가고(맞힌 문항도 포함), 정답 대조 칸에는 '· 문제 모름', 오답 정리 프롬프트의 <<모르는선지>> 자리에 '문제 자체를 모르겠음'으로 들어가고, 다시 풀기 대상에도 포함돼. 별도의 '문제 모르겠음' 버튼은 두지 않아.
-  · 문항 목록(②): 필터 버튼 글씨에 개수를 붙여('전체 문제 N' · '안 푼 문제 N' · '체크한 문제 N') 필터 줄 바로 아래 가운데에 '푼 문제 N · 안 푼 문제 N · 체크한 문제 N · 전체 N' 한 줄을 보여 줘.
-  · 채점 화면(⑥)에는 '오답 분류' 카드 아래에 '모르겠음 표시한 문제·선지 (n문항)' 카드를 둬: 문항 id · 결과(맞힘 초록/틀림 빨강/무응답 회색) · 표시한 선지 번호(+올해 강의록 밖이면 '올해 강의록 밖' 꼬리표)·'문제 자체' · 노트 링크. 팝업의 선지에는 '모르겠음' 꼬리표.
-  · 올해 필기로 풀 수 없는 문항(unsolvable)은 기본으로 시험에서 빼고 채점·오답 정리에서도 제외. 포함을 켠 풀이에서는 문제 카드에 '올해 강의록으로 풀 수 없음 — 못 풀어도 틀린 게 아니에요' 안내를 보여 줘.
-  · 푸는 도중 어느 화면에서든 답·체크·'모르겠음'·메모가 새로고침 뒤에도 남게 (이미 위에 있음).
-- 그림: images의 at 자리에 <img>로 보여줘 — 'stem'은 발문 바로 아래, 'box'는 <보기> 상자 안, 숫자는 그 선지 글 아래. 카드 너비 안에 맞게(max-width:100%) 하고, 누르면 큰 화면으로 확대(닫기 가능). 풀이 화면·채점 팝업 모두에서 같게. 파일을 못 읽으면 깨진 아이콘 대신 '[그림 없음: 파일명]'(onerror)
-- 시간 제한 없음 (전체 예상 기출과 다른 점): 위 화면 설명 중 시간 관련 — 상단바 '남은 시간'·5분 이하 빨강, ① 시험시간 칸, ④ 시간이 다 되면 자동 제출 — 은 전부 빼. 상단바에는 '남은 시간' 대신 '경과 시간 [mm:ss]'(0부터 올라가는 흰 바탕 둥근 상자, 빨강 없음, 새로고침해도 이어짐)만 두고, 제출은 내가 직접 할 때만. 점수 카드 한 줄은 '소요 시간 n분 n초'(제한 표기 없음)
-- 주관식 문항은 선지 대신 답 입력칸 하나(숫자키 단축 X). 채점 때 정답과 나란히 보여 주고 내가 '맞음/틀림'을 고르면 점수에 반영. answer가 null인 문항은 풀 수는 있지만 채점에서 빼고 '정답 미정' 표시
-⑥ 채점 화면: 상단바(시험명·이름만) + 가운데 최대 1140px
-   - 점수 카드: 파랑 큰 숫자 '맞힌 수 / 전체' + 소요 시간 한 줄, '처음부터 다시 풀기'·'강의 선택으로' 버튼
-   - '정답 대조': 5단 표, 칸에 '번호 | 내 답 → 정답', 틀린 문항은 빨간 바탕·빨간 글씨, 오른쪽 위 체크박스 '틀린 문항만'
-   - '오답 분류': 틀린 문항마다 한 줄 — 문항 id · 내 답 → 정답 | [몰라서] [실수] 토글 버튼 둘(하나만, 처음엔 둘 다 꺼짐. 몰라서 = 개념을 몰랐음 / 실수 = 알았는데 잘못 읽거나 헷갈림) | '족보 노트' · '정리본' 링크(obsidian://)
-   - 표 아래 파란 큰 버튼 '오답 정리 프롬프트 복사': 데이터의 wrongPrompt에서 <<강의>>를 강의 이름으로, <<틀린문항>>을 '2023 Q54 (몰라서 · 내 답 2 → 정답 4), 2024 Q12 (실수 · 내 답 3 → 정답 1)'처럼 쉼표로 이은 목록으로 바꾼 전체 문구를 클립보드에 복사하고 '복사했습니다 — Claude Code에 붙여넣으세요' 알림. 분류 안 한 문항이 있으면 버튼 옆에 빨간 작은 글씨 'n문항 미분류 — 몰라서로 복사됩니다'. 클립보드가 막히면 문구를 전체 선택된 텍스트 상자로 보여 줘. 틀린 문항이 없으면 버튼 대신 '전부 맞았습니다'
-   - 문항을 누르면 큰 팝업으로 그 문제를 그대로 보여주되 정답 선지는 초록 바탕, 내 오답 선지는 빨간 바탕 + 꼬리표('정답'/'내 답'), 맨 위에 문항 id와 같은 문항의 다른 연도(aliases), 아래에 해설 — '핵심 해설 / 상세 해설 / 오답 분석(선지별 한 줄, 목록) / 주의' 소제목(회색 바탕 + 파랑 왼쪽 선), '주의'는 연한 노랑 상자 — 그리고 '족보 노트 열기' · 정리본 위치 링크(파랑 굵은 글씨, obsidian://)
-- 시험 중에는 정답·해설·링크가 화면 어디에도 보이지 않고, 푼 문항 수 외에는 채점 정보가 새지 않게
-- 풀이 기록: 강의 · 풀이 방식마다 마지막 풀이와 이력(날짜·점수·틀린 문항·몰라서/실수)을 localStorage에 남겨 강의 선택 표의 '최근 결과'·'다시 풀 문항 수'에 써. 다시 풀 문항 = (노트 tags에 '오답'·'실수'가 있는 문항 + 지금까지 틀린 문항) − 가장 최근 '다시 풀기'에서 맞힌 문항
-
-## 3. 오답 정리 원본 (wrongPrompt에 이 문구를 그대로 — <<강의>> · <<틀린문항>> 자리만 화면에서 채움)
------
-{오답정리프롬프트}
------
-## 4. 예상 기출 (같은 화면 — 문제 출처로 고름)
-- 강의 선택 화면의 풀이 방식 위에 라디오 '문제 출처': '족보'(기본) / '예상 기출' / '족보 + 예상 기출 섞기'. 족보는 lectures[].questions, 예상 기출은 lectures[].expected를 써. 강의 표의 문항 수 칸은 '족보 n · 예상 m'으로, 고른 출처에 문항이 없는 강의는 흐린 글씨 '아직 안 넣음'으로 고를 수 없게. 출처는 기억해.
-- 풀이 기록·이어서 풀기·다시 풀기 대상은 출처마다 따로 저장해(시험명도 '{과목명} 예상 기출 · 강의 이름' / '{과목명} 족보 · 강의 이름' / 섞기는 '{과목명} 족보 + 예상 기출 · 강의 이름'). 풀이 방식 '다시 풀기'는 예상 기출에서도 틀렸던 문항·모르겠음 표시 문항 기준.
-- 예상 기출 문항(id가 '예상'으로 시작)은 note가 ''이니 채점 팝업·오답 분류에서 '족보 노트' 링크를 숨기고, 팝업 해설 위에 한 줄 '출제 근거: (basis)'를 보여 줘. 시험 중에는 basis도 안 보이게.
-- 채점 화면의 '오답 정리 프롬프트 복사'는 예상 기출 문항이 틀린 문항에 섞여 있으면 그 문항들은 wrongPromptExpected(예상 기출용), 족보 문항은 wrongPrompt로 따로 나눠 복사(버튼 두 개 — 한쪽만 있으면 하나만). 섞어 풀어도 마찬가지.
-- wrongPromptExpected에 넣을 문구 (<<강의>> · <<틀린문항>> · <<모르는선지>> 자리는 그대로 둬):
------
-[<<강의>> 예상 기출 풀이 끝 — 틀린 문항을 아래에 적을게]
-틀린 문항: <<틀린문항>>
-모르겠다고 표시한 문제·선지: <<모르는선지>>
-<<강의>> 예상 기출에서 내가 틀린 문항이야. 정리본은 {블록폴더}에서 직접 읽어. 문항마다 (몰라서)/(실수)가 붙어 있으면 따로 처리해 — 안 붙어 있으면 (몰라서)로 봐.
-1. (몰라서): 내가 고른 선지가 왜 끌렸는지, 정답으로 가는 단서 → 앵커 → 기억 사슬. 정리본에서 이 부분이 약하거나 빠져 있으면 보강안 표 (위치(챕터·항목) | 넣을 문장)
-2. (실수): 설명·보강 없이 왜 틀렸는지 한 줄만
-3. 모르겠다고 표시한 문제·선지(맞힌 것도 포함): 핵심 개념을 단서 → 앵커 → 기억 사슬로 짧게 + 정리본 보강안. '없음'이면 건너뛰어
-4. 확인받지 말고 바로 정리본 보강 반영(몰라서·모르겠음 문항만, 필요한 부분만, 압축본에는 필요한 곳만). 예상 기출은 족보 노트가 없으니 태그는 달지 마. 끝나면 바뀐 파일 목록
------
-${PW_REAL_BLOCK}
-## 5. 족보 문항 전부 넣기 (오늘 한 번에 — 강의마다 따로 넣지 않아)
-'{블록폴더}/족보' 노트 전부를 '족보 CBT 데이터.js'의 lectures[].questions에 넣어줘. 해설은 아직 없으니 explain은 {core:'', detail:'', choices:[], caution:'', pending:true}, links는 []로 두고(해설은 강의마다 신규 인코딩 프롬프트가 정리본을 만든 뒤 같은 채팅에서 족보 노트와 이 데이터에 채워(같은 문항 id의 explain·links·pending만)), answer는 족보 노트 frontmatter '정답:'(선배 정답표) 그대로, 정답을 못 정했으면 null로 둬.
-1. 대상: 족보 노트 전부 — frontmatter의 강의로 강의마다 나눠 '족보 목록.md'와 대조해서 빠진 것 없이
-2. 형식은 데이터 파일 맨 위 주석의 문항 형식 그대로. 합친 노트(여러 해가 한 노트)는 한 문항으로 두고 발문은 가장 최근 연도 것, 다른 연도는 aliases·years에. 선지는 노트 문제 콜아웃의 번호 매긴 선지를 줄이거나 5개로 맞추지 말고 전부 노트 번호 그대로 넣어(합본이면 5개 넘게 — 선지 끝의 ' — 2021, 2017' 같은 연도 표시만 떼). 정답이 2개 이상이면 노트 frontmatter '정답:'의 번호들을 answer 배열로 넣어. 발문·선지는 족보 노트 문구 그대로 (힌트·굵게 X). 그림은 글로 바꾸지 말고 그대로 옮겨 (아래 3-1)
-3. 풀 수 없는 문항: 노트에 '올해 필기로는 풀 수 없음' 표시가 이미 있는 문항만 unsolvable: true로 해 (정답 근거 점검은 해설을 채울 때 하니 지금은 새로 판단하지 마).
-4. 그림 옮기기: 노트에 ![[….png/jpg/jpeg]] 삽입이 있으면 그 파일을 Vault에서 찾아(첨부 폴더 예: '{블록폴더}/정리본/자료') '{블록폴더}/분석/족보 그림/'에 파일 이름 그대로 복사해 (원본은 옮기거나 지우지 마, 이미 있으면 건너뛰기). 노트에 '[그림 있음 — 족보 PDF 2016 p.61]'처럼 표시만 있고 사진이 없는 문항은, '{블록폴더}/자료/'의 족보 PDF 그 쪽을 이미지로 변환해(예: PyMuPDF) 그 문항의 그림 부분만 잘라 '{블록폴더}/정리본/자료/2016 Q07 그림.png'(여러 장이면 그림1·그림2)로 저장하고, 족보 노트 문제 콜아웃에 '> > ![[2016 Q07 그림.png]]'를 넣고 '[그림 있음 …]' 줄은 지운 뒤 '분석/족보 그림/'에도 복사해. 정확히 자르기 어려우면 그 쪽 전체를 저장하고 알려줘. 문항의 images에 {at, src: '족보 그림/파일명'} — at은 그림이 놓인 자리: 발문 속이면 'stem', <보기> 속이면 'box', 선지 n번 옆이면 n. 발문·선지 글에서는 ![[…]] 문구를 지워. 합친 노트는 대표 문항 그림만. 파일·PDF 쪽을 못 찾으면 src를 비워 두고 알려줘
-5. 화면: 해설이 아직 없는 문항(explain.pending이 true)은 채점 팝업의 해설 칸에 '해설이 아직 채워지지 않았습니다 (신규 인코딩 때 채워집니다)'만 보여 줘 (핵심·상세·오답 분석 소제목은 숨김). 정답·선지 대조와 오답 분류는 해설 없이도 그대로 되어야 해
-6. 끝나면 강의별 넣은 문항 수 · answer가 null인 문항 · unsolvable 문항 · 선지가 5개를 넘는 문항 수 · 복사한 그림 수 · PDF에서 새로 잘라 낸 그림 수 · 못 찾은 그림을 알려줘
-강의 목록 표(강의 | 교수 | 족보 목록의 문항 수)는 확인받지 말고 바로 두 파일을 만들고 족보 문항까지 전부 넣어. 다 만들면 표와 두 파일 경로를 알려줘.`;
-const PO_TEXT = `[{강의} 족보 풀이 끝 — 틀린 문항을 아래에 적을게]
+const PW_TEXT = `[공통/족보 CBT.html · {블록폴더}/족보 · {블록폴더}/분석/족보 분석.md]
+{블록이름}을 공통 족보 CBT에 등록해. '공통/족보 CBT.html'의 SUBJECTS에 블록 데이터의 상대 경로를 한 줄 추가해. 이미 등록된 블록의 항목은 재사용해.
+- '{블록폴더}/분석/족보 CBT 데이터.js'의 window.JOKBO_CBT는 vault, folder, wrongPrompt, wrongPromptExpected, lectures 구조. 강의마다 name, prof, exam, questions, expected를 넣어. 시험 범위 밖이면 exam: 0. 분석 근거가 확인된 족보 먼저 강의는 jokboFirst: true와 올해 교수 출제 연도 examYears를 넣어. 합본 등의 압축본 경로가 다르면 compressed에 Vault 안 경로를 넣어. 공통 CBT의 족보 먼저 모드에는 그 해에 실제로 나왔고 정답·해설이 확인된 대표 문항을 준비해.
+- questions는 족보 원문. 기존 구조의 id, aliases, type, stem, box, choices, answer, explain, note, links, tags, images, unsolvable을 써. 정답이 불확실하면 answer: null과 pending으로 남겨. images의 at은 stem/box/선지 번호, src는 데이터 폴더 기준 상대 경로로 두고 그림 존재를 확인해. 인코딩이나 보완 시 해당 id의 해설을 갱신해.
+- expected는 강의별 예상 기출. 실전 모의고사에 들어갈 문제에만 top 순위를 붙여. 내용이 유지된 문항 id를 보존해. 전체 세트는 공통 탭에서 제출 후 채점해.
+- 기존 블록별 화면은 예전 기록을 확인하는 데 쓰고, 새 과목은 데이터와 과목 등록만 추가해. 공통 과목 탭에서 문항 수, 그림, 압축본 링크와 학습 모드를 확인해.
+채점 화면의 wrongPrompt·wrongPromptExpected는 아래 문구를 바탕으로 블록 경로를 채우고 <<강의>>, <<틀린문항>>, <<모르는선지>>를 남겨.
+{오답정리프롬프트}`;
+const PO_TEXT = `[{강의} 족보·예상 기출 오답 정리]
 틀린 문항:
 모르겠다고 표시한 문제·선지:
-{강의} 족보에서 내가 틀린 문항이야. 족보 노트·정리본은 {블록폴더}에서 직접 읽어. 문항마다 (몰라서)/(실수)가 붙어 있으면 따로 처리해 — 안 붙어 있으면 (몰라서)로 봐.
-1. (몰라서): 내가 고른 선지가 왜 끌렸는지, 정답으로 가는 단서 → 앵커 → 기억 사슬. 정리본에서 이 부분이 약하거나 빠져 있으면 보강안 표 (위치(챕터·항목) | 넣을 문장)
-2. (실수): 설명·보강 없이 왜 틀렸는지 한 줄만 (발문을 잘못 읽음 · 선지 번호 혼동 · 아는데 헷갈림 등)
-3. 모르겠다고 표시한 문제·선지(맞힌 것도 포함): '문제 자체를 모르겠음'이면 그 문제의 핵심 개념을 정답으로 가는 단서 → 앵커 → 기억 사슬로 짧게 + 정리본에서 약하거나 빠진 곳 보강안, 선지 번호만 적혀 있으면 그 선지가 왜 헷갈렸는지 한 줄(올해 강의록 밖 선지는 '올해 강의록 밖'이라고만). '없음'이면 이 항목은 건너뛰어
-4. 확인받지 말고 바로: (몰라서) 족보 노트 tags에 '오답', (실수) 족보 노트 tags에 '실수', 모르겠다고 표시한 문항은 tags에 '모르는선지' 추가 + 정리본 보강 반영 (몰라서·모르겠음 문항만, 필요한 부분만), 끝나면 바뀐 파일 목록`;
-const PT_TEXT = `[{블록폴더}/정리본 · 족보 · 분석 폴더 전부 직접 읽어]
-시험 전 총정리용 전체 예상 기출문제를 만들어줘. 학교 컴퓨터 시험(NSDevil CBT)과 똑같은 화면에서 실전처럼 풀 거야.
-
-## 1. 문제
-- 총 {총문항수}문항 (시험에 나오는 {강의수}개 강의, 강의마다 아래 표의 문항 수 그대로 — 실제 시험과 같은 문항 수·비중). 문항 순서는 강의 순서대로. 지침 강의 목록의 '시험 n문항'과 다르면 그 목록이 아니라 아래 표를 따라
+{블록폴더}의 압축본과 해당 족보·CBT 문항을 확인해. 시험 공부의 기준은 압축본이야.
+1. 몰라서 틀렸거나 맞혔어도 헷갈린 문항은 단서 → 정답 기준 → 헷갈린 짝의 차이 순서로 설명해. 실제로 빠진 시험 근거를 압축본에 한두 줄 보강해. 원문 대조가 필요한 부분만 전체본에서 찾아.
+2. 실수는 놓친 발문 조건·선지 번호·계산 단계 중 무엇인지 한 줄로 적어. 단서 해석이 틀렸으면 개념 오답으로 다뤄.
+3. 원래 족보 노트가 있는 문항에는 오답·실수·모르는선지 태그를 해당할 때 붙여. 대표 문제의 답 번호만 익숙해졌으면 결정적 단서를 바꾼 예상 문항으로 같은 기준을 설명할 수 있는지 확인할 항목을 남겨.
+4. 바뀐 압축본 위치와 다시 풀 문항을 알려줘.`;
+const PT_TEXT = `[{블록폴더}/정리본/압축본 · 분석/족보 분석.md · 분석/족보 CBT 데이터.js · 시험 공지]
+{블록이름}의 현재 시험 범위에서 공통 CBT 실전 모의고사 세트를 준비해. 블록이 달라지면 기존 예시 문항을 이어 쓰기 전에 이번 블록의 출제 범위인지 확인해.
+- 총 {총문항수}문항 · 시험 시간 {시험시간}분 · 강의별 목표
 {강의별문항}
-- 전부 5지선다 객관식 (단답형 X). 그림이 필요한 문제는 글로 바꿔서 출제
-- 출제 우선순위는 강의별 예상 기출과 같음 (교수 예고 → 족보 반복 → ★강조 → 나머지). 강의별 예상 기출 때 냈던 문제와 똑같은 문제는 피하고, 같은 개념은 다른 각도·다른 선지로
-- 족보 실제 문체 그대로, 문제 안 힌트(굵게 등) 금지. 정답 번호가 한쪽에 몰리지 않게
-- 문항마다 정답 · 선지별 해설 한 줄 · 출처 강의(정리본 노트 이름) · 근거([예고]/[족보 반복: 2025 Q07]/[★강조]/[기타])를 데이터로 넣되, 시험 중에는 화면 어디에도 보이지 않게
-
-## 2. 결과물
-'{블록폴더}/분석/전체 예상 기출.html' 파일 하나. 외부 라이브러리 없이 열리고, 노트북 화면(1280×800 이상) 기준(본문 최소 너비 1240px). 글꼴은 문제·선지·해설·버튼 전부 Pretendard 하나 — <head>에 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"> 한 줄만 넣고, font-family는 "Pretendard","Pretendard Variable","Malgun Gothic","맑은 고딕",sans-serif (인터넷이 없으면 맑은 고딕으로 대체됨). 굴림체·글자 노이즈 효과는 쓰지 마. 푸는 중에 새로고침해도 답·체크·오답 표시·메모·남은 시간이 이어지게 localStorage에 저장(저장이 막혀도 에러 없이 동작).
-
-## 3. 화면 (학교 CBT 모방 — 이미 만들어 둔 '종합시험 CBT'와 UI·UX를 똑같이. 장식 없이 사무적이고 각진 모서리)
-${CBT_UI_BASE}
-① 본인확인: 너비 640px 흰 카드. 맨 위 '{과목명} 예상 기출' 제목(30px 굵게, 가운데) → 회색 띠 '본인확인' → 왼쪽 회색 사람 실루엣 사진 칸(130×160), 오른쪽 파란 굵은 글씨 '성명'·'학생번호' 밑줄 입력칸(한 번 쓰면 기억, 포커스 시 밑줄 파랑) → 표 (교시 | 시험명 '2026_{과목명}' | 총문항수 | 시험시간: 분 입력칸 + 아래 파란 작은 글씨 '시작~종료 시각'). 시험시간 칸의 기본값은 {시험시간}분(시험 공지 기준 — 플래너 설정 '시험 시간'에서 고친 값) → 맨 아래 파란 '☑ 시험시작' 큰 버튼. 이미 시작한 시험이면 버튼이 '▶ 이어서 풀기', 제출했으면 '결과 보기'.
-${CBT_UI_SOLVE}
-⑥ 채점 화면: 상단바(시험명·이름만) + 가운데 최대 1140px — 점수 카드(파랑 큰 숫자 '맞힌 수 / 전체' + 소요 시간 등 한 줄, '처음부터 다시 풀기' 버튼) → '강의별 정답률' 표(강의 | 문항 | 정답 | 정답률 막대) → '정답 대조'(5단 표, 칸에 '번호 | 내 답 → 정답', 틀린 문항은 빨간 바탕·빨간 글씨, 오른쪽 위 체크박스 '틀린 문항만'). 문항을 누르면 큰 팝업으로 그 문제를 그대로 보여주되 정답 선지는 초록 바탕, 내 오답 선지는 빨간 바탕 + 꼬리표('정답'/'내 답'), 아래에 출처 강의·근거 상자(파랑 굵은 글씨)와 해설. 해설은 '핵심 해설 / 상세 해설 / 오답 분석(선지별 한 줄, 목록) / 주의' 소제목(회색 바탕 + 파랑 왼쪽 선)으로 나누고, '주의'는 연한 노랑 상자
-- 시험 중에는 정답·해설·출처가 화면 어디에도 보이지 않고, 푼 문항 수 외에는 채점 정보가 새지 않게
-강의별 문항 수 표(강의 | 시험 문항 수 | 출제 우선 포인트 한 줄)와 총 {총문항수}문항·시험시간 {시험시간}분은 확인받지 말고 바로 만들어. 다 만들면 표와 파일 경로, 총 문항 수를 알려줘.`;
-const PQ_TEXT = `[{블록폴더}/분석/족보 분석.md · 교수 후기 정리.md · 족보 노트 전부 · CLAUDE.md 강의 목록 · 이미 있는 정리본·압축본(있으면) · 다른 블록의 '분석/통합 정리 설계.md'(있으면 — 어떤 형태가 잘 맞았는지 참고)를 직접 읽어]
-이 블록({블록이름})의 '통합 정리' 형태를 설계해줘. 강의별 압축본은 따로 배울 땐 알겠는데, 강의를 넘나들며 합쳐서 나오는 문제나 여러 강의에 걸친 개념은 한곳에서 같이 봐야 이해된다. 그래서 블록 전체 개념을 하나로 묶는 통합 정리(데이터베이스)를 강의마다 보완이 끝날 때 조금씩 채워서, 시험이 다가올수록 이것 하나로 유기적으로 훑을 거야. 지금은 설계와 빈 뼈대만 만들고 내용은 채우지 마. 확인받지 말고 바로 진행해.
-1. 이 블록 개념의 성격 진단 (표): 족보가 실제로 묻는 방식(증례 → 진단, 단서 → 병원체, 기전 → 약물, 감별 짝, 시간 경과, 수치, 그림 판독 등과 그 비율)과 강의 사이에 걸친 축(같은 질환을 여러 강의가 다른 측면으로 다룸 / 분류 체계 하나에 전부 들어감 / 증상·부위·환자군별로 모임 / 기전 하나가 여러 질환을 설명 등)
-2. 형태 고르기 — 후보를 4개 이상 창의적으로 비교해 (표: 형태 | 이 블록에 맞는 점 | 안 맞는 점 | 회독 속도 | 강의마다 채우기 쉬운가). 예) 갈림길 마인드맵 HTML(위→아래 감별 트리 + 암기 탭), 단서 → 답 반사표(단서 | 바로 떠올릴 답 | 헷갈리는 짝과 가르는 한 기준), 축 교차 매트릭스(질환 × 기전·검사·치료), 시간축·경과도, 분류 사다리, 필터·검색되는 증례 카드 데이터베이스 HTML, 개념 허브 노트 + 링크(옵시디언) — 이 블록에 맞는 새 형태를 만들어도 되고, 주 형태 하나 + 보조 표처럼 섞어도 돼. 기준: 족보가 묻는 방식에 바로 답하게 하는가 · 강의를 넘는 통합 이해 · 회독 속도 · 강의 하나씩 채우기 쉬운가 · 시험 전날 하루에 훑을 수 있는가. 참고로 감염과 면역 1차는 갈림길 마인드맵 HTML이 잘 맞았고, 2차는 마인드맵보다 단서 → 답 반사표가 이해하기 좋았어 — 블록마다 다르니 이 블록 개념으로 판단해
-3. '{블록폴더}/분석/통합 정리 설계.md'에 저장: 고른 형태와 이유(한 문단) · 파일 형식과 경로(갈림길 마인드맵이면 '{블록폴더}/정리본/{블록이름} 마인드맵.html', 그 밖은 '{블록폴더}/정리본/{블록이름} 통합 정리.md' 또는 '.html') · 구성(장·축·열 이름) · 강의 하나를 넣을 때의 규칙(어디에 무엇을, 다른 강의와 겹치면 어떻게 합치는지, 강의 번호 표시) · 근거 표시(정리본 / 족보 / 작년 필기) · 족보 문항 링크 방식 · 시험 전 회독 순서
-4. 빈 뼈대 파일 만들기: HTML이면 화면 코드와 데이터 부분을 나누고 데이터 시작·끝을 주석으로 표시해 둬 (이후에는 데이터만 고친다). 외부 라이브러리 없이 더블클릭으로 열리게, 글꼴은 Pretendard. 갈림길 마인드맵을 고르면 '마인드맵 HTML 만들기' 프롬프트의 원본 UI('1학년 2학기/감염과 면역 1차/정리본/감염과 면역 1차 마인드맵.html')를 그대로 복사하고 데이터만 비워(P·T·MORE는 빈 배열). .md면 장 제목과 빈 표만
-5. 끝나면 고른 형태 · 이유 한 줄 · 파일 경로 · 강의 하나 넣는 규칙 요약을 알려줘`;
+1. 강의별 expected를 최신 압축본과 올해 교수 근거에 맞춰 대조하고 강의별 목표 수만큼 top: 1, 2, … 를 골라. 부족하면 해당 강의의 필요한 문항만 보강해.
+2. 범위·출제 유형 분포·정답의 단일성/복수 명시·정답 번호 분포·중복·오답 선지·그림·해설·풀이 시간을 확인해. 기존 문항 중 남기는 문항의 id를 보존해.
+3. '{블록폴더}/분석/족보 CBT 데이터.js'의 expected와 강의별 exam에 반영해. '공통/족보 CBT.html' → {블록이름} → 실전 모의고사에서 문항 수와 제출 후 채점을 확인해.
+4. 연습에 공개할 문항과 처음 풀 중간 점검·막판 실전 문항을 미리 구분해. 실제로 준비한 문항에만 holdout: 'baseline' 또는 holdout: 'final'을 넣고, 중간 점검과 막판 실전의 문항 id를 겹치지 않게 해. 당시 풀 세트를 식별할 수 있게 선택한 id, 날짜, 시간, 강의별 수와 자료 판본을 '{블록폴더}/분석/실전 모의고사 구성.md'에 남겨. 가능한 경우 발문·선지·정답·해설 스냅숏도 보존해.`;
+const PQ_TEXT = `[{블록폴더}/분석/족보 분석.md · 강의별 압축본 · 시험 범위]
+이 블록에서 통합 정리가 시간을 줄여 줄지 제안해. 여러 강의에 흩어져 같이 묻는 감별·기전·시간축이 있으면 실제 사례 하나, 맞는 형태(감별표·시간축·지도 등), 적당한 분량과 읽을 때를 짧게 적어. 각 강의 압축본으로 충분하면 압축본을 읽을 순서를 제안해. 기본은 제안만 하고, 파일 작성·갱신은 내가 명시적으로 요청할 때 해.`;
 const PN_TEXT = `[{블록폴더}/족보 노트 · 족보/족보 목록.md · CLAUDE.md 강의 목록을 직접 읽어. 선배 정리본이 있으면 '{블록폴더}/자료'와 '{블록폴더}/정리본'에서 찾아 읽고, 올해 정리본·압축본('{블록폴더}/정리본', '{블록폴더}/정리본/압축본')이 있으면 그것도 읽어]
 이 블록의 강의 내용을 '마인드맵' HTML 하나로 다시 짜줘. UI·UX는 내가 이미 쓰고 있는 파일과 아주 똑같이 — 새로 디자인하지 말고 그 파일을 그대로 복사해서 데이터만 이 과목 것으로 바꾼다. 족보는 무조건 있고, 선배 정리본은 없을 수도 있어.
 
@@ -4353,51 +4347,54 @@ const PN_TEXT = `[{블록폴더}/족보 노트 · 족보/족보 목록.md · CLA
 const CHAIN_MARK = '이어서 같은 채팅에서';
 function _chainRest(t){ return String(t||'').split('\n').slice(1).join('\n'); }
 function chainTail(id){
-  const jj = '(내가 이 강의 족보를 먼저 풀었으면 — 족보 노트 tags에 오답·실수·모르는선지가 있으면 — 그 개념을 정리본·압축본에서 가장 먼저 눈에 띄게(★) 해줘)';
-  const examLine = '이어서 같은 채팅에서 예상 기출문제도 만들어 (예상 기출 프롬프트를 따로 또 넣지 않게) — 맨 아래 [예상 기출] 규칙 그대로';
-  const cm = (extra)=>'이어서 같은 채팅에서 압축본도 만들어: {블록폴더}/정리본/압축본/{강의}.md — 지침의 \'압축본\' 규칙 그대로(전체본은 건드리지 마). '+extra+' 두께는 네가 정해. 족보 출제 개념 · ★ · 교수 시험 예고는 하나도 빠짐없이. 족보 분석의 출제 유형 표에서 이 강의가 주로 묻는 방식에도 압축본만으로 답할 수 있게';
-  const exam = '\n\n[예상 기출]\n' + _chainRest(PL_TEXT);
-  const integ = '이어서 같은 채팅에서 이 강의를 블록 통합 정리에도 넣어 (\'{블록폴더}/분석/통합 정리 설계.md\'가 없으면 이 단계는 건너뛰어) — 맨 아래 [통합 정리 반영] 규칙 그대로';
-  const integBody = '\n\n[통합 정리 반영]\n' + _chainRest(PU_TEXT);
-  if(id==='pg') return '\n' + jj + '\n6. ' + cm('수업 전이라 내 필기·#암기는 아직 없으니 강의록·작년 필기의 강조·족보 출제 개념·교수 예고를 기준으로.') + '\n7. ' + examLine + '\n8. 끝나면 바뀐 파일 목록 · 족보 해설 채운 문항 목록 · 압축본 두께와 이유 한 줄 · 예상 기출 문항 수' + exam;
-  if(id==='py') return '\n' + jj + '\n6. ' + cm('수업 전이라 내 필기·#암기는 아직 없으니 작년 필기의 강조·족보 출제 개념을 기준으로.') + '\n7. ' + examLine + '\n8. 끝나면 바뀐 파일 목록 · 족보 해설 채운 문항 목록 · 근거가 약한 부분 · 압축본 두께와 이유 한 줄 · 예상 기출 문항 수' + exam;
-  if(id==='pb') return '\n' + jj + '\n3. ' + cm('올해 필기·스탬프·#암기가 이미 들어 있으니 그걸 기준으로.') + '\n4. ' + examLine + '\n5. ' + integ + '\n6. 끝나면 바뀐 파일 목록 · 족보 해설 채운 문항 목록 · 압축본 두께와 이유 한 줄 · 예상 기출 문항 수 · 통합 정리에서 바뀐 곳' + exam + integBody;
-  if(id==='ph') return '\n7. ' + integ + integBody;
-  if(id==='po') return '\n5. 이어서 같은 채팅에서 앵커 인출 카드도 만들어 (앵커 인출 카드 프롬프트를 따로 또 넣지 않게) — 맨 아래 [앵커 카드] 규칙 그대로\n\n[앵커 카드]\n' + _chainRest(PK_TEXT);
-  return '';
+  const route='\n\n'+STUDY_ROUTE_BLOCK;
+  if(id==='po') return route+'\n\n[앵커 카드]\n'+_chainRest(PK_TEXT);
+  if(id==='ph' || id==='pz') return route+'\n\n'+NOTE_PROPERTIES_TEXT;
+  if(!['pg','py','pb'].includes(id)) return '';
+  const baseline={pg:'올해 필기 반영 전',py:'작년 필기만',pb:'올해 필기 반영 완료'}[id];
+  const evidence=id==='pb' ? '' : '\n\n[작년 필기 대조 · 인코딩 전에 확인]\n'+_chainRest(LAST_YEAR_TEXT);
+  return evidence+route+
+    '\n\n[압축본과 CBT 준비]\n'+
+    '시험 공부용 압축본({블록폴더}/정리본/압축본/{강의}.md)을 만들어. 위 공부 순서에 맞춰 시험 단서·교수 강조·예고·예외를 담아. 반영 상태의 시작은 "'+baseline+'"이야. 각 노트가 일부만 반영했으면 그 범위를 적어.\n'+
+    '실제로 올해 교수가 냈던 족보의 정답과 해설부터 확인해. 이번 강의의 족보 노트와 공통 CBT 과목 데이터의 같은 id에 핵심·선지별 해설과 압축본 링크를 채워. 정답이나 근거가 불확실하면 pending으로 남겨. 족보 먼저 강의는 대표 족보에서 서로 다른 기준을 골라 공통 CBT의 해설·압축본·재풀이 흐름을 준비해.'
+    +'\n\n'+NOTE_PROPERTIES_TEXT+'\n\n[예상 기출]\n'+_chainRest(PL_TEXT);
 }
 function chained(id, base){ return base + chainTail(id); }
-/* 블록 시작 한 번에 — 족보 노트 → 족보 분석 → 족보 CBT(문항 전부) → 통합 정리 설계를 한 채팅에서 */
+
 function psText(){
-  return '[블록 시작을 한 채팅에서 끝까지 진행해 — 아래 4단계를 순서대로, 중간에 멈추거나 나한테 묻거나 확인받지 마. 각 단계의 \'끝나면 알려줘\'는 마지막에 한꺼번에 보고해.]\n'
-    + '## 1단계. 족보 노트 만들기\n' + PI_TEXT + '\n\n## 2단계. 족보 출제 패턴 분석 (1단계에서 만든 노트를 이어서 읽어)\n' + PJ_TEXT
-    + '\n\n## 3단계. 족보 CBT 만들기 (족보 문항 전부 포함)\n' + PW_TEXT + '\n\n## 4단계. 통합 정리 설계 (2단계 분석을 이어서 써)\n' + PQ_TEXT;
+  return '[블록 시작 · 시간표와 실제 시험 범위, 올해 담당 교수를 먼저 확인해. 자료가 확보된 단계부터 이어서 해.]'
+    + '\n\n## 족보 노트\n'+PI_TEXT+'\n\n## 족보 분석\n'+PJ_TEXT
+    + '\n\n## 공통 CBT 과목 등록\n'+PW_TEXT+'\n\n## 통합 정리 제안\n'+PQ_TEXT;
 }
 function PROMPTS(){ return [
   {id:'pv', t:'블록 폴더 만들기', w:'블록 첫날 — 플래너의 CLAUDE.md 저장으로도 폴더가 만들어짐', x:PV_TEXT},
-  {id:'ps', t:'블록 시작 한 번에', w:'블록 시작 — 족보 노트 → 족보 분석 → 족보 CBT(문항 전부) → 통합 정리 설계를 한 채팅에서 (단계별 프롬프트를 따로 넣지 않아도 됨)', x:psText()},
+  {id:'ps', t:'블록 시작 한 번에', w:'블록 시작 · 족보 분석과 공통 CBT 과목 등록', x:psText()},
+  {id:'p-route', t:'오늘 공부 루트 점검', w:'수업·실습·마감과 공부 순서가 꼬였을 때', x:ROUTE_REVIEW_TEXT},
   {id:'pi', t:'족보 노트 만들기', w:'블록 시작, 족보를 받았을 때 (해설 없이 문항 노트만)', x:PI_TEXT},
   {id:'pj', t:'족보 출제 패턴 분석', w:'블록 시작, 족보 노트를 만든 뒤 → 교수별 한 줄 요약을 학습 전략에 추가', x:PJ_TEXT},
-  {id:'pw', t:'족보 CBT 만들기', w:'블록 시작, 족보 노트를 만든 뒤 — 족보 + 예상 기출을 한 화면에서 푸는 CBT, 강의 선택 화면만 (족보는 1차 복습, 예상 기출은 신규 때 강의마다 넣기)', x:PW_TEXT},
-  {id:'pq', t:'통합 정리 설계', w:'블록 시작 — 이 블록 개념에 맞는 통합 정리 형태(마인드맵·반사표·매트릭스 등)를 고르고 빈 뼈대만 (내용은 강의마다 보완 때 채움)', x:PQ_TEXT},
+  {id:'pw', t:'공통 CBT 과목 등록', w:'블록 시작 · 족보 데이터와 과목 탭 추가', x:PW_TEXT},
+  {id:'pq', t:'통합 정리 제안', w:'블록 시작 · 도움이 될 때 형태를 제안', x:PQ_TEXT},
   {id:'pn', t:'마인드맵 HTML 만들기', w:'선택 — 통합 정리 대신 족보·선배 정리본으로 마인드맵을 블록 시작에 한 번에 만들고 싶을 때', x:PN_TEXT},
   {id:'pg', t:'신규 인코딩 (올해 강의록 + 작년 필기)', w:'올해 강의록이 올라온 날, 수업 전 — 보통 이걸 씀', x:chained('pg', PG_TEXT)},
   {id:'py', t:'신규 인코딩 (작년 필기만)', w:'작년 필기만으로 먼저 인코딩할 때 — 올해 강의록이 없거나, 있어도 작년 필기로 먼저 (올해 자료는 보완 카드로 대조)', x:chained('py', PY_TEXT)},
+  {id:'p-last-year', t:'작년 필기 → 같은 해 족보', w:'작년 필기로 공부할 때 · 교수의 예고·제외와 실제 문항 대조', x:LAST_YEAR_TEXT},
   {id:'pb', t:'신규 인코딩 (올해 필기)', w:'올해 필기까지 올라온 뒤 처음 인코딩할 때', x:chained('pb', PB_TEXT)},
-  {id:'pz', t:'압축본 만들기', w:'수업이 끝난 날 저녁 — 전체본에 필기·#암기를 옮긴 뒤 (밀린 강의는 강의 이름만 바꿔 반복)', x:PZ_TEXT},
-  {id:'pl', t:'예상 기출문제', w:'압축본을 읽고 전체본을 훑은 뒤 — 시험 문항 수 × 배수만큼 족보 CBT 데이터에 넣고 CBT 화면에서 풀기', x:PL_TEXT},
-  {id:'ph', t:'강의록 보완', w:'미리 인코딩한 강의의 올해 필기가 올라온 날 (보완 카드)', x:chained('ph', PH_TEXT)},
-  {id:'pu', t:'통합 정리에 반영', w:'보완이 끝난 뒤(수업 뒤 올해 필기로 처음 인코딩한 강의는 인코딩 뒤) — 이 강의를 블록 통합 정리에 넣기 (보완 프롬프트에 이어져 있어 보통은 따로 안 씀)', x:PU_TEXT},
+  {id:'pz', t:'압축본 만들기', w:'신규 학습 또는 수업일 저녁 보완 · 시험 공부의 본교재', x:chained('pz', PZ_TEXT)},
+  {id:'pl', t:'예상 기출문제', w:'압축본 기준 · 강의별 예상 문항과 재풀이 다음 변형', x:PL_TEXT+'\n\n'+STUDY_ROUTE_BLOCK},
+  {id:'ph', t:'강의록 보완', w:'수업일 저녁 · 올해 필기가 올라오면 압축본부터 반영', x:chained('ph', PH_TEXT)},
+  {id:'p-revision', t:'필기 V2 보완', w:'V2 등 새 판본이 올라왔을 때', x:REVISION_TEXT+'\n\n'+STUDY_ROUTE_BLOCK},
+  {id:'pu', t:'통합 정리에 반영', w:'통합 정리 갱신을 명시적으로 요청할 때', x:PU_TEXT},
   {id:'po', t:'족보 오답 정리', w:'1차 복습, 족보를 풀고 틀린 문항이 있을 때 — 족보 CBT 채점 화면에서 틀린 문항까지 채워 복사됨', x:chained('po', PO_TEXT)},
   {id:'pk', t:'앵커 인출 카드 만들기', w:'1차 복습, 족보 오답 정리 뒤 — 암기할 것만(#암기·외울 것·오답 핵심, 최대 20장) 정방향·역방향 카드를 옵시디언에 바로 생성', x:PK_TEXT},
   {id:'pe', t:'시험 전 압축본 점검', w:'시험 전 비워 둔 날, 압축본이 다 모였을 때', x:PE_TEXT},
-  {id:'pt', t:'전체 예상 기출문제 (CBT)', w:'시험 전 총정리(D-2) — 학교 CBT 화면 그대로 HTML로', x:PT_TEXT},
+  {id:'pt', t:'실전 모의고사 전체 세트', w:'시험 전 · 공통 CBT에 실제 시험 비중으로 세트 구성', x:PT_TEXT},
+  {id:'p-mock-review', t:'시험 후 실전 모의고사 점검', w:'시험 뒤 · 실제 시험으로 당시 전체 세트 검수', x:MOCK_REVIEW_TEXT},
   {id:'pr', t:'시험 회고', w:'시험이 끝난 뒤 — 실제 시험지로 예상 기출·압축본 적중과 출제 유형 예측을 대조하고, 다음 블록에 쓸 교훈 정리', x:PR_TEXT},
 ];}
 /* 프롬프트는 단계(신규/1차/2차)에 묶인다. 오늘 할 일 카드의 프롬포트 버튼은
    그 단계에 묶인 기본 프롬프트 + 내가 추가한 프롬프트를 한 목록으로 펼쳐 보여준다. */
 const PROMPT_CATS=[{key:'new',label:'신규'},{key:'sup',label:'보완'},{key:'r1',label:'1차'},{key:'r2',label:'2차'},{key:'none',label:'관련없음'}];
-const BUILTIN_PROMPT_CAT={pv:'none', ps:'none', pi:'none', pj:'none', pw:'none', pq:'none', pn:'none', pg:'new', py:'new', pb:'new', pz:'new', pl:'new', ph:'sup', pu:'sup', po:'r1', pk:'r1', pe:'none', pt:'none', pr:'none'};
+const BUILTIN_PROMPT_CAT={pv:'none', ps:'none', pi:'none', pj:'none', pw:'none', pq:'none', pn:'none', pg:'new', py:'new', 'p-last-year':'new', pb:'new', pz:'new', pl:'new', ph:'sup', 'p-revision':'sup', pu:'none', po:'r1', pk:'r1', pe:'none', pt:'none', pr:'none'};
 function catLabel(key){ const c=PROMPT_CATS.find(x=>x.key===key); return c? c.label : '관련없음'; }
 function customPrompts(){ if(!Array.isArray(App.customPrompts)) App.customPrompts=[]; return App.customPrompts; }
 function shortPromptName(t){ return String(t).replace(/^PROMPT\s*\d+\s*[·.]\s*/,''); }
@@ -4491,7 +4488,7 @@ function comparisonCandidates(){
   return activeLectures().filter(l=>{
     if(l.type==='과제' || l.day!==S.cur) return false;
     const st=S.lec[l.id];
-    return st && st.enc!=null && st.enc <= l.day; // 수업 당일까지 인코딩해둔 강의 (당일 인코딩도 올해 필기 전이면 보완이 필요)
+    return st && st.supDone==null && st.enc!=null && st.enc <= l.day; // 수업 당일까지 인코딩해둔 강의 (당일 인코딩도 올해 필기 전이면 보완이 필요)
   });
 }
 /* ===== 렌더 유틸 ===== */
@@ -5028,24 +5025,24 @@ function flowCard(type, l, isPulled){
   if(!st.subCheck) st.subCheck={new:{},r1:{},r2:{},assign:{}};
   if(!st.subCheck.assign) st.subCheck.assign={};
   const isAssign = type==='assign';
-  const jj = (type==='new' || type==='r1') && isJjal(l); // 족보 먼저 강의: 신규 자리 = 인코딩(전체본·족보 해설) → 족보 풀이, 1차 자리 = 압축본 읽기 → 예상 기출·오답 정리
+  const jj = (type==='new' || type==='r1') && isJjal(l);
   const stepKey = jj ? (type==='new' ? 'newJjal' : 'r1Jjal') : ((type==='new' && supDay(l) > S.cur) ? 'newPre' : type); // 수업 전에 인코딩하는 강의는 수업 듣기 없이 압축본까지 한 번에
   const steps = isAssign ? (Array.isArray(l.checklist)?l.checklist:[]) : subSteps(stepKey);
   const sc = st.subCheck[stepKey] || (st.subCheck[stepKey]={});
-  const label = jj ? (type==='new' ? '족보 먼저' : '압축본') : (STAGE_LABEL[type] || type);
-  const promptTypes = [type]; // 족보 먼저 강의도 신규 자리에서 인코딩(전체본·족보 해설)을 먼저 한다 — 해설이 있어야 족보를 풀며 볼 수 있다
-  /* 카드마다 그 상황에 쓰는 프롬프트만 — 압축본·예상 기출·통합 정리·앵커 카드는 인코딩·보완·오답 정리에 이어져 있어 따로 띄우지 않는다 */
-  const CARD_HIDE = {newPre:['pb','pz','pl'], new:['pz','pl'], newJjal:['pz','pl'], r1Jjal:['pk'], r1:['pk'], sup:['pu']};
+  const label = jj ? (type==='new' ? '족보 먼저' : '변형 복습') : (STAGE_LABEL[type] || type);
+  /* 다른 프롬프트에 포함된 단계는 카드의 복사 메뉴에서 접는다. */
+  const CARD_HIDE = {newPre:['pb','pz','pl'], new:['pz','pl'], newJjal:['pz','pl'], r1Jjal:['pk'], r1:['pk']};
   const CARD_ORDER = {new:['pb','pg','py'], newJjal:['pb','pg','py']};
-  let promptList = isAssign ? [] : promptTypes.flatMap(t=>promptsForStage(t)).filter(p=>!(CARD_HIDE[stepKey]||[]).includes(p.id));
+  let promptList = isAssign ? [] : promptsForStage(type).filter(p=>!(CARD_HIDE[stepKey]||[]).includes(p.id));
   if(CARD_ORDER[stepKey]){ const o=CARD_ORDER[stepKey]; const r=id=>{ const i=o.indexOf(id); return i<0?99:i; }; promptList=promptList.slice().sort((a,b)=>r(a.id)-r(b.id)); }
   promptList = promptList.map(p=>({...p, text:fillPromptVars(p.text, l)}));
   const done = stageDone(st, type);
+  const combine = (type==='new'||type==='sup') && !stageDone(st,'new') && supPending(st) && supDay(l)<=S.cur;
   const canDefer = !done && !isPulled && S.cur<usableDays(); // 마지막 분배일엔 넘길 날이 없다
   const uplTag = ((type==='new' && st.upl!=null) ? ' · <span class="pulledtag">강의록 올라옴</span>' : '') + (jj ? ' · <span class="pulledtag">족보 먼저</span>' : '');
   const dCnt = (S.deferCount && S.deferCount[l.id+':'+type]) || 0;
   const deferTag = dCnt ? ` · <span class="defertag${dCnt>=3?' warn':''}">${dCnt}번 미룸</span>` : '';
-  const obsBtn = (!isAssign && obsVault()) ? `<a class="flowobs" href="${esc(obsUri(lecNotePath(l)))}" title="옵시디언에서 정리본 열기">옵시디언</a>` : '';
+  const obsBtn = (!isAssign && obsVault()) ? `<a class="flowobs" href="${esc(obsUri(lecNotePath(l,true)))}">압축본</a>${type==='new'||type==='sup'?`<a class="flowobs" href="${esc(obsUri(lecNotePath(l)))}">전체본</a>`:''}` : '';
   const flowKey=`${App.active}:${type}:${l.id}`;
   const doneCount = steps.filter((_,i)=>sc[i]).length;
   const titleText = isAssign ? esc(l.title) : `${esc(l.code)}. ${esc(l.title)}`;
@@ -5053,6 +5050,7 @@ function flowCard(type, l, isPulled){
     <div class="flowhead">
       <span class="flowbadge ${type}">${label}</span>
       <span class="flowtitle">${titleText}${isAssign?'':'<button class="flowcopy" type="button" title="강의 이름 복사" aria-label="강의 이름 복사"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>'}<span class="flowmeta">${steps.length? `${doneCount}/${steps.length} 체크됨` : (isAssign?`크레딧 ${l.credit||1}`:'')}${isPulled?' · <span class="pulledtag">미리 당겨옴</span>':''}${uplTag}${deferTag}</span></span>
+      ${isAssign?'':workspaceButton('작업대','data-flow-workspace')}
       ${obsBtn}
       ${isPulled?'<button class="unpullbtn" title="오늘로 당긴 것을 취소하고 원래대로 되돌립니다">당김 취소</button>':''}
       ${canDefer?'<button class="unpullbtn deferbtn" type="button" title="오늘은 못 하는 항목 — 내일 이후로 미루고, 빈자리는 다음 순서 항목으로 채웁니다">미루기</button>':''}
@@ -5064,6 +5062,8 @@ function flowCard(type, l, isPulled){
     <div class="flowbody${expandedFlowCards.has(flowKey)?' open':''}" style="display:${expandedFlowCards.has(flowKey)?'block':'none'}"></div>
   </div>`);
   if(steps.length) item.dataset.fkey=flowKey;
+  const deskButton=item.querySelector('[data-flow-workspace]');
+  if(deskButton) deskButton.onclick=e=>{e.stopPropagation();openStudyDesk(l.id,type);};
   tBindWidget(item.querySelector('.tmr'));
   const body = item.querySelector('.flowbody');
   steps.forEach((label2, i)=>{
@@ -5076,6 +5076,19 @@ function flowCard(type, l, isPulled){
     };
     body.appendChild(row);
   });
+  if(combine){
+    const finishBoth=el('<button class="add-plan-btn" type="button">올해 필기로 신규·보완 완료</button>');
+    finishBoth.onclick=()=>{
+      finishWorkspaceTiming(l.id,'new');
+      finishWorkspaceTiming(l.id,'sup');
+      st.enc=S.cur;
+      st.supDone=S.cur;
+      window.StudyEvidence?.noteStudied?.(S,l.id,S.cur);
+      saveApp(); render();
+      toastUndo('올해 필기로 신규와 보완을 완료했습니다.');
+    };
+    body.appendChild(finishBoth);
+  }
   const copyNameBtn=item.querySelector('.flowcopy');
   if(copyNameBtn) copyNameBtn.onclick=async e=>{
     e.stopPropagation();
@@ -5135,7 +5148,8 @@ function flowCard(type, l, isPulled){
   }
   item.querySelector('.flowdone').onclick=(e)=>{
     e.stopPropagation();
-    if(type==='new'||isAssign){ st.enc=done ? null : S.cur; }
+    if(!done) finishWorkspaceTiming(l.id,type);
+    if(type==='new'||isAssign){ st.enc=done ? null : S.cur; if(type==='new'&&!done) window.StudyEvidence?.noteStudied?.(S,l.id,S.cur); }
     else if(type==='sup'){ st.supDone=done ? null : S.cur; }
     else { const key=type==='r1'?1:2; st.r[key]=!done; if(!st.rDay) st.rDay={1:null,2:null}; st.rDay[key]=st.r[key] ? S.cur : null; }
     saveApp(); render();
@@ -5533,7 +5547,7 @@ function renderExamEve(box){
   const items = examEveItems(S.cur);
   const flow = box.querySelector('#eeveFlow');
   /* 총정리 프롬프트 — 요약 점검(pe) · 전체 예상 기출문제(pt). 지운 프롬프트는 버튼도 없다 */
-  const eveIds=[['pe','압축본 점검 프롬포트 복사'],['pt','전체 예상 기출 프롬포트 복사']].filter(([id])=>promptById(id));
+  const eveIds=[['pe','압축본 점검 프롬포트 복사'],['pt','실전 모의고사 구성 프롬프트 복사']].filter(([id])=>promptById(id));
   flow.appendChild(el(`<div class="flowtools"><button class="add-plan-btn" type="button">+ 오늘 계획 추가</button>${eveIds.map(([id,label])=>`<button class="add-plan-btn eve-prompt" type="button" data-pid="${id}">${label}</button>`).join('')}<button class="expandall" type="button"></button></div>`));
   flow.querySelectorAll('.eve-prompt').forEach(b=>{
     const p=promptById(b.dataset.pid);
@@ -5720,8 +5734,457 @@ function renderOnboarding(){
     list.appendChild(wrap);
   });
 }
+
+function studyRouteLectures(){
+  return examLecs().filter(l=>{
+    const st=S.lec[l.id];
+    return st && lecExamQ(l)>0 && (supDay(l)<=S.cur || st.enc!=null)
+      && !stageDone(st,'r1') && !stageDone(st,'r2');
+  }).sort((a,b)=>Number(stageDone(S.lec[a.id],'new'))-Number(stageDone(S.lec[b.id],'new'))
+    || lecExamQ(b)-lecExamQ(a) || seqOf(a.id)-seqOf(b.id));
+}
+function studyRouteContext(){
+  if(!S) return '등록한 블록 없음';
+  const today=dInfo(S.cur);
+  const exam=dInfo(S.examDay);
+  const week=LEC.filter(l=>l.day>=S.cur && l.day<=Math.min(S.examDay,S.cur+2))
+    .sort((a,b)=>a.day-b.day || PERIODS.indexOf(a.period)-PERIODS.indexOf(b.period));
+  const timetable=week.map(l=>{
+    const d=dInfo(l.day);
+    const periods=l.period ? ttCover(l.period,ttSpan(l)) : null;
+    return `- ${d?.date||''} ${periods?.length?periods.join('·')+'교시 ':''}${l.type||'강의'} · ${l.title}`;
+  });
+  const plan=(S.todayLock?.day===S.cur ? S.todayLock.items : []).filter(it=>!stageDone(S.lec[it.lecId],it.type))
+    .map(it=>`${STAGE_LABEL[it.type]||it.type} ${byId(it.lecId)?.title||''}`);
+  const under=studyRouteLectures().slice(0,8).map(l=>`- ${lecNoteName(l)} · ${lecExamQ(l)}문항 · ${stageDone(S.lec[l.id],'new')?'신규 완료, 복습 전':'신규 전'} · ${isJjal(l)?'족보 먼저':'압축본 먼저'}`);
+  const custom=(S.manualPlans?.[S.cur]||[]).filter(x=>!x.done).map(x=>x.title);
+  return [`블록 ${blockNameNow()} · 오늘 ${today?.date||''} · 시험 ${exam?.date||''} (D-${S.examDay-S.cur})`,
+    '오늘~모레 등록 일정',timetable.join('\n')||'등록된 수업·실습·과제 없음',
+    `오늘 남은 계획 · ${[...plan,...custom].join(', ')||'기록 없음'}`,
+    '덜 본 강의',under.join('\n')||'해당 조건 없음'].join('\n');
+}
+
+
+function workspaceState(){
+  if(!S.studyWorkspace || typeof S.studyWorkspace!=='object') S.studyWorkspace={days:{}};
+  const state=S.studyWorkspace;
+  if(!state.days || typeof state.days!=='object') state.days={};
+  if(!state.notesReady || typeof state.notesReady!=='object') state.notesReady={};
+  if(!state.days[S.cur]) state.days[S.cur]={placements:{},steps:{},sessions:{},checked:{}};
+  return {state, day:state.days[S.cur]};
+}
+const WORK_STAGE={new:'새 강의',r1:'1차 복습',r2:'2차 복습',sup:'올해 필기 보완',assign:'과제',check:'다음날 인출 확인'};
+const WORK_MINUTES={new:40,r1:20,r2:15,sup:15,assign:25,check:7};
+const WORK_LABEL={new:'압축본과 족보로 공부',r1:'압축본과 족보 복습',r2:'헷갈린 근거 다시 확인',sup:'올해 필기로 압축본 보완',check:'처음 보는 문제로 확인',assign:'과제 진행'};
+let workspaceReturnFocus=null;
+let workspaceSuggestions=[];
+
+function workspaceTasks(day){
+  const tasks=new Map(), block=App.blocks.find(b=>b.id===App.active);
+  const notesReady=workspaceState().state.notesReady;
+  const samples=stageSamples([block]);
+  const nearExam=S.examDay-S.cur<=Math.max(3,bufferDays()+1);
+  const localOrder=S.todayOrder?.[S.cur]||[];
+  const add=(it,kind='scheduled',review=null)=>{
+    const l=byId(it.lecId), st=S.lec[it.lecId], type=it.type;
+    if(!WORK_STAGE[type] || !l || !st || st.excluded || (type==='check' ? day.checked[l.id] : stageDone(st,type))) return;
+    const key=`${l.id}:${type}`;
+    if(tasks.has(key) || (S.deferred?.[key]===S.cur && day.placements[key]!=='next-day')) return;
+    const ready=type==='sup' && !notesReady[l.id] ? 'waiting' :
+      type==='new' && !itemEligible(it,S.cur) ? 'waiting' : 'now';
+    const durations=(samples[type]||[]).map(ms=>ms/60000*diffMult(l));
+    const minutes=StudyRhythm.estimateMinutes(durations,WORK_MINUTES[type]);
+    const priority={assign:90,check:82,new:68,sup:62,r1:55,r2:25}[type]||0;
+    const rank=localOrder.indexOf(key);
+    let reason='오늘 학습 계획에 들어 있어요.';
+    const coverage=nearExam && (type==='new'||type==='r1') && !stageDone(st,'r2');
+    if(coverage && kind!=='optional') reason='시험이 가까워 지금 덜 본 강의의 압축본과 족보를 먼저 봐요.';
+    if(kind==='optional') reason='시간이 남을 때 가볍게 확인할 강의예요.';
+    if(review) reason=review.label||'새 문항에서 근거까지 기억나는지 확인해요.';
+    if(type==='sup') reason=ready==='waiting'?'올해 필기 공개 후 · 저녁 9시 전 예상':'올해 필기가 준비됐어요. 압축본에서 달라진 근거를 먼저 확인해요.';
+    if(type==='assign') reason=`등록한 기한 ${dInfo(l.day)?.date||'확인 필요'}`;
+    tasks.set(key,{key,lectureId:l.id,stage:type,title:l.type==='과제'?l.title:lecNoteName(l),reason,minutes,ready,review,
+      placement:day.placements[key]||(kind==='optional'?'extra':undefined),
+      priority:priority+(coverage&&kind!=='optional'?(type==='new'?29:17):0)+(rank>=0?16/(rank+1):0)+(review?Math.max(0,3-review.priority)*3:0),
+      protected:type==='assign'&&l.day<=S.cur,kind});
+  };
+  const scheduled=SCHEDULE?.byDay?.[S.cur]||[];
+  scheduled.forEach(it=>add(it));
+  Object.entries(S.pulledReviews||{}).forEach(([key,date])=>{
+    if(date!==S.cur) return;
+    const [lectureId,type]=key.split(':');
+    add({lecId:Number(lectureId),type},'pulled');
+  });
+  if(window.StudyEvidence?.due){
+    for(const r of StudyEvidence.due(S,S.cur,examLecs().filter(l=>lecExamQ(l)>0))) if(r.day<=S.cur) add({lecId:r.lectureId,type:'check'},'review',r);
+  }
+  for(const l of examLecs()){
+    const st=S.lec[l.id];
+    if(supPending(st)&&st.supFrom<=S.cur) add({lecId:l.id,type:'sup'},'coverage');
+  }
+  if(nearExam){
+    for(const l of studyRouteLectures().slice(0,5)){
+      const st=S.lec[l.id];
+      add({lecId:l.id,type:st.enc==null?'new':'r1'},'coverage');
+    }
+  }
+  for(const l of studyRouteLectures().slice(0,4)){
+    if(S.lec[l.id].enc!=null) add({lecId:l.id,type:'r1'},'optional');
+  }
+  // Moved checks and supplemental sessions stay visible if a daily lock was recalculated.
+  for(const [key,placement] of Object.entries(day.placements)){
+    if(tasks.has(key) || !['now','after-class','extra','next-day'].includes(placement)) continue;
+    const [lecId,type]=key.split(':');
+    add({lecId:Number(lecId),type},'moved');
+  }
+  return tasks;
+}
+function workspaceElapsed(it){
+  return tElapsed(tRec(S.lec[it.lectureId],it.stage,false));
+}
+function workspaceTotals(day,activeKey){
+  let spent=0, expected=0, active=0;
+  for(const [key,session] of Object.entries(day.sessions)){
+    const [id,type]=key.split(':');
+    const actual=session.actual;
+    const elapsed=Math.max(0,(tElapsed(tRec(S.lec[id],type,false))-session.base)/60000);
+    if(activeKey===key && actual==null){
+      active=elapsed;
+      continue;
+    }
+    const recorded=Number.isFinite(actual)?actual:elapsed;
+    spent+=recorded;
+    if(recorded>0) expected+=actual==null?Math.min(elapsed,session.estimate):session.estimate;
+  }
+  return {spent,expected,active};
+}
+function workspacePlan(day,tasks){
+  const fixed=LEC.filter(l=>l.day===S.cur&&ttOnGrid(l)).map(l=>{
+    const periods=ttValidPeriod(l)?ttCover(l.period,ttSpan(l)):[];
+    return {period:periods[0]||99,label:`${periods.length ? periods[0]+(periods.length>1?'–'+periods.at(-1):'')+'교시' : '시간 미정'}`,title:l.title,type:l.type};
+  });
+  const active=tasks.get(day.active);
+  const totals=workspaceTotals(day,active?.key);
+  const taskList=[...tasks.values()].map(it=>{
+    const session=day.sessions[it.key];
+    if(!session || Number.isFinite(session.actual) || active?.key===it.key) return it;
+    return {...it,minutes:Math.max(1,Math.round(it.minutes-(workspaceElapsed(it)-session.base)/60000))};
+  });
+  return StudyRhythm.plan({tasks:taskList,fixed,availableMinutes:day.minutes==null?null:day.minutes+(day.budgetOffset||0),
+    spentMinutes:totals.spent,expectedSpentMinutes:totals.expected,activeKey:active?.key,activeElapsedMinutes:totals.active});
+}
+function workspaceSetPlacement(it,placement,day){
+  if(!it || it.key===day.active) return;
+  if(placement==='now'){
+    day.placements[it.key]='now';
+    if(S.deferred?.[it.key]===S.cur){delete S.deferred[it.key];relockToday();}
+  } else if(placement==='next-day' && S.cur+1<S.examDay){
+    day.placements[it.key]='next-day';
+    const {day:tomorrow}=workspaceDayAt(S.cur+1);
+    tomorrow.placements[it.key]='now';
+    if(it.stage!=='check' && it.kind==='scheduled') deferItem(it.lectureId,it.stage);
+    if(it.kind==='pulled' && S.pulledReviews?.[it.key]===S.cur) S.pulledReviews[it.key]=S.cur+1;
+  } else if(placement==='after-class' || placement==='extra'){
+    day.placements[it.key]=placement;
+  }
+}
+function workspaceDayAt(date){
+  const {state}=workspaceState();
+  if(!state.days[date]) state.days[date]={placements:{},steps:{},sessions:{},checked:{}};
+  return {state,day:state.days[date]};
+}
+function workspaceButton(label,attr,main=false){
+  return `<button type="button" class="study-action${main?' main':''}" ${attr}>${esc(label)}</button>`;
+}
+function renderStudyRoute(){
+  const box=document.getElementById('studyRoute');
+  box.replaceChildren();
+  if(S.cur>=S.examDay){
+    box.append(el(`<section class="study-primary"><h2>${S.finishedAt?'블록 돌아보기':'시험일'}</h2><p class="study-caption">당시 실전 세트와 실제 시험을 비교할 수 있어요.</p><div class="study-actions">${workspaceButton('시험 준비·회고','data-work-evidence',true)}${promptById('p-mock-review')?workspaceButton('시험 후 점검 프롬프트','data-work-prompt="p-mock-review"'):''}</div></section>`));
+    const details=document.getElementById('studyPlanDetails'); if(details && details.dataset.examDay!==String(S.cur)){details.open=true;details.dataset.examDay=String(S.cur);}
+    bindWorkspaceActions(box,new Map());
+    renderStudyDesk();
+    return;
+  }
+  const {day}=workspaceState(), tasks=workspaceTasks(day), plan=workspacePlan(day,tasks);
+  workspaceSuggestions=plan.suggestedMove;
+  const primary=plan.primary;
+  const label=primary && (day.active===primary.key || day.sessions[primary.key]?'공부 이어가기':
+    primary.stage==='new' && isJjal(byId(primary.lectureId))?'대표 족보부터 공부':WORK_LABEL[primary.stage]);
+  const row=(it,options={})=>`<li><span><b>${esc(it.title)}</b><small class="study-caption"> · ${esc(WORK_STAGE[it.stage])}${options.reason?' · '+esc(it.reason):''}</small></span>
+    <div class="study-row-actions">${it.stage==='sup'&&it.ready==='waiting'?workspaceButton('필기 확인',`data-work-material="${esc(it.key)}"`):
+      options.restore?workspaceButton('지금으로',`data-work-place="${esc(it.key)}" data-placement="now"`):workspaceButton('열기',`data-work-open="${esc(it.key)}"`)}
+      ${options.move&&!it.protected?workspaceButton('수업 뒤로',`data-work-place="${esc(it.key)}" data-placement="after-class"`):''}</div></li>`;
+  const waiting=[...plan.afterClass,...plan.waiting];
+  const timing=plan.activeOverrun>=1?'예상 시간을 넘겼어요. 지금 공부는 계속 이어갈 수 있어요.':
+    plan.pace==='ahead'?'예상보다 일찍 끝났어요. 여유가 되면 다음 항목을 당겨요.':
+    plan.pace==='behind'?'예상보다 오래 걸렸어요. 남은 항목의 순서를 조정할 수 있어요.':'';
+  const nextCount=plan.current.filter(it=>it.key!==primary?.key).length;
+  const canMove=workspaceSuggestions.length>0;
+  const manual=(S.manualPlans?.[S.cur]||[]).filter(p=>!p.done);
+  box.innerHTML=`<div class="study-today">
+    <section class="study-primary" aria-label="지금 할 공부">
+      <div class="study-header"><h2>지금 할 공부</h2><span class="study-kicker">시험 D−${S.examDay-S.cur}</span></div>
+      ${primary?`<div class="study-kicker">${esc(WORK_STAGE[primary.stage])} · 약 ${primary.minutes}분</div>
+        <h3>${esc(primary.title)}</h3><p>${esc(primary.reason)}</p><div class="study-actions">${workspaceButton(label,`data-work-open="${esc(primary.key)}"`,true)}</div>`:
+        '<h3>지금 배정할 공부가 없어요</h3><p>수업 뒤 할 일과 여유 시간 후보를 확인해 보세요.</p>'}
+      ${timing?`<p class="study-caption" role="status">${esc(timing)}</p>`:''}
+      ${day.last?.actual>=1?`<p class="study-caption">직전 공부 ${Math.round(day.last.actual)}분 · 예상 ${day.last.estimate}분</p>`:''}
+      <details class="study-adjust" id="studyAdjust" ${day.adjustOpen?'open':''}><summary>공부 시간 조정${day.minutes!=null?` · ${day.minutes}분 계획`:''}</summary>
+        <form class="study-budget" id="studyBudgetForm"><label>지금부터 쓸 공부 시간(분)<input name="minutes" type="number" min="1" max="960" placeholder="선택" value="${day.minutes??''}"></label><button class="study-action" type="submit">적용</button></form>
+        <p class="study-caption">예상 시간은 순서를 고르는 데 써요. 실제 공부는 원하는 만큼 이어가고, 다음 공부만 조정할 수 있어요.${plan.remainingMinutes!=null?' · 구간 여유 약 '+Math.round(plan.remainingMinutes)+'분':''}</p>
+        ${canMove?`<p>뒤로 보낼 후보 · ${workspaceSuggestions.map(it=>esc(it.title)).join(' · ')}</p><div class="study-actions">${workspaceButton('후보를 수업 뒤로 이동','data-work-reflow="after-class"')}${S.cur+1<S.examDay?workspaceButton('후보를 내일로 이동','data-work-reflow="next-day"'):''}</div>`:''}
+      </details>
+      ${nextCount?`<details class="study-more"><summary>다음 공부 ${nextCount}개</summary><ul>${plan.current.filter(it=>it.key!==primary?.key).map(it=>row(it,{move:true})).join('')}</ul></details>`:''}
+    </section>
+    <section class="study-timeline" aria-label="수업과 공부 순서">
+      <h2>수업과 공부</h2>
+      ${primary?`<div class="study-event"><b>지금</b><span>${esc(primary.title)}</span></div>`:''}
+      ${plan.fixed.length?`<ul>${plan.fixed.map(f=>`<li class="study-event"><span class="study-caption">${esc(f.label)}</span><span>${esc(f.title)}${f.type==='실습'?' · 실습':''}</span></li>`).join('')}</ul>`:'<p class="study-caption">등록된 수업이 없어요.</p>'}
+      ${waiting.length?`<h3>수업 뒤 · 자료가 준비되면</h3><ul>${waiting.map(it=>row(it,{reason:it.stage==='sup',restore:it.ready!=='waiting'})).join('')}</ul>`:''}
+      ${plan.extra.length?`<details class="study-more"><summary>여유가 생기면 · ${plan.extra.length}개</summary><ul>${plan.extra.map(it=>row(it)).join('')}</ul></details>`:''}
+      ${plan.nextDay.length?`<details class="study-more"><summary>내일로 옮긴 공부 · ${plan.nextDay.length}개</summary><ul>${plan.nextDay.map(it=>row(it,{restore:true})).join('')}</ul></details>`:''}
+      ${manual.length?`<details class="study-more"><summary>직접 추가한 계획 · ${manual.length}개</summary><ul>${manual.map(item=>`<li><span>${esc(item.title)}</span>${workspaceButton('계획 보기',`data-work-manual="${esc(item.id)}"`)}</li>`).join('')}</ul></details>`:''}
+    </section>
+  </div><div class="study-footer">${workspaceButton('시험 준비 결과','data-work-evidence')}${promptById('p-route')?workspaceButton('공부 순서 점검 프롬프트','data-work-prompt="p-route"'):''}${!LEC.length?workspaceButton('블록 시작 가이드','data-work-guide'):''}</div>`;
+  const adjust=box.querySelector('#studyAdjust');
+  adjust.ontoggle=()=>{ if(adjust.isConnected) day.adjustOpen=adjust.open; };
+  box.querySelector('#studyBudgetForm').onsubmit=e=>{
+    e.preventDefault();
+    const value=e.currentTarget.elements.minutes.value;
+    day.minutes=value?Number(value):null;
+    const totals=workspaceTotals(day,day.active);
+    day.budgetOffset=totals.spent+totals.active;
+    day.adjustOpen=true;
+    saveApp(); render();
+  };
+  bindWorkspaceActions(box,tasks);
+  renderStudyDesk();
+}
+function bindWorkspaceActions(box,tasks){
+  box.onclick=e=>{
+    const button=e.target.closest('button'); if(!button) return;
+    const a=button.dataset;
+    if('workEvidence' in a){ activateTab('evidence'); return; }
+    if('workGuide' in a){ activateTab('guide'); return; }
+    if(a.workManual){
+      document.getElementById('studyPlanDetails').open=true;
+      document.querySelector(`[data-okey="m:${CSS.escape(a.workManual)}"]`)?.scrollIntoView({block:'center'});
+      return;
+    }
+    if(a.workPrompt){
+      const p=promptById(a.workPrompt);
+      if(p) copyText(fillPromptVars(p.text),button);
+      return;
+    }
+    const it=tasks.get(a.workOpen||a.workMaterial||a.workPlace);
+    if(a.workOpen && it){ openStudyDesk(it.lectureId,it.stage,it.review); return; }
+    if(!a.workMaterial&&!a.workPlace&&!a.workReflow) return;
+    const {day}=workspaceState();
+    if(a.workMaterial && it){
+      workspaceState().state.notesReady[it.lectureId]=true;
+      showToast('필기가 준비된 강의로 표시했어요.',{undo:true});
+    }
+    if(a.workPlace && it) workspaceSetPlacement(it,a.placement,day);
+    if(a.workReflow){
+      workspaceSuggestions.forEach(task=>workspaceSetPlacement(task,a.workReflow,day));
+      day.adjustOpen=true;
+      showToast(a.workReflow==='next-day'?'후보를 내일로 옮겼어요.':'후보를 수업 뒤로 옮겼어요.',{undo:true});
+    }
+    saveApp(); render();
+  };
+}
+function openStudyDesk(lectureId,type,review){
+  const l=byId(lectureId); if(!l || S.lec[lectureId]?.excluded) return;
+  const {day}=workspaceState();
+  const stage=review?'check':type;
+  if(!WORK_STAGE[stage]) return;
+  const key=`${l.id}:${stage}`;
+  if(!document.getElementById('studyDesk').open) workspaceReturnFocus=document.activeElement;
+  day.desk={key,lectureId:l.id,stage,review:review?{label:review.label,reason:review.reason}:null};
+  day.deskOpen=true;
+  saveApp(); renderStudyDesk();
+}
+function workspaceCbt(l,mode,phase){
+  const {state}=workspaceState();
+  const raw=String(state.cbtAddress||'').trim();
+  const vars=new URLSearchParams({subject:blockNameNow(),mode});
+  if(mode!=='mock' && l) vars.set('lecture',lecNoteName(l));
+  if(phase) vars.set('phase',phase);
+  try{
+    if(raw){
+      const value=/^[a-z]:[\\/]/i.test(raw)?'file:///'+raw.replace(/\\/g,'/'):raw;
+      if(!/^(?:https?:|file:)/i.test(value)) return '';
+      const url=new URL(value);
+      if(url.protocol==='https:'||url.protocol==='http:'||(url.protocol==='file:'&&location.protocol==='file:')){
+        for(const [k,v] of vars) url.searchParams.set(k,v);
+        return url.href;
+      }
+    }
+  }catch(e){}
+  return '';
+}
+function openWorkspaceMock(phase,button){
+  const url=workspaceCbt(null,'mock',phase);
+  if(url){
+    window.open(url,'_blank','noopener,noreferrer');
+    return;
+  }
+  const query=new URLSearchParams({subject:blockNameNow(),mode:'mock',phase});
+  copyText(`공통/족보 CBT.html?${query}
+${blockNameNow()} · ${phase==='baseline'?'중간 점검':'막판 실전'}`,button);
+}
+function workspaceCbtControl(l,mode,label){
+  const url=workspaceCbt(l,mode);
+  return url?`<a class="study-action main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:
+    workspaceButton(label+' · CBT 열기 정보 복사',`data-desk-cbt="${mode}"`,true);
+}
+function workspaceNote(l,compressed,label,main=false){
+  return obsVault()?`<a class="study-action${main?' main':''}" href="${esc(obsUri(lecNotePath(l,compressed)))}">${esc(label)}</a>`:
+    workspaceButton(label+' 경로 복사',`data-desk-note="${compressed?'compressed':'full'}"`,main);
+}
+function workspaceDeskSteps(type,l,review){
+  const guide=isJjal(l);
+  if(type==='assign') return [{label:'과제 확인',text:'과제 원문과 마감을 확인하고 진행한 만큼 시간을 기록하세요.'}];
+  if(type==='sup') return [
+    {label:'올해 필기 확인',text:'당일 필기는 저녁 9시 전 공개 예정이에요. 실제 파일과 판본을 확인하세요.'},
+    {label:'압축본 보완',text:'시험 범위·정답·강조가 달라진 부분부터 반영하세요.',note:true,prompt:'ph'},
+  ];
+  if(type==='check'){
+    const question={label:review?.label||'새 문제 먼저 풀기',text:review?.reason||'노트와 해설을 닫고 처음 보는 문항에서 답과 이유를 떠올려요.',mode:'check'};
+    const material={label:'압축본에서 근거 확인',text:'막힌 기준을 확인한 뒤 압축본을 덮고 한 문장으로 떠올려요.',note:true};
+    return review?.label?.startsWith('압축본')?[material,question]:[question,material];
+  }
+  if(type==='new' && guide) return [
+    {label:'대표 족보',text:'단서를 먼저 짚은 뒤 해설을 읽으세요.',mode:'guide'},
+    {label:'압축본·재풀이',text:'압축본에서 근거를 보고 공통 CBT의 해설 없이 다시 풀기로 이어가요.',note:true,mode:'guide'},
+    {label:'변형 확인',text:'다른 단서에도 이유를 설명할 수 있는지 확인해요.',mode:'instant'},
+  ];
+  return [
+    {label:'압축본',text:type==='new'?'시험에서 필요한 근거부터 확인하세요.':'노트를 열기 전에 핵심을 먼저 떠올리고 막힌 부분을 찾으세요.',note:true},
+    {label:type==='r2'?'헷갈린 문항 재풀이':'족보·예상 풀이',text:'헷갈린 문항의 단서와 근거를 확인하세요.',mode:'instant'},
+  ];
+}
+function renderStudyDesk(){
+  const dialog=document.getElementById('studyDesk');
+  if(!S){ if(dialog.open) dialog.close(); return; }
+  const {state,day}=workspaceState(), it=day.desk;
+  const l=it&&byId(it.lectureId);
+  if(!day.deskOpen||!l||S.lec[l.id]?.excluded){
+    if(dialog.open) dialog.close();
+    return;
+  }
+  const type=it.stage, key=it.key, steps=workspaceDeskSteps(type,l,it.review);
+  const at=Math.min(day.steps[key]||0,steps.length-1), step=steps[at];
+  const rec=tRec(S.lec[l.id],type,false), timerKey=tKey(App.active,type,l.id);
+  const running=tRunning(timerKey);
+  const alreadyDone=type==='check'?day.checked[l.id]:stageDone(S.lec[l.id],type);
+  const proof=(at===steps.length-1&&type==='check')?`<div class="study-more">
+    <b>첫 시도 기록</b><label><input type="checkbox" data-desk-fresh> 해설을 본 적 없는 새 문제였음</label>
+    <div class="study-actions">${[['explained','답과 근거 설명'],['recognized','답만 기억'],['blocked','아직 막힘']].map(([value,label])=>workspaceButton(label,`data-desk-finish="${value}"`)).join('')}</div></div>`:'';
+  const prompts=promptsForStage(type==='check'?'r1':type);
+  dialog.innerHTML=`<div class="study-desk-body">
+    <div class="study-header"><div class="study-desk-title"><div class="study-kicker">${esc(WORK_STAGE[type])}</div><h2 id="studyDeskTitle">${esc(l.type==='과제'?l.title:lecNoteName(l))}</h2></div>${workspaceButton('닫기','data-desk-close')}</div>
+    <div class="study-actions"><span data-tkey="${esc(timerKey)}"><span class="tmr-time study-elapsed">${fmtDur(tElapsed(rec))}</span></span>
+      ${alreadyDone?'':workspaceButton(running?'잠시 멈춤':rec?.ms?'시간 측정 이어가기':'시간 측정 시작','data-desk-timer')}</div>
+    <ol class="study-step-list">${steps.map((s,i)=>`<li>${workspaceButton(s.label,`data-desk-step="${i}" ${i===at?'aria-current="step"':''}`)}</li>`).join('')}</ol>
+    <section class="study-step-content"><b>${esc(step.label)}</b><p>${esc(step.text)}</p><div class="study-actions">
+      ${step.note?workspaceNote(l,true,'압축본 열기',!step.mode):''}
+      ${step.mode?workspaceCbtControl(l,step.mode,step.label):''}
+      ${step.prompt&&promptById(step.prompt)?workspaceButton('보완 프롬프트 복사',`data-desk-prompt="${step.prompt}"`):''}
+      ${at<steps.length-1?workspaceButton('다음 단계',`data-desk-step="${at+1}"`):''}
+    </div>${proof}</section>
+    <div class="study-actions">${alreadyDone?'<span class="study-caption">완료 기록 있음</span>':workspaceButton(type==='check'?'확인 세션 끝내기':'이 단계 완료','data-desk-finish=""')}${workspaceButton('시험 준비 결과 · CBT 기록 가져오기','data-desk-evidence')}</div>
+    <details class="study-more"><summary>자료와 프롬프트</summary><div class="study-actions">${l.type==='과제'?'':workspaceNote(l,false,'수업용 전체본')+workspaceNote(l,true,'압축본')}
+      ${l.type==='과제'?'':workspaceCbtControl(l,'mock','실전 모의고사')}
+      ${prompts.map(p=>workspaceButton(p.name,`data-desk-prompt="${esc(p.id)}"`)).join('')}</div>
+      <form class="study-budget" id="studyCbtAddress"><label>공통 CBT 주소 (선택)<input name="address" type="text" placeholder="로컬 파일 경로 또는 주소" value="${esc(state.cbtAddress||'')}"></label><button class="study-action" type="submit">저장</button></form>
+      <p class="study-caption">웹에서는 로컬 파일 열기 정보가 복사돼요. 파일로 연 플래너에서는 경로를 설정해 바로 열 수 있어요.</p>
+    </details>
+  </div>`;
+  if(!dialog.open) dialog.showModal();
+  dialog.oncancel=e=>{e.preventDefault();closeStudyDesk(day,dialog);renderStudyRoute();};
+  dialog.onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    const a=b.dataset;
+    if('deskClose' in a){closeStudyDesk(day,dialog);renderStudyRoute();return;}
+    if('deskStep' in a){day.steps[key]=Number(a.deskStep);saveApp();renderStudyDesk();dialog.querySelector('[aria-current=step]')?.focus();return;}
+    if('deskEvidence' in a){closeStudyDesk(day,dialog);activateTab('evidence');return;}
+    if(a.deskPrompt){
+      const p=promptById(a.deskPrompt);
+      if(p) copyText(fillPromptVars(p.text,l),b);
+      return;
+    }
+    if(a.deskNote){copyText(lecNotePath(l,a.deskNote==='compressed')+'.md',b);return;}
+    if(a.deskCbt){
+      const q=new URLSearchParams({subject:blockNameNow(),mode:a.deskCbt});
+      if(a.deskCbt!=='mock') q.set('lecture',lecNoteName(l));
+      copyText(`공통/족보 CBT.html?${q}\n${blockNameNow()} · ${a.deskCbt==='mock'?'실전 모의고사':lecNoteName(l)}`,b);
+      return;
+    }
+    if('deskTimer' in a){
+      if(tRunning(timerKey)) tPauseActive(false);
+      else {
+        if(!day.sessions[key]||day.sessions[key].actual!=null){
+          const task=workspaceTasks(day).get(key);
+          day.sessions[key]={base:tElapsed(rec),estimate:task?.minutes||WORK_MINUTES[type]};
+        }
+        day.active=key; tStart(timerKey,true);
+      }
+      saveApp();render();return;
+    }
+    if('deskFinish' in a) completeWorkspaceStep(it,l,a.deskFinish,dialog);
+  };
+  dialog.querySelector('#studyCbtAddress').onsubmit=e=>{
+    e.preventDefault();
+    state.cbtAddress=e.currentTarget.elements.address.value.trim();
+    saveApp();renderStudyDesk();
+    dialog.querySelector('.study-more').open=true;
+  };
+}
+function closeStudyDesk(day,dialog){
+  day.deskOpen=false;
+  if(dialog.open) dialog.close();
+  saveApp();
+  if(workspaceReturnFocus?.isConnected) workspaceReturnFocus.focus();
+}
+function finishWorkspaceTiming(lectureId,type){
+  const {day}=workspaceState(), key=`${lectureId}:${type}`;
+  const session=day.sessions[key];
+  if(tRunning(tKey(App.active,type,lectureId))) tPauseActive(false);
+  if(session && session.actual==null){
+    session.actual=Math.max(0,(workspaceElapsed({lectureId,stage:type})-session.base)/60000);
+    if(session.actual>=1) day.last={actual:session.actual,estimate:session.estimate};
+  }
+  if(day.active===key) day.active=null;
+}
+function completeWorkspaceStep(it,l,outcome,dialog){
+  const {day}=workspaceState(), st=S.lec[l.id], type=it.stage;
+  finishWorkspaceTiming(l.id,type);
+  if(type==='check'){
+    if(outcome && window.StudyEvidence?.record){
+      StudyEvidence.record(S,l.id,{day:S.cur,source:'expected',mode:'exam',fresh:dialog.querySelector('[data-desk-fresh]')?.checked?true:null,
+        rationale:outcome,route:isJjal(l)?'guide':'notes',result:'unknown'});
+    }
+    day.checked[l.id]=true;
+  } else if(type==='new'||type==='assign'){
+    if(st.enc==null) st.enc=S.cur;
+    if(type==='new') window.StudyEvidence?.noteStudied?.(S,l.id,S.cur);
+  } else if(type==='sup'){
+    if(st.supDone==null) st.supDone=S.cur;
+  } else {
+    const n=type==='r1'?1:2;
+    if(!st.r) st.r={};
+    if(!st.rDay) st.rDay={};
+    if(!st.r[n]){st.r[n]=true;st.rDay[n]=S.cur;}
+  }
+  closeStudyDesk(day,dialog);
+  render();
+  toastUndo(type==='check'?'인출 확인을 마쳤어요.':'공부를 완료했어요. 지금 기준으로 다음 공부를 다시 골랐어요.');
+}
 function renderToday(){
   renderOnboarding();
+  renderStudyRoute();
   const isExamEve = isEveDay();
   const isExamDay = S.cur===S.examDay;
   const eeveBox=document.getElementById('eeveBox');
@@ -5743,7 +6206,7 @@ function renderToday(){
   if(cands.length && !App.compareDismissed[compareDismissKey]){
     const names = cands.map(l=>esc(l.code)+'. '+esc(l.title)).join(', ');
     const supTargets = cands.filter(l=>S.lec[l.id].supFrom==null);
-    cbox.innerHTML = `<div class="compareCard"><div class="compareCard-head"><b>⚠ 미리 신규 학습해둔 강의 ${cands.length}개의 실제 수업일이 오늘입니다.</b><button class="compareCard-close" title="안내 닫기" aria-label="안내 닫기">×</button></div>오늘 계획에 보완 세션(강의마다 ${+typeCost('sup').toFixed(2)} 크레딧)을 자동으로 넣었습니다. 올해 필기가 올라오면 보완 카드의 '강의록 보완' 프롬프트로 정리본을 고칩니다.<br>${names}
+    cbox.innerHTML = `<div class="compareCard"><div class="compareCard-head"><b>⚠ 미리 신규 학습해둔 강의 ${cands.length}개의 실제 수업일이 오늘입니다.</b><button class="compareCard-close" title="안내 닫기" aria-label="안내 닫기">×</button></div>오늘 계획에 보완 세션(강의마다 ${+typeCost('sup').toFixed(2)} 크레딧)을 자동으로 넣었습니다. 수업일 저녁 9시 전 올해 필기가 올라오면 보완 카드의 '강의록 보완' 프롬프트로 압축본부터 보완하세요.<br>${names}
     ${supTargets.length?`<div class="compare-copy"><button class="copybtn supadd" type="button" title="올해 필기가 올라왔으면 — 강의마다 보완 세션(${+typeCost('sup').toFixed(2)} 크레딧)을 오늘 계획에 추가합니다">필기 올라옴 · 보완 세션 추가</button></div>`:''}</div>`;
     const supAdd=cbox.querySelector('.supadd');
     if(supAdd) supAdd.onclick=()=>{
@@ -6139,7 +6602,8 @@ function buildRow(l, st){
     ${excluded?'':`<button class="undo upl-toggle${st.upl!=null?' on':''}" title="${st.upl!=null?`Day${st.upl}에 강의록 올라옴 표시 · 누르면 취소`:(enc?'올해 강의록이 올라왔으면 — 정리본 보완 세션(0.5 크레딧)이 오늘 계획에 추가됩니다':'ETL에 강의록이 올라왔으면 — 이 강의 신규 학습이 최우선으로 배정됩니다')}">${st.upl!=null?'강의록 ✓':'강의록 올라옴'}</button>`}
     ${groupSize(l)>1?'<button class="undo mg-edit" type="button">합본 편집</button>':''}
     <button class="undo edit-lec">수정</button>
-    ${(excluded || l.type==='과제')?'':`<button class="undo jjal-toggle${isJjal(l)?' on':''}" type="button" title="짤족성 강의는 인코딩(해설 채움) 뒤 족보 풀이를 먼저 하고, 그 뒤에 압축본을 읽습니다">${isJjal(l)?'족보 먼저 ✓':'족보 먼저'}</button>`}
+    ${excluded?'':'<button class="undo" type="button" data-lec-desk>작업대</button>'}
+    ${(excluded || l.type==='과제')?'':`<button class="undo jjal-toggle${isJjal(l)?' on':''}" type="button" title="대표 족보 해설 → 압축본 → 해설 가리고 재풀이 → 변형 문제">${isJjal(l)?'족보 먼저 ✓':'족보 먼저'}</button>`}
     <button class="undo excl-toggle">${excluded?'포함시키기':'시험범위 제외'}</button>
     <button class="tabdel del-lec" title="강의 삭제">×</button>
   </div>`);
@@ -6195,6 +6659,8 @@ function buildRow(l, st){
       toastUndo('삭제했습니다.');
     }, '삭제');
   };
+  const lectureDesk=row.querySelector('[data-lec-desk]');
+  if(lectureDesk) lectureDesk.onclick=()=>openStudyDesk(l.id,enc?'r1':'new');
   const jjBtn = row.querySelector('.jjal-toggle');
   if(jjBtn) jjBtn.onclick = ()=>{ const v=!isJjal(l); lecGroup(l).forEach(o=>{ if(S.lec[o.id]) S.lec[o.id].jjal=v; }); saveApp(); render(); };
   const exclBtn = row.querySelector('.excl-toggle');
@@ -6961,6 +7427,41 @@ function renderPrompts(){
   };
   box.appendChild(addCard);
 }
+function renderStudyEvidencePanel(){
+  const api=window.StudyEvidence;
+  if(!api || !S) return;
+  const block=App.blocks.find(item=>item.id===App.active);
+  const lectures=examLecs().filter(l=>lecExamQ(l)>0).map(l=>({
+    id:l.id, title:l.title, label:lecNoteName(l),
+    aliases:lecGroup(l).flatMap(member=>{
+      const title=lecBaseTitle(member), code=noteCodeHead(lecBaseCode(member));
+      return [title, code+'. '+title];
+    })
+  }));
+  const dateDays=new Map(SCHOOL_DAYS.map(info=>[dayKeyOfBlockDay(info.day),info.day]));
+  const byLectureId=new Map(LEC.map(l=>[String(l.id),l]));
+  const lectureFor=id=>byLectureId.get(String(id));
+  const previous=App.blocks.filter(item=>item.id!==block?.id && item.startDate && item.startDate<block?.startDate && item.state?.studyEvidence?.reflection)
+    .sort((a,b)=>b.startDate.localeCompare(a.startDate))[0];
+  api.render(document.getElementById('tab-evidence'),{
+    state:S, day:S.cur, lectures, blockId:App.active, blockName:blockNameNow(), blockPath:obsFolder(),
+    dateLabel:day=>dInfo(day)?.date || ('Day'+day),
+    dayFromTimestamp:value=>{
+      const stamp=Date.parse(value);
+      return Number.isFinite(stamp) ? dateDays.get(studyDayKey(stamp)) : null;
+    },
+    noteLink:id=>lectureFor(id) && obsVault() ? obsUri(lecNotePath(lectureFor(id),true)) : '',
+    learningRoute:id=>isJjal(lectureFor(id))?'guide':'notes',
+    openLecture:typeof openStudyDesk==='function' ? (id,review)=>openStudyDesk(lectureFor(id).id,'r1',review) : null,
+    openMock:typeof openWorkspaceMock==='function' ? openWorkspaceMock : null,
+    previousReflection:previous?.state?.studyEvidence?.reflection,
+    copyReview:report=>{
+      const prompt=promptById('pr');
+      if(prompt) copyPlain(fillPromptVars(prompt.text)+'\n\n[이 블록의 확인 기록]\n'+report,'시험 회고에 학습 근거를 넣어 복사했어요.');
+    },
+    onChange:()=>{ saveApp(); render(); }
+  });
+}
 function render(){
   _bufCache=null;
   applyDisplaySettings();
@@ -6975,6 +7476,7 @@ function render(){
   autoRenumber();
   SCHEDULE = computeSchedule();
   renderHeader(); renderBanner(); renderLoadPanel(); renderToday(); renderPlan(); renderTimetableViews(); renderList(); renderPrompts();
+  renderStudyEvidencePanel();
   scheduleClaudeMdSync(); // 강의 목록·학습 전략이 바뀌었으면 CLAUDE.md도 다시 저장
   pomoSyncLauncher();
   if(document.getElementById('pomoFull').classList.contains('on')) renderPfMemos();
@@ -7375,7 +7877,7 @@ function tRec(st,type,create){
   return r;
 }
 function tElapsed(r){ return r ? Math.max(0,(r.ms||0) + (r.since ? Date.now()-r.since : 0)) : 0; }
-function tDone(st,type){ return stageDone(st,type); }
+function tDone(st,type){ return type!=='check' && stageDone(st,type); }
 function tState(){
   if(!App.taskTimer || typeof App.taskTimer!=='object') App.taskTimer={key:null, byPomo:false};
   return App.taskTimer;
@@ -7390,6 +7892,7 @@ function tLookup(key){
 function tLabel(key){
   const {l,type}=tLookup(key); if(!l) return '';
   if(type==='assign') return l.title;
+  if(type==='check') return (l.code||l.title)+' 인출 확인';
   return `${l.code?l.code+' ':''}${type==='new'?'신규 학습':type==='sup'?'강의록 보완':type==='r1'?'1차 복습':'2차 복습'}`;
 }
 function fmtDur(ms){
@@ -7408,38 +7911,25 @@ function tPauseActive(byPomo){
   rec.ms=tElapsed(rec); rec.since=null; ts.byPomo=!!byPomo;
   return true;
 }
-function tStart(key){
+function tStart(key, independent=true){
   const ts=tState();
   if(ts.key && ts.key!==key) tPauseActive(false);
   const {st,type}=tLookup(key);
   const r=tRec(st,type,true); if(!r) return;
   if(!r.since) r.since=Date.now();
-  ts.key=key; ts.byPomo=false;
+  ts.key=key; ts.byPomo=false; ts.independent=independent;
 }
 function tToggle(key){
   const ts=tState();
   const {rec,st,type}=tLookup(key);
   if(tDone(st,type)) return;
-  let started=false;
   if(ts.key===key && rec && rec.since) tPauseActive(false);
-  else { tStart(key); started=true; }
+  else tStart(key);
   saveApp(); render();
-  if(started) tKickPomo();
-}
-/* 카드에서 시간 측정을 시작했는데 뽀모도로가 멈춰 있으면 집중도 같이 시작한다.
-   - 집중 일시정지 중 → 이어서 / 대기(시작 전)·휴식 대기·휴식 일시정지·휴식 끝 → 새 집중
-   - 이미 돌고 있거나(집중·휴식 모두), 집중이 끝나 휴식으로 넘어가기를 기다리는 중이면 건드리지 않는다. */
-function tKickPomo(){
-  if(typeof POMO==='undefined' || POMO.phase==='running') return;
-  if(POMO.mode==='focus' && POMO.phase==='done') return;
-  pomoAskNotify();
-  if(POMO.mode==='focus' && POMO.phase==='paused'){ pomoRun(); showToast('뽀모도로 집중도 이어서 시작했습니다.'); return; }
-  pomoStartFocus();
-  showToast(`뽀모도로 ${pomoMin('focus')}분 집중도 함께 시작했습니다.`);
 }
 /* 뽀모도로 → 항목 타이머 (한 방향). active=false: 멈춤, true: 뽀모도로가 멈췄던 항목만 다시 */
 function tOnPomoFocus(active){
-  const ts=tState(); if(!ts.key) return;
+  const ts=tState(); if(!ts.key||ts.independent) return;
   if(!active){ if(tPauseActive(true)){ saveApp(); render(); } return; }
   if(!ts.byPomo) return;
   const {rec,st,type}=tLookup(ts.key);
@@ -9071,7 +9561,7 @@ function renderSettings(){
       <input class="stin num" data-plan="jokboQ" type="number" step="10" min="0" max="5000" placeholder="모름" value="${jokboQ()||''}"><span class="stunit">문항 (하루에 다 풀 수 있는 양을 넘으면 비워 둔 날이 하루씩 늘어납니다)</span>
     </div></div>
     <div class="setrow"><span class="setlbl">족보 먼저 강의</span><div class="stgrp"><input class="stin wide" id="stJjal" type="text" placeholder="예: 7, 9, 12" value="${esc(jjalCodesText())}"><span class="stunit">강의 번호 — 족보 출제 패턴 분석이 알려 준 짤족성 강의를 붙여넣으세요</span></div></div>
-    <p class="sethint">표시한 강의는 신규 자리에서 인코딩(전체본·족보 해설)을 하고 족보를 먼저 푼 뒤, 1차 자리에서 압축본을 읽습니다. 강의 목록 탭의 각 강의 '족보 먼저' 버튼으로도 바꿀 수 있어요.</p>
+    <p class="sethint">표시한 강의는 공통 CBT에서 단서를 짚고 대표 족보의 해설을 본 뒤 압축본을 읽습니다. 해설 없이 다시 풀고 1차에서 변형 문제로 확인합니다. 강의 목록 탭의 각 강의 '족보 먼저' 버튼으로도 바꿀 수 있어요.</p>
     <div class="setrow"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="stDropR2" ${r2On()?'':'checked'}> 2차 복습 없이 신규·1차까지만</label></div>
     <p class="sethint">하루 배정량이 ${DAY_SOFT_MAX}을 넘는 날이 생기면 학습 계획 탭에서 이 방법을 제안합니다.</p>
     <p class="sethint">복습 간격은 신규 학습을 한 날(아직 하지 않았다면 수업일)을 기준으로 합니다. 값을 바꾸면 오늘 배정량을 다시 계산하며, 이미 완료한 항목은 그대로 유지됩니다.</p>
