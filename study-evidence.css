@@ -1,7 +1,7 @@
 .evidence-screen {
   display: grid;
-  gap: 18px;
-  padding: clamp(16px, 3.5vw, 26px);
+  gap: 12px;
+  font: 12px/1.55 var(--sans);
 }
 .evidence-heading,
 .evidence-actions,
@@ -13,15 +13,15 @@
 }
 .evidence-heading,
 .evidence-mock-row { justify-content: space-between }
+.evidence-screen .evidence-heading { padding: 0 }
 .evidence-heading h2,
 .evidence-subtitle,
 .evidence-review h2,
 .evidence-lecture h3 { margin: 0 }
-.evidence-heading h2 { font-size: clamp(20px, 4vw, 27px) }
 .evidence-heading p,
 .evidence-lecture p,
 .evidence-review p,
-.evidence-screen details p { margin: 4px 0 0; color: var(--muted) }
+.evidence-screen details p { margin: 3px 0 0; color: var(--muted); font-size: 11px }
 .evidence-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -38,9 +38,9 @@
 .evidence-metrics span,
 .evidence-metrics small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
-.evidence-metrics strong { font-size: clamp(14px, 3vw, 20px) }
+.evidence-metrics strong { font-size: 17px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums }
 .evidence-lectures { list-style: none; padding: 0; margin: -8px 0 0 }
 .evidence-lecture {
   display: grid;
@@ -50,16 +50,15 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
-.evidence-lecture h3 { font-size: 15px; overflow-wrap: anywhere }
-.evidence-lecture p { font-size: 12px }
+.evidence-lecture h3 { font-size: 13px; font-weight: 700; overflow-wrap: anywhere }
 .evidence-lecture .evidence-next { color: var(--ink) }
 .evidence-lecture .evidence-actions { gap: 6px }
-.evidence-lecture details { font-size: 12px; color: var(--muted); grid-column: 1/-1 }
+.evidence-lecture details { font-size: 11px; color: var(--muted); grid-column: 1/-1 }
 .evidence-lecture details ul { margin: 6px 0; padding-left: 18px }
 .evidence-lecture details summary { cursor: pointer }
 .evidence-expand,
 .evidence-review { border-top: 1px solid var(--line); padding-top: 10px }
-.evidence-expand summary { cursor: pointer; padding: 2px 0; font-weight: 650 }
+.evidence-expand summary { cursor: pointer; padding: 2px 0; font-weight: 700 }
 .evidence-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,7 +66,7 @@
   gap: 8px 12px;
   margin-top: 10px;
 }
-.evidence-form label { display: grid; gap: 4px; min-width: 0; font-size: 12px }
+.evidence-form label { display: grid; gap: 4px; min-width: 0; font-size: 11.5px }
 .evidence-form label:has(textarea) { grid-column: 1/-1 }
 .evidence-form textarea,
 .evidence-form select {
@@ -75,21 +74,22 @@
   border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
-  font: inherit;
-  font-size: 14px;
+  font: 11.5px/1.55 var(--sans);
   padding: 8px;
   min-width: 0;
 }
 .evidence-form textarea { resize: vertical }
 .evidence-screen button,
 .evidence-screen .evidence-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
   padding: 6px 9px;
-  font-size: 12px;
-  font-weight: 650;
+  font: 700 11.5px/1.4 var(--sans);
   min-height: 32px;
   cursor: pointer;
   text-decoration: none;
@@ -97,9 +97,9 @@
 .evidence-screen button:hover,
 .evidence-screen .evidence-actions a:hover { background: var(--surface2) }
 .evidence-screen button[type="submit"] { justify-self: start }
-.evidence-mock-row { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px }
-.evidence-mock-row span { display: block; color: var(--muted) }
-.evidence-message { margin: 0; color: var(--ink); font-size: 13px }
+.evidence-mock-row { padding: 8px 0; border-bottom: 1px solid var(--line) }
+.evidence-mock-row span { display: block; color: var(--muted); font-size: 11px }
+.evidence-message { margin: 0; color: var(--ink); font-size: 11.5px }
 .evidence-message:empty { display: none }
 @media (max-width: 600px) {
   .evidence-lecture { grid-template-columns: 1fr }

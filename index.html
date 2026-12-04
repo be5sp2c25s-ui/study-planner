@@ -1093,6 +1093,8 @@
     .setsec{margin:14px 14px 4px}
   }
 </style>
+<link rel="stylesheet" href="study-workspace.css">
+<link rel="stylesheet" href="study-evidence.css">
 
 <div class="wrap">
   <div class="topbar">
@@ -1548,9 +1550,7 @@
   </div>
 </div></div>
 
-<link rel="stylesheet" href="study-workspace.css">
 <script src="study-rhythm.js"></script>
-<link rel="stylesheet" href="study-evidence.css">
 <script src="study-evidence.js"></script>
 <script type="module">
 /* ===== Firebase (Realtime Database) 백업 저장소 =====
@@ -2272,8 +2272,11 @@ const FONT_ZOOM={sm:0.92, md:1, lg:1.1};
 function applyDisplaySettings(){
   const s=settings();
   document.documentElement.classList.toggle('rm', !!s.reduceMotion);
+  const zoom=String(FONT_ZOOM[s.fontScale]||1);
   const w=document.querySelector('.wrap');
-  if(w) w.style.zoom = String(FONT_ZOOM[s.fontScale] || 1);
+  const desk=document.getElementById('studyDesk');
+  if(w) w.style.zoom=zoom;
+  if(desk) desk.style.zoom=zoom;
 }
 
 function captureUndoSnapshot(target){
