@@ -61,6 +61,17 @@
 
   /* 블록 선택 — 파일철 인덱스 탭. 블록이 많아지면 옆으로 밀어 넘기고(양끝이 흐려짐), ▾ 목록으로 한 번에 고른다.
      고른 탭은 아래 줄과 이어져 앞으로 나오고, 탭 윗줄 색은 그 블록의 포인트 컬러 */
+  .sembar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-family:var(--sans)}
+  .sem-chip{display:flex;align-items:center;height:28px;max-width:200px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+  .sem-chip .sem-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sem-chip:hover{color:var(--ink);border-color:var(--ink)}
+  .sem-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .sem-act{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:0}
+  .sem-act svg{width:13px;height:13px}
+  .sem-act:hover{color:var(--ink);background:var(--surface2)}
+  .sem-act.del:hover{color:var(--warn)}
+  .sem-add{height:28px;padding:0 11px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+  .sem-add:hover{color:var(--ink);border-color:var(--ink)}
   .blocktabs{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px;min-width:0}
   .bt-rail{flex:1;min-width:0;position:relative;border-bottom:1.5px solid var(--line);padding-top:6px}
   .bt-scroll{display:flex;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 4px;margin-bottom:-1.5px}
@@ -1097,6 +1108,7 @@
 <link rel="stylesheet" href="study-evidence.css">
 
 <div class="wrap">
+  <div class="sembar" id="semBar" aria-label="학기 선택"></div>
   <div class="topbar">
     <div class="blocktabs" id="blockTabs"></div>
     <button class="setbtn" id="setBtn" type="button" title="설정" aria-label="설정">
@@ -1105,8 +1117,8 @@
   </div>
 
   <div id="emptyState" class="emptystate" style="display:none">
-    <div style="font-family:var(--disp);font-weight:700;font-size:15px">아직 생성된 블록이 없습니다.</div>
-    <p style="margin-top:6px">블록을 생성하기 위해 과목명 · 시작일 · 시험일을 지정해주세요. </p>
+    <div id="emptyTitle" style="font-family:var(--disp);font-weight:700;font-size:15px">아직 생성된 블록이 없습니다.</div>
+    <p id="emptyDesc" style="margin-top:6px">블록을 생성하기 위해 과목명 · 시작일 · 시험일을 지정해주세요. </p>
     <button id="emptyAddBtn">+ 새 블록 추가</button>
   </div>
 
@@ -1154,15 +1166,14 @@
     </div>
 
     <div class="panelset on" id="tab-today">
-      <div id="studyRoute"></div>
-      <div id="eeveBox"></div>
-      <details class="study-detail" id="studyPlanDetails">
-        <summary>오늘의 전체 계획 · 완료 기록</summary>
+      <div id="studyRoute" hidden></div>
+      <div id="studyPlanDetails">
         <div id="timetableBar"></div>
         <div class="panel" id="loadPanel" style="margin-bottom:12px"></div>
         <div id="compareBox"></div>
+        <div id="eeveBox"></div>
         <div class="dayflow" id="dayFlow"></div>
-      </details>
+      </div>
       <details class="pre">
         <summary id="preSummary">미리 신규 학습하기</summary>
         <div class="panel" style="margin-top:8px" id="preQ"></div>
@@ -1437,6 +1448,17 @@
   </div>
 </div>
 
+<div class="mask" id="smMask"><div class="modal wide">
+  <h3 id="smTitle">새 학기 만들기</h3>
+  <p id="smDesc" style="margin-bottom:12px"></p>
+  <div class="form-row"><label>학기 이름 (옵시디언 학기 폴더 이름)</label><input type="text" id="smName" maxlength="40" placeholder="예: 2학년 1학기"></div>
+  <div class="nbstatus" id="smStatus"></div>
+  <div class="acts">
+    <button class="no" id="smCancel">취소</button>
+    <button class="yes primary" id="smSave">학기 만들기</button>
+  </div>
+</div></div>
+
 <div class="mask" id="nbMask"><div class="modal wide">
   <h3>새 블록 추가</h3>
   <p style="margin-bottom:12px">블록을 생성하기 위해 과목명·시작일·시험일을 지정해주세요</p>
@@ -1496,6 +1518,7 @@
 <div class="mask" id="ebMask"><div class="modal wide">
   <h3>블록 정보 수정</h3>
   <div class="form-row"><label>과목명</label><input type="text" id="ebSubject"></div>
+  <div class="form-row"><label>학기 <span style="font-weight:400;color:var(--muted)">(바꾸면 이 블록이 다른 학기로 옮겨지고, 직접 정한 블록 폴더 경로의 학기 폴더도 바뀝니다)</span></label><select id="ebSemester"></select></div>
   <div class="form-row"><label>블록 시작일</label><input type="date" id="ebStart"></div>
   <div class="form-row"><label>시험일</label><input type="date" id="ebExam"></div>
   <div class="form-row"><label>시험 시간 (시간표에 '시험'으로 표시 · 비우면 표시 안 함)</label>
@@ -2022,8 +2045,33 @@ function migrateStudyWorkflow(app){
   app.studyWorkflowVersion=2;
 }
 
+/* 학기: App.semesters=[{id,name,last}] · App.activeSem · block.sem. 학기 이름이 곧 옵시디언의 학기 폴더 이름(블록 폴더의 한 단계 위)이다.
+   학기가 없던 예전 데이터는 설정의 학기 폴더(없으면 블록 폴더의 상위 폴더, 그것도 없으면 '1학년 2학기')로 학기 하나를 만들어 모든 블록을 넣는다. */
+function cleanSemName(v){ return String(v||'').replace(/\\/g,'/').replace(/[:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').split('/').map(x=>x.trim()).filter(Boolean).join('/'); }
+function normalizeSemesters(app){
+  if(!Array.isArray(app.semesters)) app.semesters=[];
+  app.semesters=app.semesters.filter(s=>s && s.id && typeof s.name==='string' && s.name.trim());
+  const orphan=app.blocks.filter(b=>b && !app.semesters.some(s=>s.id===b.sem));
+  if(orphan.length){
+    const st=(app.settings && typeof app.settings==='object') ? app.settings : {};
+    let name=cleanSemName(st.obsSemester);
+    if(!name) for(const b of app.blocks){
+      const p=String((b&&b.obsFolder)||'').split('/').map(x=>x.trim()).filter(Boolean).slice(0,-1).join('/');
+      if(p){ name=p; break; }
+    }
+    if(!name) name='1학년 2학기';
+    let sem=app.semesters.find(s=>s.name===name);
+    if(!sem){ sem={id:'s'+[...name].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36), name}; app.semesters.push(sem); }
+    orphan.forEach(b=>{ b.sem=sem.id; });
+  }
+  if(!app.semesters.some(s=>s.id===app.activeSem)){
+    const cur=app.blocks.find(b=>b.id===app.active);
+    app.activeSem=(cur && cur.sem) || (app.semesters[0] && app.semesters[0].id) || null;
+  }
+}
 function normalizeApp(app){
   if(!app || !Array.isArray(app.blocks)) return app;
+  normalizeSemesters(app);
   if(!app.promptOverrides || typeof app.promptOverrides!=='object') app.promptOverrides={};
   if(!app.promptDefaults || typeof app.promptDefaults!=='object') app.promptDefaults={};
   if(typeof app.customInstructionOverride!=='string') app.customInstructionOverride='';
@@ -2330,10 +2378,7 @@ function performUndo(){
      변경을 그대로 되살려 버린다. */
   App.rev = prevRev;
   undoSnapshot=null;
-  if(App.blocks.length){
-    const block=App.blocks.find(b=>b.id===App.active) || App.blocks[0];
-    activateBlock(block.id);
-  } else { S=null; LEC=[]; SCHOOL_DAYS=[]; MAXDAY=0; }
+  enterActive();
   saveApp(); render(); showToast('방금 한 작업을 되돌렸습니다.');
   POMO.memoSig=null; memoPaintWidget();
   if(drawerOpen()) renderSettings();
@@ -2349,16 +2394,24 @@ function freshLecState(){
 function activateBlock(id){
   const b=App.blocks.find(x=>x.id===id); if(!b) return;
   App.active=id; SCHOOL_DAYS=b.schoolDays; LEC=b.lec; MAXDAY=SCHOOL_DAYS.length; S=b.state;
+  const sem=semById(b.sem); if(sem){ App.activeSem=sem.id; sem.last=id; }
   tidyMerges();
   applyTheme(b);
+}
+/* 지금 학기 안에서 보여 줄 블록을 고른다(고른 블록이 이 학기 것이면 그대로, 아니면 이 학기에서 마지막에 보던 블록 → 첫 블록). 학기에 블록이 없으면 빈 화면 */
+function enterActive(){
+  const inSem=blocksOfSem(App.activeSem), sem=semById(App.activeSem);
+  const b=inSem.find(x=>x.id===App.active) || (sem && inSem.find(x=>x.id===sem.last)) || inSem[0] || (sem ? null : App.blocks[0]);
+  if(b) activateBlock(b.id); else { App.active=null; S=null; LEC=[]; SCHOOL_DAYS=[]; MAXDAY=0; }
+}
+function setSemester(id){
+  if(!semById(id) || id===App.activeSem) return;
+  App.activeSem=id; enterActive(); saveApp(); render();
 }
 async function loadApp(){
   try{ const r=await store.get(GKEY); const p=JSON.parse(r.value); if(p&&Array.isArray(p.blocks)) App=p; }catch(e){ App={blocks:[],active:null,promptOverrides:{},promptDefaults:{},customInstructionOverride:'',customInstructionDefault:'',compareDismissed:{},onboardingDismissed:{}}; }
   normalizeApp(App);
-  if(App.blocks.length){
-    const found = App.blocks.find(b=>b.id===App.active);
-    activateBlock(found? App.active : App.blocks[0].id);
-  }
+  enterActive();
 }
 let saveQueue=Promise.resolve();
 /* App.rev: 저장할 때마다 하나씩 올라가는 단조증가 번호. 새로고침·실시간 동기화로 들어오는
@@ -2386,8 +2439,7 @@ async function refreshApp(showMessage=false){
     }
     if(latest&&Array.isArray(latest.blocks)){
       App=normalizeApp(latest);
-      const active=App.blocks.find(b=>b.id===App.active) || App.blocks[0];
-      if(active) activateBlock(active.id);
+      enterActive();
       render();
       if(showMessage) showToast('최신 상태로 새로고침했습니다.');
     }
@@ -2417,8 +2469,7 @@ function startRealtimeSync(){
         return;
       }
       App=normalizeApp(latest);
-      const active=App.blocks.find(b=>b.id===App.active) || App.blocks[0];
-      if(active) activateBlock(active.id);
+      enterActive();
       render();
       showToast('다른 기기의 변경을 반영했습니다.');
     }catch(e){ console.warn('Firebase 동기화 데이터 처리 실패',e); }
@@ -3232,20 +3283,17 @@ function remainingCredits(){
    Vault 안 구조: {블록 폴더}/00 블록 홈.md · 정리본/nn강. 강의제목.md · 족보/(블록 폴더 이름) 2026 Q01.md · 분석/
    강의 노트 이름은 지침의 강의 목록에도 똑같이 들어가, Claude가 같은 이름으로 만든다. */
 function obsVault(){ return String(settings().obsVault||'').trim(); }
-/* 학기 폴더 — 블록 폴더가 들어갈 한 단계 위 폴더(예: 1학년 2학기). 설정에 적은 값, 없으면 이미 폴더를 정해 둔 다른 블록의 상위 폴더를 따른다.
-   (이게 없으면 블록 폴더가 Vault 맨 위(jaesuh)에 바로 만들어진다) */
-function obsSemester(){
-  const s=String(settings().obsSemester||'').trim().replace(/\\/g,'/').replace(/^\/+|\/+$/g,'');
-  if(s) return s;
-  for(const b of App.blocks){
-    const p=String((b&&b.obsFolder)||'').split('/').map(x=>x.trim()).filter(Boolean).slice(0,-1).join('/');
-    if(p) return p;
-  }
-  return '';
+/* 학기 — 블록 폴더가 들어갈 한 단계 위 폴더(예: 1학년 2학기). 블록이 속한 학기의 이름이고, 학기 이름을 바꾸면 그 학기 블록들의 경로가 같이 바뀐다 */
+function semById(id){ return (App.semesters||[]).find(s=>s.id===id) || null; }
+function blocksOfSem(id){ return App.blocks.filter(b=>b.sem===id); }
+function obsSemester(block){
+  block = block || App.blocks.find(b=>b.id===App.active);
+  const s=semById(block && block.sem) || semById(App.activeSem);
+  return s ? s.name : '';
 }
 function defaultObsFolder(block){
   const n=String((block&&block.name)||'').replace(/[\\/:*?"<>|#^\[\]]/g,' ').replace(/\s+/g,' ').trim();
-  const sem=obsSemester();
+  const sem=obsSemester(block);
   return sem && n ? sem+'/'+n : n;
 }
 function obsFolder(block){
@@ -4574,13 +4622,14 @@ function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 let btDragId=null; // 끌고 있는 블록 탭의 id
 const BT_ICON_EDIT='<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10l.5-2.3L8.2 2a1 1 0 0 1 1.4 0l.4.4a1 1 0 0 1 0 1.4L4.3 9.5z"/></svg>';
 function renderBlockTabs(){
+  renderSemBar();
   const box=document.getElementById('blockTabs');
   const prevLeft=box.querySelector('.bt-scroll') ? box.querySelector('.bt-scroll').scrollLeft : 0;
   box.innerHTML='';
   const rail=el(`<div class="bt-rail"><div class="bt-scroll" role="tablist" aria-label="블록 선택"></div></div>`);
   const sc=rail.querySelector('.bt-scroll');
   let activeTab=null;
-  App.blocks.forEach(b=>{
+  blocksOfSem(App.activeSem).forEach(b=>{
     const on=b.id===App.active;
     const t=el(`<div class="blocktab${on?' on':''}" role="tab" tabindex="0" draggable="true" aria-selected="${on}" style="--tc:${pointOf(b)}" title="${esc(b.name)} · 끌어서 순서 바꾸기"><span class="bt-name">${esc(b.name)}</span></div>`);
     /* 끌어서 순서 바꾸기 — 놓을 자리는 탭의 왼쪽/오른쪽 절반으로 정하고, 순서는 저장된다(▾ 목록도 같은 순서) */
@@ -4630,7 +4679,7 @@ function renderBlockTabs(){
     <div class="bt-menu" role="menu"></div>
   </div>`);
   const menu=tools.querySelector('.bt-menu');
-  App.blocks.forEach(b=>{
+  blocksOfSem(App.activeSem).forEach(b=>{
     const item=el(`<button type="button" role="menuitem" class="${b.id===App.active?'on':''}" style="--tc:${pointOf(b)}"><span class="dot"></span><span>${esc(b.name)}</span></button>`);
     item.onclick=()=>{ menu.classList.remove('on'); if(b.id!==App.active){ activateBlock(b.id); saveApp(); render(); } };
     menu.appendChild(item);
@@ -4659,13 +4708,92 @@ function renderBlockTabs(){
 }
 document.addEventListener('click', e=>{ if(!e.target.closest('.bt-tools')){ const m=document.querySelector('.bt-menu.on'); if(m) m.classList.remove('on'); } });
 window.addEventListener('resize', ()=>{ const r=document.querySelector('.bt-rail'), s=document.querySelector('.bt-scroll'); if(r&&s){ const over=s.scrollWidth>s.clientWidth+2; r.classList.toggle('over',over); r.classList.toggle('fade-r', over && s.scrollLeft<s.scrollWidth-s.clientWidth-2); r.classList.toggle('fade-l', over && s.scrollLeft>2); } });
+/* ===== 학기 줄 · 학기 만들기/이름 바꾸기/삭제 ===== */
+function renderSemBar(){
+  const bar=document.getElementById('semBar'); if(!bar) return;
+  bar.innerHTML='';
+  (App.semesters||[]).forEach(s=>{
+    const on=s.id===App.activeSem;
+    const chip=el(`<button type="button" class="sem-chip${on?' on':''}" aria-pressed="${on}" title="${esc(s.name)}"><span class="sem-name">${esc(s.name)}</span></button>`);
+    chip.onclick=()=>setSemester(s.id);
+    bar.appendChild(chip);
+    if(on){ /* 이름 바꾸기·삭제는 지금 고른 학기 바로 옆에만 */
+      const ren=el(`<button type="button" class="sem-act" title="학기 이름 바꾸기" aria-label="학기 이름 바꾸기">${BT_ICON_EDIT}</button>`);
+      ren.onclick=()=>openSemModal('rename');
+      const del=el(`<button type="button" class="sem-act del" title="이 학기 삭제" aria-label="이 학기 삭제">×</button>`);
+      del.onclick=()=>deleteSemester(s.id);
+      bar.appendChild(ren); bar.appendChild(del);
+    }
+  });
+  const cur=semById(App.activeSem);
+  const add=el(`<button type="button" class="sem-add">+ 학기</button>`);
+  add.onclick=()=>openSemModal('new');
+  bar.appendChild(add);
+  const t=document.getElementById('emptyTitle'), b=document.getElementById('emptyAddBtn'), d=document.getElementById('emptyDesc');
+  if(t) t.textContent = cur ? `${cur.name}에는 아직 생성된 블록이 없습니다.` : '먼저 학기를 만들어 주세요.';
+  if(d) d.textContent = cur ? '블록을 생성하기 위해 과목명 · 시작일 · 시험일을 지정해주세요.' : '학기를 만들면 그 안에 과목 블록을 추가할 수 있어요. 학기 이름이 옵시디언의 학기 폴더 이름이 됩니다.';
+  if(b) b.textContent = cur ? '+ 새 블록 추가' : '+ 학기 만들기';
+}
+const smMask=document.getElementById('smMask'); let _smMode='new';
+function openSemModal(mode){
+  _smMode=mode;
+  const cur=semById(App.activeSem);
+  if(mode==='rename' && !cur) mode=_smMode='new';
+  const n=cur?blocksOfSem(cur.id).length:0;
+  document.getElementById('smTitle').textContent = mode==='rename' ? '학기 이름 바꾸기' : '새 학기 만들기';
+  document.getElementById('smDesc').textContent = mode==='rename'
+    ? `이 학기의 블록 ${n}개의 폴더 경로와 프롬프트·지침의 {블록폴더}·{학기폴더}가 새 이름으로 바뀝니다. 옵시디언 Vault 안의 실제 폴더 이름은 옵시디언에서 직접 바꿔 주세요(옵시디언에서 바꾸면 링크도 같이 따라갑니다).`
+    : '학기 이름은 옵시디언 Vault 안의 학기 폴더 이름이 됩니다. 만든 뒤 이 학기 안에 과목 블록을 추가하세요.';
+  document.getElementById('smName').value = mode==='rename' ? cur.name : '';
+  document.getElementById('smSave').textContent = mode==='rename' ? '이름 바꾸기' : '학기 만들기';
+  document.getElementById('smStatus').textContent='';
+  smMask.classList.add('on');
+  setTimeout(()=>document.getElementById('smName').focus(),30);
+}
+function closeSemModal(){ smMask.classList.remove('on'); }
+function saveSemModal(){
+  const name=cleanSemName(document.getElementById('smName').value), st=document.getElementById('smStatus');
+  if(!name){ st.textContent='학기 이름을 입력해주세요. 예: 2학년 1학기'; return; }
+  const cur=semById(App.activeSem);
+  if((App.semesters||[]).some(s=>s.name.toLowerCase()===name.toLowerCase() && !(cur && _smMode==='rename' && s.id===cur.id))){ st.textContent='같은 이름의 학기가 이미 있습니다.'; return; }
+  if(_smMode==='rename' && cur){
+    const old=cur.name;
+    if(name!==old){
+      /* 이 학기 블록의 직접 정한 블록 폴더 경로 앞부분(학기 폴더)을 새 이름으로 */
+      blocksOfSem(cur.id).forEach(b=>{
+        const f=String(b.obsFolder||'');
+        if(f===old) b.obsFolder=name; else if(f.startsWith(old+'/')) b.obsFolder=name+f.slice(old.length);
+      });
+      cur.name=name;
+      saveApp(); closeSemModal(); render();
+      showToast(`학기 이름을 "${name}"(으)로 바꿨습니다. 옵시디언의 "${old}" 폴더 이름도 바꿔 주세요.`);
+      return;
+    }
+    closeSemModal(); return;
+  }
+  const sem={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name};
+  if(!Array.isArray(App.semesters)) App.semesters=[];
+  App.semesters.push(sem); App.activeSem=sem.id; enterActive();
+  saveApp(); closeSemModal(); render();
+  showToast(`"${name}" 학기를 만들었습니다. 이제 이 학기 안에 블록을 추가하세요.`);
+}
+function deleteSemester(id){
+  const s=semById(id); if(!s) return;
+  const n=blocksOfSem(id).length;
+  if(n){ showToast(`"${s.name}"에 블록 ${n}개가 있어 삭제할 수 없습니다. 블록을 먼저 삭제하거나 다른 학기로 옮겨 주세요.`); return; }
+  askConfirm(`"${s.name}" 학기를 삭제하시겠습니까?`, '비어 있는 학기만 삭제됩니다. 옵시디언의 폴더는 그대로 남습니다.', ()=>{
+    const i=App.semesters.findIndex(x=>x.id===id); App.semesters.splice(i,1);
+    App.activeSem=(App.semesters[Math.max(0,i-1)]||{}).id||null;
+    enterActive(); saveApp(); render();
+  }, '삭제');
+}
+document.getElementById('smCancel').onclick=closeSemModal;
+document.getElementById('smSave').onclick=saveSemModal;
+document.getElementById('smName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); saveSemModal(); } });
 function deleteBlock(id){
   const idx = App.blocks.findIndex(b=>b.id===id); if(idx<0) return;
   App.blocks.splice(idx,1);
-  if(App.active===id){
-    if(App.blocks.length){ activateBlock(App.blocks[0].id); }
-    else { App.active=null; S=null; LEC=[]; SCHOOL_DAYS=[]; MAXDAY=0; }
-  }
+  if(App.active===id) enterActive();
   saveApp(); render();
 }
 function renderHeader(){
@@ -7585,6 +7713,7 @@ document.getElementById('mkNo').onclick=()=>{ mask.classList.remove('on'); };
 /* ===== 새 블록 추가 (수동) ===== */
 const nbMask=document.getElementById('nbMask');
 function openAddModal(){
+  if(!semById(App.activeSem)){ openSemModal('new'); return; }
   document.getElementById('nbSubject').value='';
   document.getElementById('nbStart').value='';
   document.getElementById('nbExam').value='';
@@ -7633,6 +7762,7 @@ function dateInputValue(value){
 function openEditBlockModal(block){
   _editingBlock=block;
   document.getElementById('ebSubject').value=block.name;
+  document.getElementById('ebSemester').innerHTML=(App.semesters||[]).map(s=>`<option value="${esc(s.id)}"${s.id===block.sem?' selected':''}>${esc(s.name)}</option>`).join('');
   document.getElementById('ebStart').value=dateInputValue(block.startDate || block.schoolDays[0]?.date);
   document.getElementById('ebExam').value=dateInputValue(block.examDate || block.schoolDays[block.schoolDays.length-1]?.date);
   document.getElementById('ebExamPeriod').value=block.examPeriod?String(block.examPeriod):'';
@@ -7652,6 +7782,12 @@ document.getElementById('ebSave').onclick=()=>{
   if(!subject||!startStr||!examStr){ statusEl.textContent='과목명·시작일·시험일을 모두 입력해주세요.'; return; }
   if(new Date(examStr)<new Date(startStr)){ statusEl.textContent='시험일이 시작일보다 빠릅니다.'; return; }
   _editingBlock.name=subject;
+  const toSem=semById(document.getElementById('ebSemester').value), fromSem=semById(_editingBlock.sem);
+  if(toSem && toSem.id!==_editingBlock.sem){
+    const f=String(_editingBlock.obsFolder||'');
+    if(fromSem && f.startsWith(fromSem.name+'/')) _editingBlock.obsFolder=toSem.name+f.slice(fromSem.name.length);
+    _editingBlock.sem=toSem.id; App.activeSem=toSem.id;
+  }
   _editingBlock.startDate=startStr;
   _editingBlock.examDate=examStr;
   _editingBlock.examPeriod=Number(document.getElementById('ebExamPeriod').value)||0;
@@ -7690,7 +7826,7 @@ document.getElementById('nbSubmit').onclick = ()=>{
   if(new Date(examStr) < new Date(startStr)){ statusEl.textContent='시험일이 시작일보다 빠릅니다.'; return; }
   const schoolDays = buildSchoolDays(startStr, examStr, subject);
   const lec = [];
-  const block = {id:'b'+Date.now(), name:subject, notePrefix:true, emoji:'', profReviews:'', startDate:startStr, examDate:examStr, schoolDays, lec, state:freshState(schoolDays, lec)};
+  const block = {id:'b'+Date.now(), sem:App.activeSem, name:subject, notePrefix:true, emoji:'', profReviews:'', startDate:startStr, examDate:examStr, schoolDays, lec, state:freshState(schoolDays, lec)};
   App.blocks.push(block); App.active=block.id;
   activateBlock(block.id);
   saveApp();
@@ -9618,8 +9754,9 @@ function renderSettings(){
     <p class="sethint">두 가지만 정하면 됩니다. <b>① Vault 폴더</b>: 옵시디언에서 연 폴더 자체(예: jaesuh)를 한 번 고르기 — 이름은 자동으로 채워집니다. <b>② 블록 폴더</b>: Vault 안에서 이 블록 노트가 있는 위치(예: <code>1학년 2학기/감염과 면역</code>). Vault 이름은 앞에 쓰지 않습니다.</p>
     <div class="setrow"><label for="stObsVault">① Vault 이름 <span class="setsub">폴더 고르면 자동</span></label><input id="stObsVault" class="stin wide" type="text" maxlength="80" value="${esc(st.obsVault||'')}" placeholder="폴더를 고르면 채워집니다"></div>
     <div class="stacts" style="justify-content:flex-start"><button class="stbtn" type="button" id="stVaultPick">Vault 폴더 고르기 (한 번만)</button></div>
-    <div class="setrow"><label for="stObsSemester">학기 폴더 <span class="setsub">모든 블록 공통</span></label><input id="stObsSemester" class="stin wide" type="text" maxlength="80" value="${esc(settings().obsSemester||'')}" placeholder="${esc(obsSemester()||'예: 1학년 2학기')}"></div>
-    <p class="sethint">블록 폴더를 따로 정하지 않은 블록은 <b>Vault / 학기 폴더 / 블록 이름</b> 안에 만들어집니다. 비워 두면 이미 폴더를 정해 둔 다른 블록의 상위 폴더를 따릅니다.</p>
+    <div class="setrow"><label for="stObsSemester">학기 폴더 <span class="setsub">현재 학기</span></label><input id="stObsSemester" class="stin wide" type="text" readonly value="${esc(obsSemester())}" placeholder="화면 맨 위에서 학기를 만드세요"></div>
+    <div class="stacts" style="justify-content:flex-start"><button class="stbtn" type="button" id="stSemRename">학기 이름 바꾸기</button></div>
+    <p class="sethint">학기는 화면 맨 위 줄에서 추가·전환합니다. 블록 폴더를 따로 정하지 않은 블록은 <b>Vault / 학기 폴더 / 블록 이름</b> 안에 만들어집니다.</p>
     ${hasBlock?`<div class="setrow"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="stNotePrefix" ${block.notePrefix===true?'checked':''}> 노트 이름 앞에 블록 이름 붙이기 <span class="setsub">현재 블록</span></label></div>
     <p class="sethint">정리본·압축본·족보·분석 노트 이름이 <code>${esc((obsFolder(block).split('/').filter(Boolean).pop()||'블록 이름'))} 07강. 제목</code>처럼 되어 다른 블록과 링크가 섞이지 않습니다. 새 블록은 켜져 있습니다. 이미 만든 노트가 있는 블록은 이름을 바꾸기 전에는 끄고 두세요(켜면 새 지침·옵시디언 버튼이 접두사 이름을 찾습니다).</p>`:''}
     ${hasBlock?`<div class="setrow"><label for="stObsFolder">② 블록 폴더 <span class="setsub">현재 블록</span></label><input id="stObsFolder" class="stin wide" type="text" maxlength="80" list="stObsFolderList" value="${esc(obsFolder(block))}" placeholder="예: 1학년 2학기/감염과 면역"><datalist id="stObsFolderList"></datalist></div>
@@ -9737,10 +9874,7 @@ function renderSettings(){
 
   /* 옵시디언 */
   body.querySelector('#stObsVault').addEventListener('change', e=>{ st.obsVault=e.target.value.trim(); saveApp(); render(); });
-  body.querySelector('#stObsSemester').addEventListener('change', e=>{
-    st.obsSemester=e.target.value.trim().replace(/\\/g,'/').replace(/^\/+|\/+$/g,''); saveApp(); render();
-    const keep=body.scrollTop; renderSettings(); body.scrollTop=keep;
-  });
+  body.querySelector('#stSemRename').onclick=()=>openSemModal('rename');
   const npx=body.querySelector('#stNotePrefix');
   if(npx) npx.onchange=()=>{ block.notePrefix=npx.checked; saveApp(); render(); const keep=body.scrollTop; renderSettings(); body.scrollTop=keep; };
   const obsF=body.querySelector('#stObsFolder');
@@ -9827,8 +9961,7 @@ function renderSettings(){
         const rev=App.rev||0;
         App=normalizeApp(data);
         App.rev=Math.max(rev, data.rev||0);
-        if(App.blocks.length){ activateBlock((App.blocks.find(b=>b.id===App.active)||App.blocks[0]).id); }
-        else { App.active=null; S=null; LEC=[]; SCHOOL_DAYS=[]; MAXDAY=0; }
+        enterActive();
         saveApp(); applyDisplaySettings(); render(); renderSettings();
         showToast('백업 파일을 불러왔습니다.', {undo:true});
       }, '불러오기');
